@@ -507,6 +507,25 @@ async function growHistory() {
   return body;
 }
 
+// HEY Research Lab badge, fetched by the server so visitors never contact a
+// third party. The SVG is served under a sandbox CSP: shown through <img> it
+// cannot run script, and opened directly it cannot either.
+const HEY_BADGE = 'https://heyresearch.xyz/api/badge/swornet';
+let heyCache = { at: 0, svg: null, pending: null };
+async function heyBadge() {
+  if (Date.now() - heyCache.at < 600_000 && heyCache.svg) return heyCache.svg;
+  heyCache.pending ||= (async () => {
+    try {
+      const r = await fetch(HEY_BADGE, { signal: AbortSignal.timeout(8000), redirect: 'error' });
+      const text = r.ok ? await r.text() : '';
+      if (text.length < 256 * 1024 && /^\s*<svg[\s>]/.test(text)) heyCache = { ...heyCache, at: Date.now(), svg: text };
+    } catch { /* keep the last good copy */ }
+    heyCache.pending = null;
+    return heyCache.svg;
+  })();
+  return heyCache.pending;
+}
+
 // ---- server ----
 const server = createServer((req, res) => {
   route(req, res).catch((e) => {
@@ -523,6 +542,12 @@ async function route(req, res) {
   if (path === '/api/health') return json(res, 200, { ok: true, grok: Boolean(XAI_KEY), grow: Boolean(grow), x402: Boolean(x402), arena: Boolean(arena), holders: Boolean(holders) });
   if (path === '/api/token' && req.method === 'GET') return json(res, 200, await tokenInfo());
   if (path === '/api/grow/history' && req.method === 'GET') return json(res, 200, await growHistory());
+  if (path === '/api/hey-badge' && req.method === 'GET') {
+    const svg = await heyBadge();
+    if (!svg) { res.writeHead(502, HEADERS).end(); return; }
+    res.writeHead(200, { ...HEADERS, 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'public, max-age=600', 'content-security-policy': "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox" });
+    return res.end(svg);
+  }
   if (path === '/api/holders' || path.startsWith('/api/holders/')) return holdersRoute(req, res, path);
   if (path.startsWith('/api/arena/')) return arenaRoute(req, res, path);
   if (path.startsWith('/api/grow/')) return growRoute(req, res, path);

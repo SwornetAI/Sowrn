@@ -450,6 +450,8 @@ body::after {
 .foot-brand { display: flex; gap: 16px; align-items: flex-start; }
 .foot-brand .mark { flex: none; margin-top: 2px; }
 .foot-brand b { color: var(--bone); font-weight: 600; }
+.foot-badge { display: inline-block; justify-self: start; line-height: 0; }
+.foot-badge img { display: block; width: 220px; height: auto; border-radius: 6px; }
 .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-content: start; }
 .foot-links a { text-decoration: none; padding: 4px 0; }
 @media (hover: hover) and (pointer: fine) { .foot-links a:hover { color: var(--bone); } }
