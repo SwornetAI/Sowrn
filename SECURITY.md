@@ -10,13 +10,13 @@ Include what you found, how to reproduce it, and what an attacker could do with 
 
 - The server in `tools/` (generation API, x402 payments, Grow, Arena, holder relay).
 - The browser client in `web/` and the inference engine in `engine/`.
-- The contracts in `contracts/contracts/`. SeedArchive, SeedRegistry and ReceiptAnchor are deployed and immutable; a finding there still matters because clients trust what they return.
+- The contracts in `contracts/contracts/`. SeedArchive, SeedRegistry, ReceiptAnchor, SeedLock, CanonVote and StealthPayout are deployed and immutable; a finding there still matters because clients trust what they return.
 
 Out of scope: denial of service through traffic volume, and findings that need a compromised browser or host.
 
 ## Known limitations
 
-Holder contracts (not deployed yet):
+Holder contracts (live on Robinhood Chain since 17 December 2026, not audited; addresses in `dist/holders.json`):
 
 - **Same text, several entries.** A proposal's id covers its content hash, URI and title, so the same hash can sit on a ballot more than once with different metadata, and votes count per entry. The site shows each entry's sha256. A text is only trained on if the file at its URI matches that hash.
 - **Copied lock commitments.** Anyone can copy a pending lock's identity commitments into a lock of their own, and the original then reverts. The copier ties up one unit for at least the minimum lock time. The page skips identities that are already in the group, so the next attempt goes through.

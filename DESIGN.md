@@ -61,7 +61,7 @@ The display font is part of the brand. Keep it.
 - **Panel:** `--ink-1`, 1px `--line`, 16px radius, a top bar for labels.
 - **HUD:** dark glass over the terrain, one tile per weight block, green square when its hash matches.
 - **Sequence diagram:** three lanes, one arrow per message, the HTTP line in amber under each label.
-- **Token bar:** above the header on app pages only, empty until the token launches.
+- **Token bar:** above the header on app pages only, shows the $SOWRN contract address.
 
 ## Motion
 
