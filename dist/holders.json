@@ -1,0 +1,37 @@
+{
+  "chainId": 4663,
+  "token": {
+    "address": "0xd43322ce6ca4263c97b99c66efd80aa7eee6bec2",
+    "symbol": "SOWRN",
+    "decimals": 18
+  },
+  "lock": {
+    "address": "0x6df72d32acc3914bc8fb1e7e8f2ac17ac0bd4399",
+    "unit": "100000000000000000000000",
+    "unitWhole": "100000",
+    "minDuration": 604800,
+    "maxDuration": 31536000
+  },
+  "semaphore": {
+    "address": "0x020aac104b27f6707933bb93ff7496a6b44ce2c3",
+    "groupId": 0,
+    "verifier": "0x6b970d2610a409d77b363198d7d68bbb8cd13107",
+    "poseidon": "0x0c4e6d9e6c7a3b5cadcd46693e88695324902b15"
+  },
+  "canonVote": {
+    "address": "0x2fef71dffa3958dbdf2305ee7413a09d0a302d7c",
+    "roundStart": 1797465600,
+    "roundLength": 604800
+  },
+  "stealthPayout": {
+    "address": "0x3af54f94abd36d0094842c55f35f6463d98488e1"
+  },
+  "fromBlock": 139623278,
+  "zk": {
+    "depth": 20,
+    "wasm": "web/zk/semaphore-20.wasm",
+    "zkey": "web/zk/semaphore-20.zkey",
+    "wasmSha256": "6f71e55586929e520e76027ebe067daac8b41e2f4b8057313a5fd0304e1e44ee",
+    "zkeySha256": "33f9a067a80c7daf90e085449073613a9559a1904dd40aeb6d603afb7988c2cc"
+  }
+}

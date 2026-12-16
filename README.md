@@ -81,7 +81,7 @@ The archive is permissionless: anyone can publish pieces under any id, so reader
 
 ## Status
 
-- $SOWRN is live on Pons: `0xd43322ce6ca4263c97b99c66efd80aa7eee6bec2` on Robinhood Chain. The holder layer is built and rehearsed, and is deployed next.
+- $SOWRN is live on Pons: `0xd43322ce6ca4263c97b99c66efd80aa7eee6bec2` on Robinhood Chain. The holder layer (SeedLock, CanonVote, StealthPayout) is live on Robinhood Chain; addresses are in `dist/holders.json`.
 - v1.0 is served from swornet.com until it is archived on chain.
 
 ## Security

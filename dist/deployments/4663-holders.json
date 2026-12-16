@@ -1,0 +1,76 @@
+{
+  "chainId": 4663,
+  "deployer": "0x0e6be01c4add76ef7de047d02a11995b06f93aae",
+  "token": "0xd43322ce6ca4263c97b99c66efd80aa7eee6bec2",
+  "contracts": {
+    "PoseidonT3": "0x0c4e6d9e6c7a3b5cadcd46693e88695324902b15",
+    "SemaphoreVerifier": "0x6b970d2610a409d77b363198d7d68bbb8cd13107",
+    "Semaphore": "0x020aac104b27f6707933bb93ff7496a6b44ce2c3",
+    "SeedLock": "0x6df72d32acc3914bc8fb1e7e8f2ac17ac0bd4399",
+    "CanonVote": "0x2fef71dffa3958dbdf2305ee7413a09d0a302d7c",
+    "StealthPayout": "0x3af54f94abd36d0094842c55f35f6463d98488e1"
+  },
+  "txs": [
+    {
+      "label": "deploy PoseidonT3",
+      "hash": "0x34eb15c18965a0295748b1f74453e52e35cb5a5bfc51287c1058da5c91896bbf",
+      "block": 139623278,
+      "gasUsed": 3614580,
+      "feeWei": "72306058320000",
+      "contract": "0x0c4e6d9e6c7a3b5cadcd46693e88695324902b15"
+    },
+    {
+      "label": "deploy SemaphoreVerifier",
+      "hash": "0x8f16ef17dc4e425a5849034b16b8ff5573a0a768602f32532b6d56ebea3eeb0f",
+      "block": 139623336,
+      "gasUsed": 3716011,
+      "feeWei": "74320220000000",
+      "contract": "0x6b970d2610a409d77b363198d7d68bbb8cd13107"
+    },
+    {
+      "label": "deploy Semaphore",
+      "hash": "0x31586f0f40f89401a2fc89b5acb046417855c55534ea61a16ff602f12d2daf3a",
+      "block": 139623384,
+      "gasUsed": 1804661,
+      "feeWei": "36410840336000",
+      "contract": "0x020aac104b27f6707933bb93ff7496a6b44ce2c3"
+    },
+    {
+      "label": "deploy SeedLock",
+      "hash": "0x145741b2adc41306dd3cf5e0bb0aa8205dfb111f3e74a7b2309d48a3ff85ad8f",
+      "block": 139623423,
+      "gasUsed": 1164463,
+      "feeWei": "23605993936000",
+      "contract": "0x6df72d32acc3914bc8fb1e7e8f2ac17ac0bd4399"
+    },
+    {
+      "label": "deploy CanonVote",
+      "hash": "0xfb6fa690d62ac59c7e3be768c5716831a34852108fcfd9352036831d83c33e96",
+      "block": 139623478,
+      "gasUsed": 949838,
+      "feeWei": "19068947688000",
+      "contract": "0x2fef71dffa3958dbdf2305ee7413a09d0a302d7c"
+    },
+    {
+      "label": "deploy StealthPayout",
+      "hash": "0x4b431d1468169708dd04c4e130a5fcd45647de66373419cd2964bee5b013969d",
+      "block": 139623518,
+      "gasUsed": 645060,
+      "feeWei": "13027631760000",
+      "contract": "0x3af54f94abd36d0094842c55f35f6463d98488e1"
+    }
+  ],
+  "spentWei": "238739692040000",
+  "pending": null,
+  "config": {
+    "unit": "100000000000000000000000",
+    "lockUnitWhole": "100000",
+    "decimals": 18,
+    "symbol": "SOWRN",
+    "minDuration": 604800,
+    "maxDuration": 31536000,
+    "roundStart": 1797465600,
+    "roundLength": 604800
+  },
+  "fromBlock": 139623278
+}
