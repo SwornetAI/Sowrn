@@ -1,7 +1,6 @@
 // Property tests: random inputs against the parsers and encoders that see
 // data from outside (chain calldata, hex from RPC, user text).
 import test from 'node:test';
-import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import fc from 'fast-check';
