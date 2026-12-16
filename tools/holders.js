@@ -143,7 +143,7 @@ export class Holders {
     }
     const r = await this.relayer.relay(c.address, data);
     if (!r.success) return { code: 502, error: `relay failed: ${r.reason}`, transaction: r.transaction };
-    return { code: 200, transaction: r.transaction, ...(action === 'propose' ? { proposalId: proposalId(round + 1, body.contentHash).toString(), ballot: round + 1 } : { round }) };
+    return { code: 200, transaction: r.transaction, ...(action === 'propose' ? { proposalId: proposalId(round + 1, body.contentHash, body.uri, body.title).toString(), ballot: round + 1 } : { round }) };
   }
 }
 

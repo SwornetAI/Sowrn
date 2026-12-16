@@ -17,9 +17,15 @@ import {ISemaphore} from "@semaphore-protocol/contracts/interfaces/ISemaphore.so
 /// against the live root means "tokens are locked right now". Old roots
 /// stay valid for `rootDuration` after they are replaced, which lets
 /// CanonVote check every vote of a round against the root it recorded at
-/// the start of that round. Withdrawing needs the Merkle
-/// siblings of each commitment, which any client rebuilds from this group's
-/// MemberAdded/MemberRemoved events.
+/// the start of that round.
+///
+/// Withdrawing needs the Merkle siblings of each commitment, which any client
+/// rebuilds from this group's MemberAdded/MemberRemoved events. A lock or
+/// withdrawal mined in between changes them and the withdrawal reverts; the
+/// client then rebuilds them and tries again.
+///
+/// Only plain ERC-20 tokens work: fee-on-transfer tokens are refused at lock
+/// time, and a rebasing token could leave the last withdrawals short.
 contract SeedLock is ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -37,6 +43,8 @@ contract SeedLock is ReentrancyGuard {
     uint256 public immutable unit;
     uint64 public immutable minDuration;
     uint64 public immutable maxDuration;
+    /// Seconds a replaced group root stays valid for proofs.
+    uint256 public immutable rootDuration;
     uint32 public constant MAX_UNITS_PER_LOCK = 32;
 
     Lock[] public locks;
@@ -73,6 +81,7 @@ contract SeedLock is ReentrancyGuard {
         unit = unit_;
         minDuration = minDuration_;
         maxDuration = maxDuration_;
+        rootDuration = rootDuration_;
         groupId = semaphore_.createGroup(address(this), rootDuration_);
     }
 

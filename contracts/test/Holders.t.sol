@@ -4,10 +4,11 @@ pragma solidity 0.8.28;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {ISemaphore} from "@semaphore-protocol/contracts/interfaces/ISemaphore.sol";
 import {SeedLock} from "../contracts/SeedLock.sol";
-import {CanonVote} from "../contracts/CanonVote.sol";
+import {CanonVote, IHolderLock} from "../contracts/CanonVote.sol";
 import {StealthPayout} from "../contracts/StealthPayout.sol";
 import {MockSemaphore} from "../contracts/mocks/MockSemaphore.sol";
 import {MockToken} from "../contracts/mocks/MockToken.sol";
+import {MockFeeToken} from "../contracts/mocks/MockFeeToken.sol";
 
 interface Vm {
     function prank(address) external;
@@ -17,6 +18,7 @@ interface Vm {
     function expectRevert() external;
     function warp(uint256) external;
     function deal(address, uint256) external;
+    function expectEmit(bool, bool, bool, bool, address) external;
 }
 
 contract HoldersTest {
@@ -38,7 +40,7 @@ contract HoldersTest {
         token = new MockToken();
         sem = new MockSemaphore();
         lockC = new SeedLock(IERC20(address(token)), ISemaphore(address(sem)), UNIT, WEEK, 365 days, WEEK);
-        vote = new CanonVote(ISemaphore(address(sem)), lockC.groupId(), T0, WEEK);
+        vote = new CanonVote(IHolderLock(address(lockC)), T0, WEEK);
         payout = new StealthPayout();
         token.mint(ALICE, 100 * UNIT);
         token.mint(BOB, 100 * UNIT);
@@ -146,7 +148,7 @@ contract HoldersTest {
     function testProposalLandsOnNextBallotAndCollectsVotes() public {
         _lock(ALICE, 2, 1);
         uint256 id = _propose(11);
-        require(vote.ballot(1).length == 1 && vote.ballot(1)[0] == id, "ballot");
+        require(vote.ballotLength(1) == 1 && vote.ballot(1, 0, 10)[0] == id, "ballot");
 
         // Not votable during the round it was proposed in.
         uint256 vs0 = vote.voteScope(0);
@@ -198,6 +200,26 @@ contract HoldersTest {
         ISemaphore.SemaphoreProof memory bad6 = _proof(ps, m, 12);
         vm.expectRevert(abi.encodeWithSelector(CanonVote.AlreadyProposed.selector));
         vote.propose(TEXT, "https://example.org/t.txt", "A text", bad6);
+    }
+
+    function testSameHashWithOtherMetadataDoesNotBlockTheOriginal() public {
+        _lock(ALICE, 2, 1);
+        uint64 r = vote.currentRound();
+        uint256 ps = vote.proposeScope(r);
+        // Someone proposes the same text first, under a misleading title.
+        vote.propose(TEXT, "https://example.org/t.txt", "Fake", _proof(ps, vote.proposalMessage(TEXT, "https://example.org/t.txt", "Fake"), 21));
+        uint256 id = _propose(22);
+        require(vote.ballotLength(1) == 2, "both on the ballot");
+        require(vote.ballot(1, 1, 10)[0] == id, "original listed");
+        require(vote.ballot(1, 0, 1).length == 1 && vote.ballot(1, 5, 10).length == 0, "pagination");
+    }
+
+    function testVoteNeedsRootsValidForAWholeRound() public {
+        SeedLock shortRoots = new SeedLock(IERC20(address(token)), ISemaphore(address(sem)), UNIT, WEEK, 365 days, 1 hours);
+        vm.expectRevert(abi.encodeWithSelector(CanonVote.BadRound.selector));
+        new CanonVote(IHolderLock(address(shortRoots)), T0, WEEK);
+        CanonVote ok = new CanonVote(IHolderLock(address(lockC)), T0, WEEK);
+        require(address(ok.semaphore()) == address(sem) && ok.groupId() == lockC.groupId(), "read from SeedLock");
     }
 
     function testNobodyLockedMeansNoProposal() public {
@@ -275,6 +297,31 @@ contract HoldersTest {
         payout.payToken{value: 0.002 ether}(IERC20(address(token)), ps, 0.001 ether);
         require(token.balanceOf(address(0x5001)) == 5 * UNIT && token.balanceOf(address(0x5002)) == 7 * UNIT, "tokens");
         require(address(0x5002).balance == 0.001 ether, "gas");
+    }
+
+    event Announcement(uint256 indexed schemeId, address indexed stealthAddress, address indexed caller, bytes ephemeralPubKey, bytes metadata);
+
+    function testAnnouncesWhatAFeeTokenDelivered() public {
+        MockFeeToken fee = new MockFeeToken();
+        StealthPayout.Payment[] memory ps = new StealthPayout.Payment[](1);
+        ps[0] = _pay(address(0x5003), 100 * UNIT);
+        fee.mint(address(this), 100 * UNIT);
+        fee.approve(address(payout), 100 * UNIT);
+        vm.expectEmit(true, true, true, true, address(payout));
+        emit Announcement(1, address(0x5003), address(this), ps[0].ephemeralPubKey,
+            abi.encodePacked(bytes1(0x7f), bytes4(0xa9059cbb), address(fee), 99 * UNIT));
+        payout.payToken(IERC20(address(fee)), ps, 0);
+    }
+
+    function testLockRefusesFeeOnTransferTokens() public {
+        MockFeeToken fee = new MockFeeToken();
+        SeedLock feeLock = new SeedLock(IERC20(address(fee)), ISemaphore(address(sem)), UNIT, WEEK, 365 days, WEEK);
+        fee.mint(address(this), UNIT);
+        fee.approve(address(feeLock), UNIT);
+        uint256[] memory cs = new uint256[](1);
+        cs[0] = 777;
+        vm.expectRevert(abi.encodeWithSelector(SeedLock.TransferShortfall.selector));
+        feeLock.lock(1, WEEK, cs);
     }
 
     function testRejectsBadEphemeralKey() public {

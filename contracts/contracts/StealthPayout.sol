@@ -12,6 +12,11 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 /// no payment links to their other wallets or to each other.
 ///
 /// Anyone can pay through it; it holds nothing between calls.
+///
+/// Announcements come from this contract, not the canonical ERC-5564
+/// Announcer, so a wallet must scan this address. Every announcement names
+/// the payer as `caller`, so payments from one payer can be grouped; the
+/// recipients stay unlinkable.
 contract StealthPayout is ReentrancyGuard {
     using SafeERC20 for IERC20;
 
@@ -66,9 +71,13 @@ contract StealthPayout is ReentrancyGuard {
         for (uint256 i = 0; i < n; i++) _checkPayment(payments[i]);
         for (uint256 i = 0; i < n; i++) {
             Payment calldata p = payments[i];
+            // Announce what arrived, which is less than p.amount for a
+            // fee-on-transfer token.
+            uint256 before = token.balanceOf(p.stealthAddress);
             token.safeTransferFrom(msg.sender, p.stealthAddress, p.amount);
+            uint256 received = token.balanceOf(p.stealthAddress) - before;
             if (gasEach > 0) _send(p.stealthAddress, gasEach);
-            _announce(p, abi.encodePacked(p.viewTag, bytes4(0xa9059cbb), address(token), p.amount));
+            _announce(p, abi.encodePacked(p.viewTag, bytes4(0xa9059cbb), address(token), received));
         }
     }
 

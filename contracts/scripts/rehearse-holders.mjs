@@ -85,7 +85,7 @@ const token = (await send(holder, null, deployData(A.token), 'MockToken (stand-i
 const lock = (await send(holder, null, deployData(A.lock, [token, semaphore, UNIT, WEEK, 365 * 86400, WEEK]), 'SeedLock')).contractAddress;
 const [groupId] = await call(lock, A.lock, 'groupId');
 const start = await now();
-const vote = (await send(holder, null, deployData(A.vote, [semaphore, groupId, start, WEEK]), 'CanonVote')).contractAddress;
+const vote = (await send(holder, null, deployData(A.vote, [lock, start, WEEK]), 'CanonVote')).contractAddress;
 const payout = (await send(holder, null, deployData(A.payout), 'StealthPayout')).contractAddress;
 
 // ---- lock two units with identities derived from a wallet signature ----
@@ -121,8 +121,8 @@ ok('proposalMessage matches the contract', onchainMsg === pMsg);
 const proofTuple = (p) => [p.merkleTreeDepth, p.merkleTreeRoot, p.nullifier, p.message, p.scope, p.points];
 const pp = await generateProof(ids[0], group, pMsg, pScope, DEPTH, ARTIFACTS);
 await send(relayer, vote, iface(A.vote).encodeFunctionData('propose', [contentHash, uri, title, proofTuple(pp)]), 'propose (relayed, real proof)');
-const pid = proposalId(1, contentHash);
-const [onchainPid] = await call(vote, A.vote, 'proposalId', [1, contentHash]);
+const pid = proposalId(1, contentHash, uri, title);
+const [onchainPid] = await call(vote, A.vote, 'proposalId', [1, pMsg]);
 ok('proposalId matches the contract', onchainPid === pid);
 ok('relayer cannot change the title', await reverts(relayer, vote, iface(A.vote).encodeFunctionData('propose', [contentHash, uri, 'Other', proofTuple(pp)])));
 

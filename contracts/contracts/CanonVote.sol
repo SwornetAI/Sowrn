@@ -4,6 +4,13 @@ pragma solidity 0.8.28;
 import {ISemaphore} from "@semaphore-protocol/contracts/interfaces/ISemaphore.sol";
 import {ISemaphoreGroups} from "@semaphore-protocol/contracts/interfaces/ISemaphoreGroups.sol";
 
+/// The parts of SeedLock that CanonVote reads.
+interface IHolderLock {
+    function semaphore() external view returns (ISemaphore);
+    function groupId() external view returns (uint256);
+    function rootDuration() external view returns (uint256);
+}
+
 /// @title CanonVote
 /// @notice Anonymous weekly vote on what Seed reads next.
 ///
@@ -20,8 +27,13 @@ import {ISemaphoreGroups} from "@semaphore-protocol/contracts/interfaces/ISemaph
 ///
 /// Every proof of round r must use the group root recorded by the round's
 /// first action. Tokens withdrawn during the round and locked again under
-/// new identities are not in that root, so they cannot vote twice. SeedLock's
-/// rootDuration must be at least `roundLength` for that root to stay valid.
+/// new identities are not in that root, so they cannot vote twice. The
+/// constructor checks that SeedLock keeps replaced roots valid for at least
+/// `roundLength`, so the pinned root stays usable for the whole round.
+///
+/// A proposal's id covers its content hash, URI and title. Sending the same
+/// hash first with other metadata adds a second entry; it does not block the
+/// original.
 ///
 /// Nullifiers are stored here and proofs are only verified (a view call),
 /// so nobody can spend a pending vote's nullifier by sending its proof to
@@ -65,11 +77,11 @@ contract CanonVote {
     error InvalidProof();
     error ZeroAddress();
 
-    constructor(ISemaphore semaphore_, uint256 groupId_, uint64 start_, uint64 roundLength_) {
-        if (address(semaphore_) == address(0)) revert ZeroAddress();
-        if (roundLength_ == 0) revert BadRound();
-        semaphore = semaphore_;
-        groupId = groupId_;
+    constructor(IHolderLock lock_, uint64 start_, uint64 roundLength_) {
+        if (address(lock_) == address(0)) revert ZeroAddress();
+        if (roundLength_ == 0 || lock_.rootDuration() < roundLength_) revert BadRound();
+        semaphore = lock_.semaphore();
+        groupId = lock_.groupId();
         start = start_;
         roundLength = roundLength_;
     }
@@ -91,8 +103,9 @@ contract CanonVote {
         return uint256(keccak256(abi.encode(contentHash, uri, title)));
     }
 
-    function proposalId(uint64 ballotRound, bytes32 contentHash) public pure returns (uint256) {
-        return uint256(keccak256(abi.encode(ballotRound, contentHash)));
+    /// @param message proposalMessage(contentHash, uri, title)
+    function proposalId(uint64 ballotRound, uint256 message) public pure returns (uint256) {
+        return uint256(keccak256(abi.encode(ballotRound, message)));
     }
 
     /// @notice Put a text on next round's ballot. `contentHash` is the sha256
@@ -107,9 +120,10 @@ contract CanonVote {
         if (bytes(uri).length > MAX_URI || bytes(title).length > MAX_TITLE) revert TooLong();
         uint64 round = currentRound();
         if (proof.scope != proposeScope(round)) revert BadScope();
-        if (proof.message != proposalMessage(contentHash, uri, title)) revert BadMessage();
+        uint256 message = proposalMessage(contentHash, uri, title);
+        if (proof.message != message) revert BadMessage();
         uint64 next = round + 1;
-        id = proposalId(next, contentHash);
+        id = proposalId(next, message);
         if (proposals[id].ballot != 0) revert AlreadyProposed();
         _useProof(round, proof);
         proposals[id] = Proposal({ballot: next, contentHash: contentHash, votes: 0});
@@ -129,8 +143,18 @@ contract CanonVote {
         emit Voted(round, id, p.votes);
     }
 
-    function ballot(uint64 round) external view returns (uint256[] memory) {
-        return ballots[round];
+    function ballotLength(uint64 round) external view returns (uint256) {
+        return ballots[round].length;
+    }
+
+    /// @notice Up to `limit` proposal ids of a ballot, starting at `offset`.
+    function ballot(uint64 round, uint256 offset, uint256 limit) external view returns (uint256[] memory ids) {
+        uint256[] storage all = ballots[round];
+        if (offset >= all.length) return ids;
+        uint256 n = all.length - offset;
+        if (n > limit) n = limit;
+        ids = new uint256[](n);
+        for (uint256 i = 0; i < n; i++) ids[i] = all[offset + i];
     }
 
     /// Pin the round's root on its first action, then check the proof against it.

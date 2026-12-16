@@ -193,7 +193,7 @@ async function main() {
   const lock = await deploy('SeedLock', deployData(A.lock, A.lock.bytecode, [TOKEN, semaphore, BigInt(cfg.unit), cfg.minDuration, cfg.maxDuration, cfg.roundLength]));
   const lockI = new Interface(A.lock.abi);
   const groupId = Number(lockI.decodeFunctionResult('groupId', await rpc('eth_call', [{ to: lock, data: lockI.encodeFunctionData('groupId') }, 'latest']))[0]);
-  const vote = await deploy('CanonVote', deployData(A.vote, A.vote.bytecode, [semaphore, groupId, cfg.roundStart, cfg.roundLength]));
+  const vote = await deploy('CanonVote', deployData(A.vote, A.vote.bytecode, [lock, cfg.roundStart, cfg.roundLength]));
   const payout = await deploy('StealthPayout', A.payout.bytecode);
 
   // Read back the wiring before switching the app on.

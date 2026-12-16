@@ -89,9 +89,9 @@ export function proposalMessage(contentHash, uri, title) {
   return BigInt(kHex(head + uriTail + strTail(title)));
 }
 
-/** keccak256(abi.encode(uint64 ballot, bytes32 contentHash)) */
-export function proposalId(ballot, contentHash) {
-  return BigInt(kHex(word(ballot) + strip(contentHash).padStart(64, '0')));
+/** keccak256(abi.encode(uint64 ballot, uint256 proposalMessage(...))) */
+export function proposalId(ballot, contentHash, uri, title) {
+  return BigInt(kHex(word(ballot) + word(proposalMessage(contentHash, uri, title))));
 }
 
 /** Round number of CanonVote at a unix time (seconds). */
@@ -132,7 +132,6 @@ export const SELECTORS = {
   vote: keccakText(`vote(uint256,${PROOF_TUPLE})`).slice(0, 10),
   getMerkleTreeRoot: keccakText('getMerkleTreeRoot(uint256)').slice(0, 10),
   proposals: keccakText('proposals(uint256)').slice(0, 10),
-  ballot: keccakText('ballot(uint64)').slice(0, 10),
 };
 
 const proofWords = (p) => word(p.merkleTreeDepth) + word(p.merkleTreeRoot) + word(p.nullifier) + word(p.message) + word(p.scope) + p.points.map(word).join('');

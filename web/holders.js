@@ -69,6 +69,8 @@ async function sendTx(to, data, label) {
   if (parseInt(await eth.request({ method: 'eth_chainId' }), 16) !== cfg.chainId) throw new Error(`your wallet is not on ${chain?.name || 'Robinhood Chain'}; switch to it and try again`);
   const [current] = await eth.request({ method: 'eth_accounts' });
   if (String(current || '').toLowerCase() !== w.from) throw new Error('the wallet account changed since you connected; reload the page and connect again');
+  // Simulate first, so a call that would revert costs no gas.
+  try { await rpc('eth_call', [{ from: w.from, to, data }, 'latest']); } catch (e) { throw new Error(`${label} would fail: ${e.message}`); }
   const hash = await eth.request({ method: 'eth_sendTransaction', params: [{ from: w.from, to, data, chainId: hexOf(cfg.chainId) }] });
   for (let i = 0; i < 90; i++) {
     await new Promise((r) => setTimeout(r, 2000));
@@ -141,6 +143,19 @@ function indexIdentities() {
     if (mine.has(c)) { w.used.set(c, i); misses = 0; } else misses++;
   }
   w.nextIndex = w.used.size ? Math.max(...w.used.values()) + 1 : 0;
+}
+
+// The next `n` identities that are not in the group yet. Anyone can copy a
+// pending lock's commitments into a lock of their own, which makes the
+// original revert; those indexes are skipped on the next try.
+function freshCommitments(n) {
+  const out = [];
+  for (let i = w.nextIndex; out.length < n && i < w.nextIndex + 4096; i++) {
+    const c = identity(i).commitment;
+    if (!w.leafSet.has(String(c))) out.push(c);
+  }
+  if (out.length < n) throw new Error('no unused identities left for this wallet');
+  return out;
 }
 
 const activeIdentities = () => [...w.used.entries()].filter(([c]) => w.leafSet.has(c)).map(([, i]) => identity(i));
@@ -280,9 +295,10 @@ async function lock(ev) {
   const ok = confirm(`Lock ${fmtUnits(amount, cfg.token.decimals)} ${sym} for ${days} days?\n\nTwo transactions: approve, then lock. The tokens come back only after the lock ends. Anyone can see that this wallet locked; nobody can see how it votes.`);
   if (!ok) return;
   const duration = Math.round(days * 86400);
-  const commitments = Array.from({ length: units }, (_, i) => identity(w.nextIndex + i).commitment);
   $('h-lock-btn').disabled = true;
   try {
+    await loadGroup();
+    const commitments = freshCommitments(units);
     setStatus('h-lock-status', 'Approve in your wallet…');
     await sendTx(cfg.token.address, `${sel('approve(address,uint256)')}${addrWord(cfg.lock.address)}${word(amount)}`, 'Approve');
     setStatus('h-lock-status', 'Lock in your wallet…');
@@ -298,21 +314,35 @@ async function lock(ev) {
   renderLocks();
 }
 
+// Merkle siblings for each commitment of a lock, in removal order.
+function withdrawSiblings(l) {
+  const g = new lib.Group(w.group.members);
+  return l.commitments.map((c) => {
+    const idx = g.indexOf(c);
+    if (idx < 0) throw new Error('a membership of this lock is missing from the group');
+    const { siblings } = g.generateMerkleProof(idx);
+    g.removeMember(idx);
+    return siblings;
+  });
+}
+
 async function withdraw(l, btn) {
   const ok = confirm(`Withdraw lock #${l.id}?\n\nIts ${l.units} membership${l.units === 1 ? '' : 's'} leave the holder group and the tokens return to this wallet.`);
   if (!ok) return;
   btn.disabled = true;
   try {
-    await loadGroup();
-    const g = new lib.Group(w.group.members);
-    const siblings = [];
-    for (const c of l.commitments) {
-      const idx = g.indexOf(c);
-      if (idx < 0) throw new Error('a membership of this lock is missing from the group');
-      siblings.push(g.generateMerkleProof(idx).siblings);
-      g.removeMember(idx);
+    // The siblings go stale if another lock or withdrawal lands first; then
+    // rebuild them from the new group and try again.
+    for (let attempt = 1; ; attempt++) {
+      await loadGroup();
+      try {
+        await sendTx(cfg.lock.address, withdrawCalldata(l.id, withdrawSiblings(l)), 'Withdraw');
+        break;
+      } catch (e) {
+        if (e.code === 4001 || attempt === 3 || !/revert|would fail/i.test(e.message)) throw e;
+        setStatus('h-status', 'The holder group changed meanwhile. Rebuilding the withdrawal…');
+      }
     }
-    await sendTx(cfg.lock.address, withdrawCalldata(l.id, siblings), 'Withdraw');
     await Promise.all([loadGroup(), loadLocks()]);
   } catch (e) {
     btn.disabled = false;
