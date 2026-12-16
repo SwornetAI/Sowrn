@@ -1,0 +1,517 @@
+{
+  "SeedArchive": {
+    "bytecode": "0x6080604052348015600e575f5ffd5b506102388061001c5f395ff3fe608060405234801561000f575f5ffd5b5060043610610034575f3560e01c80633d31c804146100385780639ca02b4114610054575b5f5ffd5b6100426202000081565b60405190815260200160405180910390f35b61004261006236600461014f565b5f81810361008357604051634cef75c960e01b815260040160405180910390fd5b620200008211156100ae57604051634a7d0a9960e01b81526004810183905260240160405180910390fd5b600283836040516100c09291906101dc565b602060405180830381855afa1580156100db573d5f5f3e3d5ffd5b5050506040513d601f19601f820116820180604052508101906100fe91906101eb565b6040805163ffffffff8581168252336020830152929350839287169188917f691dee70c514641f9aae203f9bd20e979e57b8f1c9eb03589add97ec623f520e910160405180910390a4949350505050565b5f5f5f5f60608587031215610162575f5ffd5b84359350602085013563ffffffff8116811461017c575f5ffd5b9250604085013567ffffffffffffffff811115610197575f5ffd5b8501601f810187136101a7575f5ffd5b803567ffffffffffffffff8111156101bd575f5ffd5b8760208284010111156101ce575f5ffd5b949793965060200194505050565b818382375f9101908152919050565b5f602082840312156101fb575f5ffd5b505191905056fea2646970667358221220c7bf49e4fa31fa2ff54de75859704a5149554cd7c5416410aaa37996cf725c8864736f6c634300081c0033",
+    "selectors": {
+      "MAX_PIECE": "0x3d31c804",
+      "publish": "0x9ca02b41"
+    },
+    "events": {
+      "PiecePublished": "0x691dee70c514641f9aae203f9bd20e979e57b8f1c9eb03589add97ec623f520e"
+    },
+    "abi": [
+      {
+        "inputs": [],
+        "name": "EmptyPiece",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "length",
+            "type": "uint256"
+          }
+        ],
+        "name": "PieceTooLarge",
+        "type": "error"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "manifest",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "internalType": "uint32",
+            "name": "index",
+            "type": "uint32"
+          },
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "sha256Hash",
+            "type": "bytes32"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint32",
+            "name": "length",
+            "type": "uint32"
+          },
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "publisher",
+            "type": "address"
+          }
+        ],
+        "name": "PiecePublished",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "MAX_PIECE",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "manifest",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint32",
+            "name": "index",
+            "type": "uint32"
+          },
+          {
+            "internalType": "bytes",
+            "name": "data",
+            "type": "bytes"
+          }
+        ],
+        "name": "publish",
+        "outputs": [
+          {
+            "internalType": "bytes32",
+            "name": "hash",
+            "type": "bytes32"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ]
+  },
+  "ReceiptAnchor": {
+    "bytecode": "0x6080604052348015600e575f5ffd5b5061049b8061001c5f395ff3fe608060405234801561000f575f5ffd5b506004361061004a575f3560e01c806374574eab1461004e5780639591a61014610063578063bf610b72146100a9578063eecdf927146100bc575b5f5ffd5b61006161005c366004610356565b6100cf565b005b61008c61007136600461038c565b5f6020819052908152604090205467ffffffffffffffff1681565b60405167ffffffffffffffff909116815260200160405180910390f35b61008c6100b73660046103a3565b610173565b6100616100ca36600461038c565b6102c4565b816100ed5760405163f456040360e01b815260040160405180910390fd5b5f8281526020819052604081205467ffffffffffffffff169003610134575f828152602081905260409020805467ffffffffffffffff19164267ffffffffffffffff161790555b60405163ffffffff8216815282907fc29adcd0845ee582e2fd2c72c9eb59b04c906cfbff492932739ea2dfac6e76b99060200160405180910390a25050565b5f84815b84811015610290575f86868381811061019257610192610424565b90506020020135905080831061021657604080516020810183905290810184905260029060600160408051601f19818403018152908290526101d391610438565b602060405180830381855afa1580156101ee573d5f5f3e3d5ffd5b5050506040513d601f19601f82011682018060405250810190610211919061044e565b610285565b604080516020810185905290810182905260029060600160408051601f198184030181529082905261024791610438565b602060405180830381855afa158015610262573d5f5f3e3d5ffd5b5050506040513d601f19601f82011682018060405250810190610285919061044e565b925050600101610177565b508281146102a1575f9150506102bc565b50505f8181526020819052604090205467ffffffffffffffff165b949350505050565b806102e25760405163f456040360e01b815260040160405180910390fd5b5f8181526020819052604081205467ffffffffffffffff169003610329575f818152602081905260409020805467ffffffffffffffff19164267ffffffffffffffff161790555b60405181907fc8f7565859107929ba4b285bfb17dfba069f69ab64447f49d6fecb70f6bd552b905f90a250565b5f5f60408385031215610367575f5ffd5b82359150602083013563ffffffff81168114610381575f5ffd5b809150509250929050565b5f6020828403121561039c575f5ffd5b5035919050565b5f5f5f5f606085870312156103b6575f5ffd5b84359350602085013567ffffffffffffffff8111156103d3575f5ffd5b8501601f810187136103e3575f5ffd5b803567ffffffffffffffff8111156103f9575f5ffd5b8760208260051b840101111561040d575f5ffd5b949760209190910196509394604001359392505050565b634e487b7160e01b5f52603260045260245ffd5b5f82518060208501845e5f920191825250919050565b5f6020828403121561045e575f5ffd5b505191905056fea264697066735822122043dd50b2e82b027916287e3e4a4f7afbd603d8749df528918757b444777a706664736f6c634300081c0033",
+    "selectors": {
+      "anchor": "0xeecdf927",
+      "anchorRoot": "0x74574eab",
+      "anchoredAt": "0x9591a610",
+      "provenAt": "0xbf610b72"
+    },
+    "events": {
+      "Anchored": "0xc8f7565859107929ba4b285bfb17dfba069f69ab64447f49d6fecb70f6bd552b",
+      "RootAnchored": "0xc29adcd0845ee582e2fd2c72c9eb59b04c906cfbff492932739ea2dfac6e76b9"
+    },
+    "abi": [
+      {
+        "inputs": [],
+        "name": "Zero",
+        "type": "error"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "commitment",
+            "type": "bytes32"
+          }
+        ],
+        "name": "Anchored",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "root",
+            "type": "bytes32"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint32",
+            "name": "leaves",
+            "type": "uint32"
+          }
+        ],
+        "name": "RootAnchored",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "commitment",
+            "type": "bytes32"
+          }
+        ],
+        "name": "anchor",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "root",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint32",
+            "name": "leaves",
+            "type": "uint32"
+          }
+        ],
+        "name": "anchorRoot",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "",
+            "type": "bytes32"
+          }
+        ],
+        "name": "anchoredAt",
+        "outputs": [
+          {
+            "internalType": "uint64",
+            "name": "",
+            "type": "uint64"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "leaf",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32[]",
+            "name": "proof",
+            "type": "bytes32[]"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "root",
+            "type": "bytes32"
+          }
+        ],
+        "name": "provenAt",
+        "outputs": [
+          {
+            "internalType": "uint64",
+            "name": "",
+            "type": "uint64"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      }
+    ]
+  },
+  "SeedRegistry": {
+    "bytecode": "0x60a0604052348015600e575f5ffd5b50604051610a33380380610a33833981016040819052602b91603b565b6001600160a01b03166080526066565b5f60208284031215604a575f5ffd5b81516001600160a01b0381168114605f575f5ffd5b9392505050565b6080516109af6100845f395f818160d8015261013101526109af5ff3fe608060405234801561000f575f5ffd5b5060043610610060575f3560e01c806306661abd146100645780630e5ceb471461007a57806327258b221461008d57806352bfe789146100be5780638c72c54e146100d35780639507d39a14610112575b5f5ffd5b5f545b6040519081526020015b60405180910390f35b61006761008836600461069c565b610125565b6100ae61009b366004610716565b5f90815260016020526040902054151590565b6040519015158152602001610071565b6100c66103c9565b604051610071919061072d565b6100fa7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b039091168152602001610071565b6100c6610120366004610716565b610537565b5f336001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000161461016f57604051633664441d60e11b815260040160405180910390fd5b8461018d57604051631705608160e11b815260040160405180910390fd5b5f85815260016020526040902054156101c157604051633be57b3960e11b8152600481018690526024015b60405180910390fd5b5f8054908190036101f35784156101ee57604051630c45b2fb60e21b8152600481018690526024016101b8565b610270565b5f85815260016020526040812054900361022357604051630c45b2fb60e21b8152600481018690526024016101b8565b845f6102306001846107b9565b81548110610240576102406107d2565b905f5260205f2090600402015f01541461027057604051633b07da5160e11b8152600481018690526024016101b8565b5f6040518060a00160405280888152602001878152602001426001600160401b03168152602001436001600160401b0316815260200186868080601f0160208091040260200160405190810160405280939291908181526020018383808284375f9201829052509390945250508354600181810186559482526020918290208451600490920201908155908301519381019390935550604081015160028301805460608401516001600160401b03908116600160401b026fffffffffffffffffffffffffffffffff199092169316929092179190911790556080810151909190600382019061035f908261087e565b50505080600161036f9190610938565b60015f8881526020019081526020015f20819055508486827f815e720e9695221e5751cf616080c935a8b3d6211f069fd406ccf25f1ca79ad987876040516103b892919061094b565b60405180910390a495945050505050565b6104096040518060a001604052805f81526020015f81526020015f6001600160401b031681526020015f6001600160401b03168152602001606081525090565b5f8054900361042b57604051630e2e77eb60e11b815260040160405180910390fd5b5f805461043a906001906107b9565b8154811061044a5761044a6107d2565b5f9182526020918290206040805160a08101825260049093029091018054835260018101549383019390935260028301546001600160401b0380821692840192909252600160401b90041660608201526003820180549192916080840191906104b2906107fa565b80601f01602080910402602001604051908101604052809291908181526020018280546104de906107fa565b80156105295780601f1061050057610100808354040283529160200191610529565b820191905f5260205f20905b81548152906001019060200180831161050c57829003601f168201915b505050505081525050905090565b6105776040518060a001604052805f81526020015f81526020015f6001600160401b031681526020015f6001600160401b03168152602001606081525090565b5f54821061059b57604051633797db4f60e11b8152600481018390526024016101b8565b5f82815481106105ad576105ad6107d2565b5f9182526020918290206040805160a08101825260049093029091018054835260018101549383019390935260028301546001600160401b0380821692840192909252600160401b9004166060820152600382018054919291608084019190610615906107fa565b80601f0160208091040260200160405190810160405280929190818152602001828054610641906107fa565b801561068c5780601f106106635761010080835404028352916020019161068c565b820191905f5260205f20905b81548152906001019060200180831161066f57829003601f168201915b5050505050815250509050919050565b5f5f5f5f606085870312156106af575f5ffd5b843593506020850135925060408501356001600160401b038111156106d2575f5ffd5b8501601f810187136106e2575f5ffd5b80356001600160401b038111156106f7575f5ffd5b876020828401011115610708575f5ffd5b949793965060200194505050565b5f60208284031215610726575f5ffd5b5035919050565b6020815281516020820152602082015160408201526001600160401b0360408301511660608201526001600160401b0360608301511660808201525f608083015160a08084015280518060c0850152806020830160e086015e5f60e0828601015260e0601f19601f8301168501019250505092915050565b634e487b7160e01b5f52601160045260245ffd5b818103818111156107cc576107cc6107a5565b92915050565b634e487b7160e01b5f52603260045260245ffd5b634e487b7160e01b5f52604160045260245ffd5b600181811c9082168061080e57607f821691505b60208210810361082c57634e487b7160e01b5f52602260045260245ffd5b50919050565b601f82111561087957805f5260205f20601f840160051c810160208510156108575750805b601f840160051c820191505b81811015610876575f8155600101610863565b50505b505050565b81516001600160401b03811115610897576108976107e6565b6108ab816108a584546107fa565b84610832565b6020601f8211600181146108dd575f83156108c65750848201515b5f19600385901b1c1916600184901b178455610876565b5f84815260208120601f198516915b8281101561090c57878501518255602094850194600190920191016108ec565b508482101561092957868401515f19600387901b60f8161c191681555b50505050600190811b01905550565b808201808211156107cc576107cc6107a5565b60208152816020820152818360408301375f818301604090810191909152601f909201601f1916010191905056fea264697066735822122027afae1e0b86b37982e744bb06623520994a71b3125d49665e9d7291dea567d664736f6c634300081c0033",
+    "selectors": {
+      "count": "0x06661abd",
+      "get": "0x9507d39a",
+      "isRegistered": "0x27258b22",
+      "latest": "0x52bfe789",
+      "publisher": "0x8c72c54e",
+      "register": "0x0e5ceb47"
+    },
+    "events": {
+      "VersionRegistered": "0x815e720e9695221e5751cf616080c935a8b3d6211f069fd406ccf25f1ca79ad9"
+    },
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "publisher_",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "manifest",
+            "type": "bytes32"
+          }
+        ],
+        "name": "AlreadyRegistered",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "NoVersions",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "NotPublisher",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "index",
+            "type": "uint256"
+          }
+        ],
+        "name": "OutOfRange",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "parent",
+            "type": "bytes32"
+          }
+        ],
+        "name": "ParentNotLatest",
+        "type": "error"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "parent",
+            "type": "bytes32"
+          }
+        ],
+        "name": "UnknownParent",
+        "type": "error"
+      },
+      {
+        "inputs": [],
+        "name": "ZeroManifest",
+        "type": "error"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "uint256",
+            "name": "index",
+            "type": "uint256"
+          },
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "manifest",
+            "type": "bytes32"
+          },
+          {
+            "indexed": true,
+            "internalType": "bytes32",
+            "name": "parent",
+            "type": "bytes32"
+          },
+          {
+            "indexed": false,
+            "internalType": "string",
+            "name": "uri",
+            "type": "string"
+          }
+        ],
+        "name": "VersionRegistered",
+        "type": "event"
+      },
+      {
+        "inputs": [],
+        "name": "count",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "index",
+            "type": "uint256"
+          }
+        ],
+        "name": "get",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "manifest",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "parent",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "uint64",
+                "name": "registeredAt",
+                "type": "uint64"
+              },
+              {
+                "internalType": "uint64",
+                "name": "blockNumber",
+                "type": "uint64"
+              },
+              {
+                "internalType": "string",
+                "name": "uri",
+                "type": "string"
+              }
+            ],
+            "internalType": "struct SeedRegistry.Version",
+            "name": "",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "manifest",
+            "type": "bytes32"
+          }
+        ],
+        "name": "isRegistered",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "latest",
+        "outputs": [
+          {
+            "components": [
+              {
+                "internalType": "bytes32",
+                "name": "manifest",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "bytes32",
+                "name": "parent",
+                "type": "bytes32"
+              },
+              {
+                "internalType": "uint64",
+                "name": "registeredAt",
+                "type": "uint64"
+              },
+              {
+                "internalType": "uint64",
+                "name": "blockNumber",
+                "type": "uint64"
+              },
+              {
+                "internalType": "string",
+                "name": "uri",
+                "type": "string"
+              }
+            ],
+            "internalType": "struct SeedRegistry.Version",
+            "name": "",
+            "type": "tuple"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "publisher",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "bytes32",
+            "name": "manifest",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "parent",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "string",
+            "name": "uri",
+            "type": "string"
+          }
+        ],
+        "name": "register",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "index",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ]
+  }
+}

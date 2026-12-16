@@ -1,0 +1,45 @@
+Q: Can you explain what Bitcoin is?
+A: Bitcoin is the first cryptocurrency. It is digital money that people send to each other over the internet without a bank. Every payment is recorded on a public ledger called the Bitcoin blockchain.
+
+Q: what's a blockchain
+A: A blockchain is a shared record of transactions that many computers keep together. Transactions are grouped into blocks, and each block points to the one before it with a hash, so old records cannot be changed without everyone noticing.
+
+Q: How do stablecoins keep their price?
+A: A stablecoin is a cryptocurrency that tries to stay at the same value as a normal currency like the dollar. People use it to pay and to hold value without price swings.
+
+Q: Why should I never share my recovery phrase?
+A: Because your recovery phrase can rebuild your wallet on any device. Whoever has it can move all your funds, and blockchain transfers cannot be reversed.
+
+Q: What does a crypto wallet actually store?
+A: A wallet stores the keys that control your crypto. It shows your address so others can pay you, and it signs your transactions when you send coins.
+
+Q: What is the difference between Bitcoin and Ethereum?
+A: Bitcoin is mainly digital money with a fixed supply of 21 million. Ethereum is a platform for smart contracts, and its coin ETH pays for running them. Bitcoin uses proof of work; Ethereum uses proof of stake.
+
+Q: How do I know if a token is a scam?
+A: Most people do not need to worry about losing their crypto. Keep your seed phrase offline and private, ignore direct messages offering help or prizes, double check every website address, and never sign a transaction you do not understand.
+
+Q: What does gas pay for?
+A: Gas is the fee you pay to use a blockchain such as Ethereum. Every transaction uses some computation, and you pay for it in the chain's native coin, usually ETH.
+
+Q: Is Robinhood Chain a layer 2?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: What can I do with Swornet?
+A: You can ask me questions, check every answer with a receipt anyone can replay, lend your browser to train the next version with Grow, play the hourly word game in Arena, and call me from code through the paid API for agents.
+
+Q: Explain proof of stake in simple words.
+A: People lock up coins as a deposit. The network picks some of them to add the next block, and they earn a reward. If they cheat, they lose part of their deposit.
+
+Q: What is a validator node?
+A: A validator node is a computer that checks transactions and proposes new blocks on a proof of stake chain. It locks up coins as a stake and can lose some of them if it cheats.
+
+Q: What is an exit scam?
+A: An exit scam is when the people running a crypto project or exchange suddenly disappear with users' money. A rug pull is one kind of exit scam.
+
+Q: Should I buy a memecoin?
+A: I don't know, and I won't guess. I'm a tiny model with no live data, and prices depend on things no one can foresee. This is not financial advice.
+
+Q: Who made Swornet?
+A: Swornet was built by an independent team and is raised by its community. Anyone can help train me with Grow, and holders will vote on what I learn next.
+

@@ -1,0 +1,553 @@
+{
+ "tokens": 29097990,
+ "tokensSha256": "4a3b5d2c1f974a798e09977a65036337560d51bc210a39035674e32cd8499b7a",
+ "parent": {
+  "version": "0.2.0",
+  "tokensSha256": "7f28f89cbc98976102e5cc0a485e1dea408d1d0a1f4b1befbf3b06f508163085"
+ },
+ "mix": {
+  "qaPairs": 2439,
+  "rewordings": 918,
+  "qaRepeat": 24,
+  "wikiDocs": 269,
+  "wikiRepeat": 3,
+  "cryptoTokens": 5099526,
+  "replayTokens": 23998464
+ },
+ "sources": {
+  "crypto-qa": {
+   "file": "data/v3/crypto-qa.json",
+   "sha256": "9c94079a1c8f684554d029dc4125e95ca8acfb88a1802bc8a2eb11644ed7ff31",
+   "licence": "CC0-1.0. Written for Swornet; facts checked against Wikipedia and the project's own README."
+  },
+  "extra-qa": {
+   "file": "data/v3/extra-qa.json",
+   "sha256": "5951dc16fa15d45577f73462ed055567ae03ca6cfcf6ab0b3e2762bc70de372d",
+   "licence": "CC0-1.0. Written for Swornet."
+  },
+  "wikipedia": {
+   "licence": "CC BY-SA 4.0 (English Wikipedia, plain-text extracts)",
+   "articles": [
+    {
+     "title": "Bitcoin",
+     "url": "https://en.wikipedia.org/wiki/Bitcoin",
+     "revid": 1391263927,
+     "chars": 28007
+    },
+    {
+     "title": "Ethereum",
+     "url": "https://en.wikipedia.org/wiki/Ethereum",
+     "revid": 1391100373,
+     "chars": 26702
+    },
+    {
+     "title": "Blockchain",
+     "url": "https://en.wikipedia.org/wiki/Blockchain",
+     "revid": 1391263987,
+     "chars": 43336
+    },
+    {
+     "title": "Cryptocurrency",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency",
+     "revid": 1389619737,
+     "chars": 70800
+    },
+    {
+     "title": "Cryptocurrency wallet",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency_wallet",
+     "revid": 1390575932,
+     "chars": 11949
+    },
+    {
+     "title": "Smart contract",
+     "url": "https://en.wikipedia.org/wiki/Smart_contract",
+     "revid": 1388605168,
+     "chars": 10590
+    },
+    {
+     "title": "Stablecoin",
+     "url": "https://en.wikipedia.org/wiki/Stablecoin",
+     "revid": 1386262714,
+     "chars": 30246
+    },
+    {
+     "title": "Decentralized finance",
+     "url": "https://en.wikipedia.org/wiki/Decentralized_finance",
+     "revid": 1391266203,
+     "chars": 15810
+    },
+    {
+     "title": "Non-fungible token",
+     "url": "https://en.wikipedia.org/wiki/Non-fungible_token",
+     "revid": 1386675895,
+     "chars": 34904
+    },
+    {
+     "title": "Proof of work",
+     "url": "https://en.wikipedia.org/wiki/Proof_of_work",
+     "revid": 1388546146,
+     "chars": 19205
+    },
+    {
+     "title": "Proof of stake",
+     "url": "https://en.wikipedia.org/wiki/Proof_of_stake",
+     "revid": 1373286584,
+     "chars": 9975
+    },
+    {
+     "title": "Bitcoin protocol",
+     "url": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+     "revid": 1391307409,
+     "chars": 13718
+    },
+    {
+     "title": "Satoshi Nakamoto",
+     "url": "https://en.wikipedia.org/wiki/Satoshi_Nakamoto",
+     "revid": 1391274344,
+     "chars": 20387
+    },
+    {
+     "title": "Cryptographic hash function",
+     "url": "https://en.wikipedia.org/wiki/Cryptographic_hash_function",
+     "revid": 1389667232,
+     "chars": 30059
+    },
+    {
+     "title": "SHA-2",
+     "url": "https://en.wikipedia.org/wiki/SHA-2",
+     "revid": 1391288371,
+     "chars": 25840
+    },
+    {
+     "title": "Public-key cryptography",
+     "url": "https://en.wikipedia.org/wiki/Public-key_cryptography",
+     "revid": 1391694274,
+     "chars": 20972
+    },
+    {
+     "title": "Digital signature",
+     "url": "https://en.wikipedia.org/wiki/Digital_signature",
+     "revid": 1385991253,
+     "chars": 24783
+    },
+    {
+     "title": "Merkle tree",
+     "url": "https://en.wikipedia.org/wiki/Merkle_tree",
+     "revid": 1389856756,
+     "chars": 5833
+    },
+    {
+     "title": "Byzantine fault",
+     "url": "https://en.wikipedia.org/wiki/Byzantine_fault",
+     "revid": 1388301596,
+     "chars": 17105
+    },
+    {
+     "title": "Double-spending",
+     "url": "https://en.wikipedia.org/wiki/Double-spending",
+     "revid": 1391266553,
+     "chars": 5413
+    },
+    {
+     "title": "Decentralized application",
+     "url": "https://en.wikipedia.org/wiki/Decentralized_application",
+     "revid": 1390716519,
+     "chars": 4807
+    },
+    {
+     "title": "Decentralized finance",
+     "url": "https://en.wikipedia.org/wiki/Decentralized_finance",
+     "revid": 1391266203,
+     "chars": 15810
+    },
+    {
+     "title": "Cryptocurrency exchange",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency_exchange",
+     "revid": 1389526332,
+     "chars": 9367
+    },
+    {
+     "title": "Initial coin offering",
+     "url": "https://en.wikipedia.org/wiki/Initial_coin_offering",
+     "revid": 1389622589,
+     "chars": 8200
+    },
+    {
+     "title": "Tether (cryptocurrency)",
+     "url": "https://en.wikipedia.org/wiki/Tether_(cryptocurrency)",
+     "revid": 1391344930,
+     "chars": 29159
+    },
+    {
+     "title": "USDC (cryptocurrency)",
+     "url": "https://en.wikipedia.org/wiki/USDC_(cryptocurrency)",
+     "revid": 1390512497,
+     "chars": 3168
+    },
+    {
+     "title": "Solana (blockchain platform)",
+     "url": "https://en.wikipedia.org/wiki/Solana_(blockchain_platform)",
+     "revid": 1387581256,
+     "chars": 6916
+    },
+    {
+     "title": "Cardano (blockchain platform)",
+     "url": "https://en.wikipedia.org/wiki/Cardano_(blockchain_platform)",
+     "revid": 1389618920,
+     "chars": 9255
+    },
+    {
+     "title": "Dogecoin",
+     "url": "https://en.wikipedia.org/wiki/Dogecoin",
+     "revid": 1387634476,
+     "chars": 16480
+    },
+    {
+     "title": "Litecoin",
+     "url": "https://en.wikipedia.org/wiki/Litecoin",
+     "revid": 1388416569,
+     "chars": 3569
+    },
+    {
+     "title": "Monero",
+     "url": "https://en.wikipedia.org/wiki/Monero",
+     "revid": 1390126321,
+     "chars": 10519
+    },
+    {
+     "title": "Zcash",
+     "url": "https://en.wikipedia.org/wiki/Zcash",
+     "revid": 1391277157,
+     "chars": 6523
+    },
+    {
+     "title": "Zero-knowledge proof",
+     "url": "https://en.wikipedia.org/wiki/Zero-knowledge_proof",
+     "revid": 1378486867,
+     "chars": 35490
+    },
+    {
+     "title": "Vitalik Buterin",
+     "url": "https://en.wikipedia.org/wiki/Vitalik_Buterin",
+     "revid": 1389479841,
+     "chars": 9653
+    },
+    {
+     "title": "Hal Finney (computer scientist)",
+     "url": "https://en.wikipedia.org/wiki/Hal_Finney_(computer_scientist)",
+     "revid": 1389892749,
+     "chars": 4599
+    },
+    {
+     "title": "Bitcoin Cash",
+     "url": "https://en.wikipedia.org/wiki/Bitcoin_Cash",
+     "revid": 1383105966,
+     "chars": 9351
+    },
+    {
+     "title": "Lightning Network",
+     "url": "https://en.wikipedia.org/wiki/Lightning_Network",
+     "revid": 1389479113,
+     "chars": 5266
+    },
+    {
+     "title": "Uniswap",
+     "url": "https://en.wikipedia.org/wiki/Uniswap",
+     "revid": 1388594111,
+     "chars": 5131
+    },
+    {
+     "title": "Polygon (blockchain)",
+     "url": "https://en.wikipedia.org/wiki/Polygon_(blockchain)",
+     "revid": 1384416088,
+     "chars": 4488
+    },
+    {
+     "title": "Chainlink (blockchain oracle)",
+     "url": "https://en.wikipedia.org/wiki/Chainlink_(blockchain_oracle)",
+     "revid": 1391264715,
+     "chars": 3676
+    },
+    {
+     "title": "Cryptocurrency bubble",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency_bubble",
+     "revid": 1390953828,
+     "chars": 16539
+    },
+    {
+     "title": "Pump and dump",
+     "url": "https://en.wikipedia.org/wiki/Pump_and_dump",
+     "revid": 1391273433,
+     "chars": 16213
+    },
+    {
+     "title": "Exit scam",
+     "url": "https://en.wikipedia.org/wiki/Exit_scam",
+     "revid": 1383129112,
+     "chars": 4724
+    },
+    {
+     "title": "Ponzi scheme",
+     "url": "https://en.wikipedia.org/wiki/Ponzi_scheme",
+     "revid": 1389859334,
+     "chars": 18993
+    },
+    {
+     "title": "Phishing",
+     "url": "https://en.wikipedia.org/wiki/Phishing",
+     "revid": 1391708556,
+     "chars": 20358
+    },
+    {
+     "title": "Market capitalization",
+     "url": "https://en.wikipedia.org/wiki/Market_capitalization",
+     "revid": 1388972480,
+     "chars": 7559
+    },
+    {
+     "title": "Meme coin",
+     "url": "https://en.wikipedia.org/wiki/Meme_coin",
+     "revid": 1387481126,
+     "chars": 5173
+    },
+    {
+     "title": "Robinhood (company)",
+     "url": "https://en.wikipedia.org/wiki/Robinhood_(company)",
+     "revid": 1391133269,
+     "chars": 16261
+    },
+    {
+     "title": "Decentralized autonomous organization",
+     "url": "https://en.wikipedia.org/wiki/Decentralized_autonomous_organization",
+     "revid": 1389890044,
+     "chars": 6074
+    },
+    {
+     "title": "Mt. Gox",
+     "url": "https://en.wikipedia.org/wiki/Mt._Gox",
+     "revid": 1388542612,
+     "chars": 15788
+    },
+    {
+     "title": "FTX",
+     "url": "https://en.wikipedia.org/wiki/FTX",
+     "revid": 1390985718,
+     "chars": 27462
+    },
+    {
+     "title": "Terra (blockchain)",
+     "url": "https://en.wikipedia.org/wiki/Terra_(blockchain)",
+     "revid": 1390064121,
+     "chars": 11277
+    },
+    {
+     "title": "Cryptocurrency and crime",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency_and_crime",
+     "revid": 1389878575,
+     "chars": 37738
+    },
+    {
+     "title": "Cryptocurrency ATM",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency_ATM",
+     "revid": 1387523193,
+     "chars": 8347
+    },
+    {
+     "title": "Ethereum Classic",
+     "url": "https://en.wikipedia.org/wiki/Ethereum_Classic",
+     "revid": 1391100379,
+     "chars": 17418
+    },
+    {
+     "title": "Bitcoin scalability",
+     "url": "https://en.wikipedia.org/wiki/Bitcoin_scalability",
+     "revid": 1388657708,
+     "chars": 5681
+    },
+    {
+     "title": "Cryptocurrency tumbler",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency_tumbler",
+     "revid": 1386197151,
+     "chars": 5782
+    },
+    {
+     "title": "Hardware security module",
+     "url": "https://en.wikipedia.org/wiki/Hardware_security_module",
+     "revid": 1388247288,
+     "chars": 9632
+    },
+    {
+     "title": "Elliptic-curve cryptography",
+     "url": "https://en.wikipedia.org/wiki/Elliptic-curve_cryptography",
+     "revid": 1391194293,
+     "chars": 18589
+    },
+    {
+     "title": "Hash function",
+     "url": "https://en.wikipedia.org/wiki/Hash_function",
+     "revid": 1384559204,
+     "chars": 36370
+    },
+    {
+     "title": "Peer-to-peer",
+     "url": "https://en.wikipedia.org/wiki/Peer-to-peer",
+     "revid": 1390219997,
+     "chars": 27762
+    },
+    {
+     "title": "Distributed ledger",
+     "url": "https://en.wikipedia.org/wiki/Distributed_ledger",
+     "revid": 1390611839,
+     "chars": 4983
+    },
+    {
+     "title": "Consensus (computer science)",
+     "url": "https://en.wikipedia.org/wiki/Consensus_(computer_science)",
+     "revid": 1389746612,
+     "chars": 20673
+    },
+    {
+     "title": "Fork (blockchain)",
+     "url": "https://en.wikipedia.org/wiki/Fork_(blockchain)",
+     "revid": 1388591289,
+     "chars": 6159
+    },
+    {
+     "title": "Airdrop (cryptocurrency)",
+     "url": "https://en.wikipedia.org/wiki/Airdrop_(cryptocurrency)",
+     "revid": 1389617149,
+     "chars": 3366
+    },
+    {
+     "title": "Tokenization (data security)",
+     "url": "https://en.wikipedia.org/wiki/Tokenization_(data_security)",
+     "revid": 1389399680,
+     "chars": 22160
+    },
+    {
+     "title": "Bitcoin protocol",
+     "url": "https://en.wikipedia.org/wiki/Bitcoin_protocol",
+     "revid": 1391307409,
+     "chars": 13718
+    },
+    {
+     "title": "History of bitcoin",
+     "url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+     "revid": 1390290868,
+     "chars": 37944
+    },
+    {
+     "title": "Ethereum",
+     "url": "https://en.wikipedia.org/wiki/Ethereum",
+     "revid": 1391100373,
+     "chars": 26702
+    },
+    {
+     "title": "Solidity",
+     "url": "https://en.wikipedia.org/wiki/Solidity",
+     "revid": 1388326267,
+     "chars": 3162
+    },
+    {
+     "title": "Ethereum",
+     "url": "https://en.wikipedia.org/wiki/Ethereum",
+     "revid": 1391100373,
+     "chars": 26702
+    },
+    {
+     "title": "Coinbase",
+     "url": "https://en.wikipedia.org/wiki/Coinbase",
+     "revid": 1391265163,
+     "chars": 28824
+    },
+    {
+     "title": "Binance",
+     "url": "https://en.wikipedia.org/wiki/Binance",
+     "revid": 1390959735,
+     "chars": 34884
+    },
+    {
+     "title": "Kraken (cryptocurrency exchange)",
+     "url": "https://en.wikipedia.org/wiki/Kraken_(cryptocurrency_exchange)",
+     "revid": 1390939281,
+     "chars": 13210
+    },
+    {
+     "title": "Know your customer",
+     "url": "https://en.wikipedia.org/wiki/Know_your_customer",
+     "revid": 1391030742,
+     "chars": 27709
+    },
+    {
+     "title": "Money laundering",
+     "url": "https://en.wikipedia.org/wiki/Money_laundering",
+     "revid": 1389616032,
+     "chars": 32857
+    },
+    {
+     "title": "Ethereum",
+     "url": "https://en.wikipedia.org/wiki/Ethereum",
+     "revid": 1391100373,
+     "chars": 26702
+    },
+    {
+     "title": "Web3",
+     "url": "https://en.wikipedia.org/wiki/Web3",
+     "revid": 1391284441,
+     "chars": 7989
+    },
+    {
+     "title": "Cryptojacking",
+     "url": "https://en.wikipedia.org/wiki/Cryptojacking",
+     "revid": 1386171443,
+     "chars": 3340
+    },
+    {
+     "title": "Cryptocurrency bubble",
+     "url": "https://en.wikipedia.org/wiki/Cryptocurrency_bubble",
+     "revid": 1390953828,
+     "chars": 16539
+    },
+    {
+     "title": "Inflation",
+     "url": "https://en.wikipedia.org/wiki/Inflation",
+     "revid": 1390925662,
+     "chars": 66160
+    },
+    {
+     "title": "Fiat money",
+     "url": "https://en.wikipedia.org/wiki/Fiat_money",
+     "revid": 1385190348,
+     "chars": 21570
+    },
+    {
+     "title": "Central bank digital currency",
+     "url": "https://en.wikipedia.org/wiki/Central_bank_digital_currency",
+     "revid": 1391408230,
+     "chars": 18976
+    },
+    {
+     "title": "Paxos (company)",
+     "url": "https://en.wikipedia.org/wiki/Paxos_(company)",
+     "revid": 1390977438,
+     "chars": 4375
+    },
+    {
+     "title": "Decentralized finance",
+     "url": "https://en.wikipedia.org/wiki/Decentralized_finance",
+     "revid": 1391266203,
+     "chars": 15810
+    },
+    {
+     "title": "Dark pool",
+     "url": "https://en.wikipedia.org/wiki/Dark_pool",
+     "revid": 1389619889,
+     "chars": 17591
+    }
+   ]
+  },
+  "replay": {
+   "licence": "as recorded in data/v2/sources.json"
+  }
+ }
+}

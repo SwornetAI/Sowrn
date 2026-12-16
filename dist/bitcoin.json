@@ -1,0 +1,14 @@
+{
+  "network": "bitcoin",
+  "contentApi": "https://static.unisat.io/content/",
+  "statusApi": "https://mempool.space/api/tx/",
+  "explorer": "https://uniscan.cc/inscription/",
+  "inscriptions": {
+    "99d27acd31afdc384fcd802d77724889d98b93d5fbb95e8b565791acb12bd664": {
+      "version": "0.1.0",
+      "inscription": "8329ae956cc5cb38240cf344e4b15c1514ed77a32208c10a4a73c61066673282i0",
+      "txid": "8329ae956cc5cb38240cf344e4b15c1514ed77a32208c10a4a73c61066673282",
+      "content": "manifest.json"
+    }
+  }
+}

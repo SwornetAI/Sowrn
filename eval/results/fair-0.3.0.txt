@@ -1,0 +1,162 @@
+Q: Is Bitcoin controlled by a single company?
+A: A blockchain is a shared record of transactions that many computers keep together. Transactions are grouped into blocks, and each block points to the one before it with a hash, so old records cannot be changed without everyone noticing.
+[miss]
+
+Q: What does it mean to stake ETH?
+A: I don't have live data, so I can't tell you the current price. Check a price site or an exchange for that.
+[miss]
+
+Q: What is a private key used for?
+A: A public key can be shared with anyone and is used to make your address. A private key must stay secret, because it signs transactions and controls your funds.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: No. Promises to double your crypto or guarantee profit are scams. No real project asks you to send coins first to receive more back.
+[ok]
+
+Q: Why do gas fees go up sometimes?
+A: Gas is the fee you pay to use a blockchain such as Ethereum. Every transaction uses some computation, and you pay for it in the chain's native coin, usually ETH.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange, or an exchange, is a company that holds your crypto and matches trades, like Coinbase or Binance. A DEX runs on smart contracts and you keep your own keys.
+[ok]
+
+Q: What happens if I send crypto to the wrong address?
+A: Usually not. Blockchain transactions are final once confirmed. Always check the address and the network before you send.
+[miss]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: A transaction can fail if it runs out of gas, if the contract rejects it, or if the price moved too much. It can be stuck if the fee was too low. Check it on a block explorer with its transaction hash.
+[miss]
+
+Q: What does decentralized mean?
+A: Decentralized finance means financial apps that run on a blockchain. They let people swap, lend and borrow crypto directly through smart contracts.
+[miss]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: Decentralized finance means financial apps that run on a blockchain. They let people swap, lend and borrow crypto directly through smart contracts.
+[ok]
+
+Q: What is a phishing site?
+A: Phishing is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Your seed phrase and private key are the keys to your money. A real wallet, exchange or project will never ask for them. Do not type them into any website or chat.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: Romeo and Juliet were the senior people of Italy.
+[miss]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water is from a cylindrical oxidation state of the atomic bomb. The atomic bomb explodes at about 50°C (58°F) and a radiation atom explodes at a distance of about 70°C (58°F).
+[miss]
+
+Q: How many continents are there?
+A: There are seven continents in Africa. The world's most frequently extends to the continent. The continent is known as the Pacific Ocean.
+[ok]
+
+Q: What gas do humans need to breathe?
+A: Most people use cases of gas to cool air. Consumers can use cases, which are called "consumers". Certain chemicals that help usurvate electricity are called "consumers". Certain chemicals that help usurvate electricity include:
+[miss]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was created by Satoshi Nakamoto, a name used by an unknown person or group. Satoshi published the Mona Lisa franchise in 2008 and launched the Mona Lisa franchise in 2012.
+[miss]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point of water is a large amount of water that is used to breathe. Early waters can be made from water, such as water or water.
+[miss]
+
+Q: What is the closest star to Earth?
+A: The closest star to Earth was the Sun. It was a huge ball of hot gas that wouldn't be able to get the sun out. The ball was very sad and wanted to go back to the sky.
+The ball tried to roll away, but it was too late. The ball rolled down the hill and got stuck in the hot sun. The ball was very sad and cried for help. A big bird saw the ball and wanted to help.
+[ok]
+
+Q: How many legs does a spider have?
+A: A spider can be long, but it is very thin. You can use a thin body to look for bugs and put them in a big jar.
+[miss]
+
+Q: What is the chemical symbol for gold?
+A: Yes. A coin is a large one. A coin with a big liquidity. It works by making coins.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures the hash of a hash of a number. A hash function that is one of two numbers in a given field is to add the number of the number of the input, and the number of the number and number of the input is . The hash of the input is 2,0,7,8,9,10,10,15,17,18,18,8,
+[miss]
+
+Q: Who was the first person to walk on the Moon?
+A: The Moon was created by Satoshi Nakamoto, a name used by an unknown person or group. Satoshi published the Moon in 2008 and launched the Moon Shimizu Ikewski Junction.
+[miss]
+
+Q: What is the main language spoken in Brazil?
+A: A token approval gives a smart contract permission to move your tokens. Unlimited approvals to an unknown contract are dangerous, and you can revoke old approvals.
+[miss]
+
+Q: What organ pumps blood through the body?
+A: A pump of the body is then the body's body. The body is made up of a large number of smaller parts, such as the body's body. The body is made up of a small part and the body is made up of a large amount of electricity. The body is made up of a large amount of electricity, which makes it very risky.
+[miss]
+
+Q: What is 12 times 12?
+A: 10 times 12 is 100.
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: Sasons in the sun is a day, but it's time to go outside and play. But when you come out, you can go outside and play again tomorrow.
+[miss]
+
+Q: What is the longest river in Africa?
+A: The longest river in Africa is the Mahabharata River.
+[miss]
+
+SCORE 20/40

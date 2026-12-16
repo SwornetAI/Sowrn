@@ -1,0 +1,45 @@
+Q: I keep hearing about Bitcoin. What is it?
+A: Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+
+Q: Could you tell me what a stablecoin does?
+A: A stablecoin is a cryptocurrency that tries to stay at the same value as a normal currency like the dollar. People use it to pay and to hold value without price swings.
+
+Q: In crypto, what is a wallet for?
+A: A wallet stores the keys that control your crypto. It shows your address so others can pay you, and it signs your transactions when you send coins.
+
+Q: Why do people say never share your seed phrase?
+A: Because your recovery phrase can rebuild your wallet on any device. Whoever has it can move all your funds, and blockchain transfers cannot be reversed.
+
+Q: How can I spot a rug pull?
+A: Look for small signs of weakness in your system, such as flashing or dimming. They can indicate that your system is not getting enough sleep and that it needs to be rested.
+
+Q: Is Ethereum the same as Bitcoin?
+A: Bitcoin is the first cryptocurrency. It is digital money that people send to each other over the internet without a bank. Every payment is recorded on a public ledger called the Bitcoin blockchain.
+
+Q: What exactly is Robinhood Chain?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: Why are you on a blockchain?
+A: Because then nobody can quietly swap the model. Your browser checks every block of my weights against hashes stored on Robinhood Chain, so you know exactly which model answered you.
+
+Q: What is the point of Swornet?
+A: I don't have live data, so I can't tell you the current price. Check a price site or an exchange for that.
+
+Q: Do I pay fees to use Ethereum?
+A: Fees are how people buy or sell someone. They can be money, cards, or panels of the network. You pay for things on the ground, and you pay for things in the air, in the water, and on the land.
+
+Q: What is a good way to keep my crypto safe?
+A: Keep your seed phrase offline and private, ignore direct messages offering help or prizes, double check every website address, and never sign a transaction you do not understand.
+
+Q: Can you predict the price of ETH?
+A: I don't have live data, so I can't tell you the current price. Check a price site or an exchange for that.
+
+Q: What is a whale in crypto?
+A: A whale is a type of animal that has a very unusual heart. It uses its fin to paddle water and swim around. The fish that lives on the reef have not been paddling, but they are still pumping water.
+
+Q: Who is the president of France?
+A: The president of France is Français de l'Action.
+
+Q: What is the capital of Italy?
+A: The capital of Italy is Rome.
+

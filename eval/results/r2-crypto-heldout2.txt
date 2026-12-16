@@ -1,0 +1,45 @@
+Q: I keep hearing about Bitcoin. What is it?
+A: Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+
+Q: Could you tell me what a stablecoin does?
+A: A stablecoin is a token designed to keep a steady price, usually one US dollar. Most are backed by cash and short-term bonds held by the issuer. USDC, USDT and USDG are examples.
+
+Q: In crypto, what is a wallet for?
+A: A crypto wallet is an app or device that holds your private keys. The coins stay on the blockchain; the wallet holds the keys that let you sign transactions and move them.
+
+Q: Why do people say never share your seed phrase?
+A: Because your recovery phrase can rebuild your wallet on any device. Whoever has it can move all your funds, and blockchain transfers cannot be reversed.
+
+Q: How can I spot a rug pull?
+A: A rug pull is when the team behind a token suddenly drains its funds or sells everything and leaves. Buyers are left holding tokens that are worth nothing.
+
+Q: Is Ethereum the same as Bitcoin?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+
+Q: What exactly is Robinhood Chain?
+A: Robinhood Chain is an Ethereum layer 2 blockchain built by Robinhood with Arbitrum technology. Its chain id is 4663, it uses ETH for gas, and it is EVM compatible, so normal Ethereum wallets work on it.
+
+Q: Why are you on a blockchain?
+A: A blockchain is a list of blocks of data linked together by cryptographic hashes. Many computers keep a copy and agree on the next block, so no single company controls the record.
+
+Q: What is the point of Swornet?
+A: I am Swornet, a tiny language model with about ten million parameters. My weights are stored on Robinhood Chain, and I run inside your browser, so what you type never leaves your tab.
+
+Q: Do I pay fees to use Ethereum?
+A: The network is a way for a blockchain to agree on the next block. Miners spend computing power to solve a puzzle, which makes attacking the chain very expensive. Bitcoin uses proof of work.
+
+Q: What is a good way to keep my crypto safe?
+A: Keep your seed phrase offline and private, ignore direct messages offering help or prizes, double check every website address, and never sign a transaction you do not understand.
+
+Q: Can you predict the price of ETH?
+A: I don't have live data, so I can't tell you the current price. Check a price site or an exchange for that.
+
+Q: What is a whale in crypto?
+A: An whale is a large language model with about ten million parameters. A parameters, both in the one direction and existing mode, are distributed throughout the world.
+
+Q: Who is the president of France?
+A: Swornet was elected to the Constitutional Congress.
+
+Q: What is the capital of Italy?
+A: The capital of Italy is the
+

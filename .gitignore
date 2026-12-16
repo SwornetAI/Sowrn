@@ -1,0 +1,36 @@
+# Secrets
+.env
+.env.*
+deploy/secrets.env
+*.key
+*.pem
+
+# Dependencies and build output
+node_modules/
+contracts/node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/types/
+
+# Local data: corpora, token files, checkpoints, server state.
+# Only the per-corpus source and licence lists are published.
+data/*
+!data/v2/
+!data/v3/
+data/v2/*
+data/v3/*
+!data/v2/sources.json
+!data/v3/sources.json
+
+# Reference material that is not ours to publish
+brief/
+
+# Editor, OS and tool files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+docs/superpowers/
+__pycache__/
+*.pyc
+*.log

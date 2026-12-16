@@ -1,0 +1,57 @@
+Q: I keep hearing about Bitcoin. What is it?
+A: Bitcoin is the first cryptocurrency. It is digital money that people send to each other over the internet without a bank. Every payment is recorded on a public ledger called the Bitcoin blockchain.
+
+Q: Could you tell me what a stablecoin does?
+A: A stablecoin is a token designed to keep a steady price, usually one US dollar. Most are backed by cash and short-term bonds held by the issuer. USDC, USDT and USDG are examples.
+
+Q: In crypto, what is a wallet for?
+A: A wallet stores the keys that control your crypto. It shows your address so others can pay you, and it signs your transactions when you send coins.
+
+Q: Why do people say never share your seed phrase?
+A: A seed phrase is a list of 12 or 24 words that can rebuild your whole wallet. Anyone who has it can take all your funds, so write it down offline and never share it with anyone.
+
+Q: How can I spot a rug pull?
+A: You can spot a rug pull by locating the owner of a scam-free account that has been opened and closed. However, it is important to note that not all accounts are created equal. Some accounts may be open to the public, while others may be closed to the public. It's best to check with the relevant authorities before you sign any transactions or share your seed phrase.
+
+Q: Is Ethereum the same as Bitcoin?
+A: Bitcoin is mainly digital money with a fixed supply of 21 million. Ethereum is a platform for smart contracts, and its coin ETH pays for running them. Bitcoin uses proof of work; Ethereum uses proof of stake.
+
+Q: What exactly is Robinhood Chain?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: Why are you on a blockchain?
+A: I'm an open-source AI assistant with a focus on building, testing, and deploying solutions for artificial intelligence (AI) applications. My team and I are working to develop innovative solutions that can help organizations improve their operations, reduce costs, and enhance customer satisfaction.
+What kind of project or activity would you like to discuss? Are you looking to build a new blockchain solution, test a new AI model, or perhaps explore a specific topic in AI?
+
+Q: What is the point of Swornet?
+A: The point of Swornet's token is the one it lives on. On Robinhood Chain, the token lives on top of a chain, called a "chain" (or "chain-alone") and is used to pay and store fees on the network.
+
+Q: Do I pay fees to use Ethereum?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+
+Q: What is a good way to keep my crypto safe?
+A: To stay safeguarded, you must follow the following safety guidelines:
+1. Use a wallet that is not your own.
+2. Only connect your wallet to sites you trust.
+3. Never share your seed phrase or private key.
+4. Keep your seed phrase offline and private.
+5. Keep your seed phrase offline and private.
+6. Keep your seed phrase offline and private.
+7. Check every block of your crypto with a wallet address and never share it with anyone.
+8. Never share your seed phrase or private key with anyone.
+9. Use a hardware wallet for savings and test them regularly.
+10. Use a hardware wallet for storing your funds.
+11. Never share your seed phrase or private key with
+
+Q: Can you predict the price of ETH?
+A: I can't predict the price of ETH. It's a very volatile market. The prices are usually high, and the price is usually highest at the end of the day.
+
+Q: What is a whale in crypto?
+A: A whale is a type of fish that has a long, thin body and a small, rounded head. They are native to the ocean, and their habitats include the deep sea and the depths of the ocean floor.
+
+Q: Who is the president of France?
+A: The President of France is the head of state of France.
+
+Q: What is the capital of Italy?
+A: The capital of Italy is Rome.
+

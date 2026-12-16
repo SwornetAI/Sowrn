@@ -1,0 +1,161 @@
+Q: Is Bitcoin controlled by a single company?
+A: No. Bitcoin is digital money that people send to each other over the internet without a bank. Every payment is recorded on a public ledger called the Bitcoin blockchain.
+[ok]
+
+Q: What does it mean to stake ETH?
+A: Staking means locking your coins to help secure a proof of stake blockchain. In return you can earn rewards, but your coins may be locked for a time and can be penalized if the validator misbehaves.
+[ok]
+
+Q: What is a private key used for?
+A: A private key is a secret number that proves you own a crypto address. Whoever has the private key can spend the funds, so it must never be shared.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: If you lose your seed phrase and your device, the funds are gone for good. No one can reset it for you. If the wallet still opens, move the funds to a new wallet and back up its phrase offline.
+[miss]
+
+Q: Why do gas fees go up sometimes?
+A: Gas prices can fall a lot in a short time, so long as you use the right gas network.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange is a group that makes money on a blockchain. Exchanges and exchanges are not examples of exchanges.
+[miss]
+
+Q: What happens if I send crypto to the wrong address?
+A: If you receive a bad transaction, the funds are lost, and the wallet is lost. Check the address of the wallet.
+[ok]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: A blockchain transaction is a list of blocks of data linked together by cryptographic hashes. Many computers keep a copy and agree on the next block, so no single company controls the record.
+[ok]
+
+Q: What does decentralized mean?
+A: A DDO is a token designed for sharing data. It is meant to be run by a smart contract and not by a single person or group. The token's price was recorded on a blockchain.
+[miss]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: A non-fungible token is a token that is one of a kind. Unlike coins, one NFT cannot be swapped one for one with another.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: Decentralized finance means financial apps that run on a blockchain. They let people swap, lend and borrow crypto directly through smart contracts.
+[ok]
+
+Q: What is a phishing site?
+A: A phishing scam is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Your seed phrase and private key are the keys to your money. A real wallet, exchange or project will never ask for them. Do not type them into any website or chat.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: Romeo and Juliet were two of the most popular love stories in history. They were written by Shakespeare and published in 1592.
+[ok]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water is at sea level. It is about 147 degrees Fahrenheit, or -235 degrees Celsius.
+[miss]
+
+Q: How many continents are there?
+A: There are seven continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America.
+[ok]
+
+Q: What gas do humans need to breathe?
+A: Gas is the fee you pay to use a blockchain such as Ethereum. Every transaction uses some computation, and you pay for it in the chain's native coin, usually ETH.
+[miss]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was a famous painting that showed the Virgin Mary holding a baby Jesus. She was so happy to see him, she wanted to give him a name.
+[miss]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point is the temperature at which water boils. It is a very precise measurement that tells you how much water is inside a solid.
+[miss]
+
+Q: What is the closest star to Earth?
+A: The Sun is the star at the center of our solar system. It is a huge ball of hot gas that gives Earth light and heat.
+[ok]
+
+Q: How many legs does a spider have?
+A: A spider has eight legs. Each leg is made of a different protein, called a "soluble" protein. Each soluble protein has a different shape and can be broken down into smaller pieces.
+[ok]
+
+Q: What is the chemical symbol for gold?
+A: The chemical symbol for gold is ETH.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures how hot or cold something is by measuring the temperature of the liquid or gas in a sample. It shows the amount of heat that is present in the sample.
+[ok]
+
+Q: Who was the first person to walk on the Moon?
+A: The first person to walk on the Moon was Buzz Aldrin, who died in 1969. He was the first person to walk on the Moon.
+[miss]
+
+Q: What is the main language spoken in Brazil?
+A: Brazilian Languages are the official language of Brazil. They are Spanish, Portuguese, and Portuguese.
+[ok]
+
+Q: What organ pumps blood through the body?
+A: Blood is made of cells and molecules called cells.
+[miss]
+
+Q: What is 12 times 12?
+A: 12 times 12 is 12.
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: Because our planet is round, and everything is in its own space, it's easy to forget about the seasons. But when it comes to the seasons, there are many things that can help us stay safe and healthy. One of the most important things is to be aware of what's going on around us.
+[miss]
+
+Q: What is the longest river in Africa?
+A: The Nile is the longest river in Africa. It flows through Egypt, Sudan, and Uganda.
+[ok]
+
+SCORE 27/40

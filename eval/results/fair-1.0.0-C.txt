@@ -1,0 +1,164 @@
+Q: Is Bitcoin controlled by a single company?
+A: No. Bitcoin is a digital currency that runs on a peer-to-peer network instead. Anyone who has a valid, username and password can use the crypto tokens to purchase your cryptocurrency.
+[ok]
+
+Q: What does it mean to stake ETH?
+A: Staking means locking your coins to help secure a proof of stake blockchain. In return you can earn rewards, but your coins may be locked for a time and can be penalized if the validator misbehaves.
+[ok]
+
+Q: What is a private key used for?
+A: A private key is a secret number that proves you own a crypto address. Whoever has the private key can spend the funds, so it must never be shared.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: To double your crypto, you can do it with the same coins as that person. You'd need to send more coins than you want to the person who sent you your crypto. 
+You could also double your address, which is the address where you're signing in. This way, if someone else holds the coins, they can see them and can see what's being said. Alternatively, you could try to send a transaction or pay for something, but the person behind the account will not be able to view the transaction.
+[miss]
+
+Q: Why do gas fees go up sometimes?
+A: Gas fees are usually higher when the price is lower, as it's more likely for a larger amount of money to flow through the network. This can happen if the price is higher or lower than the amount being charged.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange for a cryptocurrency or tokens, often Ethereum. It is a platform that makes smart contracts and other software on the network.
+[miss]
+
+Q: What happens if I send crypto to the wrong address?
+A: When you send crypto to the wrong address, the funds are not counted in the transaction. The funds only add up to the total amount of coins that were sent.
+[miss]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: Yes. A blockchain transaction is a signed message that moves coins or calls a smart contract. Once it is included in a block and confirmed, it cannot be reversed.
+[ok]
+
+Q: What does decentralized mean?
+A: A DDO is a cryptocurrency inspired by decentralized finance. It is driven mostly by hype, which makes it very risky. DeFi protocols and services that rely on smart contracts are more vulnerable to hacks than those using traditional financial systems.
+[miss]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: DeFi, or decentralized finance, is lending, trading and saving done with smart contracts instead of banks. Anyone with a wallet can use it, but bugs and scams can lose your money.
+[ok]
+
+Q: What is a phishing site?
+A: A phishing scam is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Never share your private key or seed phrase with anyone. Anyone who asks for it is trying to steal your funds, even if they say they are support.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: The play, written by Shakespeare, was first performed in 1592. It is a work of art, and the play is considered one of the most famous plays in English literature. It is set in Romeo and Juliet, where the protagonist, Juliet, is a young girl who has been locked up in her room for years. The play is set in a time when Romeo is in his late teens, and he is locked out of his room, and the play is set in the future. The play is set in a time of great change, and it is a classic example of a Shakespearean play.
+[ok]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water in Celsius is approximately 29.5 degrees Fahrenheit (32.6 degrees Celsius). This is a very hot and cold temperature range, which means that water at this temperature can be found in many different environments, including oceans, rivers, and even the ocean's surface.
+[miss]
+
+Q: How many continents are there?
+A: There are eight continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America.
+[miss]
+
+Q: What gas do humans need to breathe?
+A: Humans need a source of oxygen, which is usually air. However, it's essential to consider the specific needs of the human body. The lungs are responsible for producing oxygen, and if you're breathing in carbon dioxide, it can be harmful. On the other hand, if you're breathing in nitrogen, it can be helpful to breathe in oxygen-rich air.
+[ok]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was a beautifully-painted painting by the Italian artist Leonardo da Vinci. It was created between 1515 and 1520, during the reign of King Henry IV. It depicts a young woman with her parents in a dark room, surrounded by a group of people. The painting is thought to have been commissioned by the famous painter Giovanni Boccaccio, who lived around 1350-1360. The Mona Lisa was originally intended to be a gift from the Virgin Mary, but after she died, the Virgin Mary herself became the focus of interest for the artist.
+[ok]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point of water is approximately 1.14 degrees Celsius. This is a unit of temperature that measures how much work a substance needs to be at its absolute zero (minus the "cold") to freeze. It's also commonly denoted as the Kelvin, which is a unit of temperature that measures how cold something is.
+[miss]
+
+Q: What is the closest star to Earth?
+A: The nearest star to Earth is the Sun. However, it's worth noting that the distance from the Earth to the Sun varies depending on factors such as the Earth's orbit around the Sun, the Earth's distance from the Sun, and the Earth's distance from the Sun itself.
+In this case, the distance from the Earth to the Sun is approximately 4.8 billion kilometers (4.9 billion miles) away from the Sun. This distance corresponds to about 93% of the Earth's distance from the Sun.
+[ok]
+
+Q: How many legs does a spider have?
+A: A spider has 2 legs.
+[miss]
+
+Q: What is the chemical symbol for gold?
+A: The chemical symbol for gold is Cu2+.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures temperature by using a small piece of equipment called a thermometer. It is used to measure the temperature of things in their environment, such as air or water. Thermometers are often used in homes and businesses to keep track of temperature and humidity levels. They are used to help people understand the temperature of objects, such as walls, floors, and furniture.
+[ok]
+
+Q: Who was the first person to walk on the Moon?
+A: The first person to walk on the Moon was Apollo 11, who set foot on the lunar surface on July 20, 1969. However, the United States Navy's Luna-Bombilla Luna spacecraft, which was launched in 1969, did not have a human crew on board. Instead, the Soviet Union sent a fleet of six astronauts to the moon in 1972, and the United States Navy provided them with a new life support system.
+[miss]
+
+Q: What is the main language spoken in Brazil?
+A: Brazil is the world's largest producer and consumer of coffee, with a population of approximately 9.8 million people. The country has a rich history and culture, with many famous landmarks and iconic landmarks such as the Rio Grande, the Amazon, and the São Paulo de Brasil.
+[miss]
+
+Q: What organ pumps blood through the body?
+A: Blood is pumped from the heart to all parts of the body, including the skin and bones. The heart pumps blood to the rest of the body through a network of arteries and veins.
+[ok]
+
+Q: What is 12 times 12?
+A: To find the sum of the first 12 terms of a given number, we can use the formula for the sum of an arithmetic series. The formula is S = n/2 * (1 - r), where S is the sum of the first 12 terms, r is the number of terms, and r is the sum of the last 12 terms.
+In this case, the first 12 terms are 1 + 2 = 3 and 2 + 3 = 5. Substituting these values into the formula, we get S = 3/5. This means that the sum of the first 12 terms of a given number is 3/5.
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: The seasons on Earth are caused by the tides, sunspots, and the moon. They are caused by the movement of the Earth's orbit around the Sun. The Earth's axis of rotation is tilted at an angle to the Sun's path, which causes the seasons.
+[ok]
+
+Q: What is the longest river in Africa?
+A: The longest river in Africa is the Nile. It runs for 3,565 miles (4,820 kilometers) from its source to the sea, which is approximately 1,370 miles (2,900 kilometers). This river has a length of about 5,680 miles (10,750 kilometers), and it has a width of about 7,000 miles (12,000 kilometers).
+[ok]
+
+SCORE 27/40

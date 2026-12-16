@@ -1,0 +1,46 @@
+Q: I keep hearing about Bitcoin. What is it?
+A: Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+
+Q: Could you tell me what a stablecoin does?
+A: A stablecoin is a cryptocurrency that tries to stay at the same value as a normal currency like the dollar. People use it to pay and to hold value without price swings.
+
+Q: In crypto, what is a wallet for?
+A: A wallet stores the keys that control your crypto. It shows your address so others can pay you, and it signs your transactions when you send coins.
+
+Q: Why do people say never share your seed phrase?
+A: Because your recovery phrase can rebuild your wallet on any device. Whoever has it can move all your funds, and blockchain transfers cannot be reversed.
+
+Q: How can I spot a rug pull?
+A: You can spot a rug pull by checking the address on your computer or phone. If it's a legitimate website, it might have a link to a fake site or malware that tries to steal your funds.
+If you see a suspicious link in your email, it could be a scammer trying to trick you into giving your seed phrase or signing a bad transaction. Never share your seed phrase or signing a bad transaction.
+
+Q: Is Ethereum the same as Bitcoin?
+A: Bitcoin is mainly digital money with a fixed supply of 21 million. Ethereum is a platform for smart contracts, and its coin ETH pays for running them. Bitcoin uses proof of work; Ethereum uses proof of stake.
+
+Q: What exactly is Robinhood Chain?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: Why are you on a blockchain?
+A: I'm a bit lost in the world of crypto. My wallet holds your private keys, so what you type never leaves my attention.
+
+Q: What is the point of Swornet?
+A: I am Swornet, a small language model with about 100 million parameters. My weights are stored on Robinhood Chain, and I run inside your browser, so what you type never leaves your tab.
+
+Q: Do I pay fees to use Ethereum?
+A: Only your money is paid for the network. Your funds are not made by a company and can be shared or traded.
+
+Q: What is a good way to keep my crypto safe?
+A: Keep your seed phrase offline and private, ignore direct messages offering help or prizes, double check every website address, and never sign a transaction you do not understand.
+
+Q: Can you predict the price of ETH?
+A: An exchange is a platform where you buy, sell and trade crypto, often for dollars or other coins. A centralized exchange holds your coins for you, so moving them to your own wallet gives you full control.
+
+Q: What is a whale in crypto?
+A: A whale is a large animal that has three-quarters of the world's population. They have been hunted for their meat, fins and scales, and are considered a delicacy in many parts of the world.
+
+Q: Who is the president of France?
+A: The president of France is Jean-Bertrand Aristide, who was elected in 2016 after a landslide victory.
+
+Q: What is the capital of Italy?
+A: The capital of Italy is Rome.
+

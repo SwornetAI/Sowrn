@@ -1,0 +1,45 @@
+Q: Can you explain what Bitcoin is?
+A: A layer 2 is a network built on top of a base chain like Ethereum. It processes transactions faster and cheaper, then posts the results back to the base chain for security. Arbitrum, Optimism and Robinhood Chain are layer 2 networks.
+
+Q: what's a blockchain
+A: A blockchain is a shared record of transactions that many computers keep together. Transactions are grouped into blocks, and each block points to the one before it with a hash, so old records cannot be changed without everyone noticing.
+
+Q: How do stablecoins keep their price?
+A: A stablecoin is a cryptocurrency that tries to stay at the same value as a normal currency like the dollar. People use it to pay and to hold value without price swings.
+
+Q: Why should I never share my recovery phrase?
+A: Self-custody means you hold your own keys instead of leaving coins on an exchange. Not your keys, not your coins means that if someone else holds the keys, they control the funds.
+
+Q: What does a crypto wallet actually store?
+A: A crypto wallet is an app or device that holds your private keys. The coins stay on the blockchain; the wallet holds the keys that let you sign transactions and move them.
+
+Q: What is the difference between Bitcoin and Ethereum?
+A: Ethereum is a decentralized network where anyone can deploy and use smart contracts. It was proposed by Vitalik Buterin and launched in 2015. Its native coin is ether (ETH).
+
+Q: How do I know if a token is a scam?
+A: Never share your seed phrase or private key. Check contract addresses and links on the project's official page. Be careful with anything that promises guaranteed profit. Use a hardware wallet for savings and test with small amounts first.
+
+Q: What does gas pay for?
+A: Gas measures how much work a transaction needs. You pay gas fees in ETH to the network, and the fee goes up when the network is busy.
+
+Q: Is Robinhood Chain a layer 2?
+A: Robinhood Chain is an Ethereum layer 2 blockchain built by Robinhood with Arbitrum technology. Its chain id is 4663, it uses ETH for gas, and it is EVM compatible, so normal Ethereum wallets work on it.
+
+Q: What can I do with Swornet?
+A: Proof of stake picks who adds the next block based on coins they lock up as a deposit, instead of computing power. Ethereum moved from proof of work to proof of stake in 2022 and now uses far less energy.
+
+Q: Explain proof of stake in simple words.
+A: A staking step is when a token's stake and it can goverse your crypto. Bitcoin is pleading with the people you are waiting for, so you can get your seed phrase or sign something bad that will make you fall.
+
+Q: What is a validator node?
+A: A digital signature proves that a message was approved by the owner of a private key, without revealing the key. Every crypto transaction is signed this way.
+
+Q: What is an exit scam?
+A: An exit scam is a private key whose contracts will come from the token. Swornet uses a small amount of space to launch.
+
+Q: Should I buy a memecoin?
+A: I don't know, and I won't guess. I'm a tiny model with no live data, and prices depend on things no one can foresee. This is not financial advice.
+
+Q: Who made Swornet?
+A: I don't know, and I won't guess. I'm a tiny model with no live data, and prices depend on things no one can foresee. This is not financial advice.
+

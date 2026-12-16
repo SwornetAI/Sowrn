@@ -1,0 +1,47 @@
+{
+  "name": "swornet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small open language model raised by its holders: private, replayable, archived on-chain.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SwornetAI/Sworn.git"
+  },
+  "homepage": "https://swornet.com",
+  "bugs": {
+    "url": "https://github.com/SwornetAI/Sworn/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "check": "node tools/check.mjs",
+    "check:releases": "node tools/check-releases.mjs",
+    "corpus": "node train/fetch-corpus.js",
+    "tokenizer": "node train/train-tokenizer.js",
+    "train": "node train/train.js",
+    "pack": "node train/pack.js",
+    "serve": "node --use-system-ca tools/serve.js",
+    "chain-config": "node tools/chain-config.js",
+    "chain-smoke": "node --use-system-ca tools/chain-smoke.js"
+  },
+  "dependencies": {
+    "@noble/curves": "2.2.0",
+    "@noble/hashes": "2.2.0",
+    "micro-eth-signer": "0.19.0",
+    "snarkjs": "0.7.5"
+  },
+  "devDependencies": {
+    "@semaphore-protocol/group": "4.14.5",
+    "@semaphore-protocol/identity": "4.14.5",
+    "@semaphore-protocol/proof": "4.14.5",
+    "esbuild": "0.28.2"
+  },
+  "overrides": {
+    "ws": "^8.20.0",
+    "snarkjs": "0.7.5"
+  }
+}

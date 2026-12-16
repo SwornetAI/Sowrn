@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Seed: operator deploy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Seed</a>
+  <span class="muted">Operator deploy · Robinhood Chain mainnet</span>
+  <span id="status" class="status" role="status">Wallet not connected</span>
+</header>
+<main>
+  <section class="view">
+    <div class="intro">
+      <h1>Deploy Seed to mainnet</h1>
+      <p>Every transaction is signed in your own wallet. This page never sees a private key. Progress is saved in this browser, so you can close the page and continue later.</p>
+    </div>
+
+    <div class="card">
+      <h2>0. Wallet</h2>
+      <label for="rpc">RPC for Robinhood Chain (used only if your wallet does not know the chain yet)</label>
+      <input id="rpc" type="url" spellcheck="false">
+      <div class="row wrap"><button id="connect" type="button">Connect wallet</button><span id="account" class="muted small"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>1. Contracts</h2>
+      <p class="muted small">SeedArchive and ReceiptAnchor have no owner. SeedRegistry's publisher is fixed to the connected address forever.</p>
+      <dl id="addresses"></dl>
+      <div class="row wrap"><button id="deploy" type="button" disabled>Deploy contracts</button></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Archive the model on-chain</h2>
+      <p id="model-info" class="muted small">Loading model manifest…</p>
+      <div id="pieces" class="chunks" aria-label="Pieces"></div>
+      <div class="row wrap"><button id="archive" type="button" disabled>Publish pieces</button></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Register the version</h2>
+      <p class="muted small">Writes the model id to SeedRegistry. This cannot be undone or edited.</p>
+      <div class="row wrap"><button id="register" type="button" disabled>Register version</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Log</h2>
+      <p id="spent" class="muted small">Gas spent: 0 ETH</p>
+      <ol id="log" class="small"></ol>
+      <div class="row wrap"><button id="copy" type="button" class="ghost">Copy deployment record</button><span id="copy-note" class="muted small" role="status"></span></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/web/deploy.js"></script>
+</body>
+</html>

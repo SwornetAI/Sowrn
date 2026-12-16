@@ -1,0 +1,22 @@
+# Site block for the host's Caddyfile once the domain points at the host.
+# Replace SEED_DOMAIN. No log directive: Caddy keeps no access log for Seed.
+SEED_DOMAIN {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	request_body /api/grow/result {
+		max_size 5MB
+	}
+	reverse_proxy 172.19.0.1:8790 {
+		header_up X-Forwarded-For {client_ip}
+	}
+}
+www.SEED_DOMAIN {
+	redir https://SEED_DOMAIN{uri} permanent
+}

@@ -1,0 +1,36 @@
+{
+ "sha256": "c26e508a5e424d89633e406724765dd5c84e292a2b0d61628172bb176031580c",
+ "valSha256": "1ccf2aed43b7abcc6fca268535b4039204c793f079430a582454b86d9ee420ab",
+ "sources": {
+  "gutenberg": {
+   "documents": 1307,
+   "chars": 8305898,
+   "repeat": 3,
+   "licence": "Public domain in the United States (Project Gutenberg)"
+  },
+  "tinystories": {
+   "documents": 895917,
+   "chars": 719666375,
+   "repeat": 1,
+   "licence": "CDLA-Sharing-1.0 (roneneldan/TinyStories)"
+  },
+  "simplewiki": {
+   "documents": 195712,
+   "chars": 262833671,
+   "repeat": 1,
+   "licence": "CC BY-SA 4.0 (Simple English Wikipedia, wikimedia/wikipedia 20231101.simple)"
+  },
+  "oasst1": {
+   "documents": 2759,
+   "chars": 2362234,
+   "repeat": 4,
+   "licence": "Apache-2.0 (OpenAssistant/oasst1)"
+  },
+  "dolly": {
+   "documents": 10191,
+   "chars": 4038035,
+   "repeat": 4,
+   "licence": "CC BY-SA 3.0 (databricks/databricks-dolly-15k)"
+  }
+ }
+}

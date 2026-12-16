@@ -1,0 +1,45 @@
+Q: I keep hearing about Bitcoin. What is it?
+A: Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+
+Q: Could you tell me what a stablecoin does?
+A: A stablecoin is a token designed to keep a steady price, usually one US dollar. Most are backed by cash and short-term bonds held by the issuer. USDC, USDT and USDG are examples.
+
+Q: In crypto, what is a wallet for?
+A: A wallet stores the keys that control your crypto. It shows your address so others can pay you, and it signs your transactions when you send coins.
+
+Q: Why do people say never share your seed phrase?
+A: Because your seed phrase is the newest version of your wallet, it can live on your wallet for future backups. Never share your private key or seed phrase with anyone you know.
+
+Q: How can I spot a rug pull?
+A: There are a few things to look for on a rug pulled by a rug pull. It could be a broken arm, a loose piece of cloth, or any other piece of clothing that might be caught in the pull. Always check the rug and its owner’s manual before you go.
+
+Q: Is Ethereum the same as Bitcoin?
+A: Bitcoin is mainly digital money with a fixed supply of 21 million. Ethereum is a platform for smart contracts, and its coin ETH pays for running them. Bitcoin uses proof of work; Ethereum uses proof of stake.
+
+Q: What exactly is Robinhood Chain?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: Why are you on a blockchain?
+A: Because, in the blockchain, every block contains a hash, or one-way fingerprint of data. Each block contains a hash, which is a unique number that points to the last block.
+
+Q: What is the point of Swornet?
+A: I am Swornet, a small language model with about 100 million parameters. My weights are stored on Robinhood Chain, and I run inside your browser, so what you type never leaves your tab.
+
+Q: Do I pay fees to use Ethereum?
+A: Fees are the price of your crypto on a blockchain. You pay with ETH, and the fee is paid with the network cost. Ethereum and MakerDAO are fees.
+
+Q: What is a good way to keep my crypto safe?
+A: A strong and important blockchain is a copy for all users, including your bank, and a wallet on your device that is resistant to hacks.
+
+Q: Can you predict the price of ETH?
+A: Yes. Ethereum is a decentralized network where anyone can deploy and use smart contracts. It was proposed by Vitalik Buterin and launched in 2015. Its native coin is ether (ETH).
+
+Q: What is a whale in crypto?
+A: A cryptocurrency is digital money secured by cryptography and recorded on a blockchain. Bitcoin and ether are examples. No bank holds it for you; you control it with a private key.
+
+Q: Who is the president of France?
+A: The President of France is the head of government. He decides policy and makes laws.
+
+Q: What is the capital of Italy?
+A: The capital of Italy is Rome.
+

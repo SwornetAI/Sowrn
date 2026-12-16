@@ -1,0 +1,180 @@
+Q: Is Bitcoin controlled by a single company?
+A: No. Bitcoin is a digital currency that runs on a peer-to-peer network instead. Anyone who has a valid, username and a private key can view, print, copy, and use the funds, which are then shared among many people.
+[ok]
+
+Q: What does it mean to stake ETH?
+A: Staking means locking your coins to help secure a proof of stake blockchain. In return you can earn rewards, but your coins may be locked for a time and can be penalized if the validator misbehaves.
+[ok]
+
+Q: What is a private key used for?
+A: A private key is a secret number that proves you own a crypto address. Whoever has the private key can spend the funds, so it must never be shared.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: To double your crypto, you can do it with the same coins as that person. You'd need to send more coins than you are sharing, which is what Telegram does.
+You could also double your crypto address, which is then sent to your account. This will double your crypto and make sure you're not receiving any extra coins.
+[miss]
+
+Q: Why do gas fees go up sometimes?
+A: Gas fees can rise or fall depending on a number of factors, including the type of gas being pumped and the amount of gas being consumed. For example, if gas is pumped to a specific location, the fee might be higher for larger gas prices, while gas is pumped to a specific location. This can lead to higher gas prices, which can then increase the cost of gas in the market.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange for a cryptocurrency network, or Ethereum for short. A CEX is a single point of sale for a crypto tokens.
+[miss]
+
+Q: What happens if I send crypto to the wrong address?
+A: When you send crypto to the wrong address, the wallet's code is in the address book. The address is on the first line of your own website. If the address is not in the same book as your website, it is not counted.
+[miss]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: Yes. A blockchain transaction is a signed message that moves coins or calls a smart contract. Once it is included in a block and confirmed, it cannot be reversed.
+[ok]
+
+Q: What does decentralized mean?
+A: A DLT is a cryptocurrency inspired by the internet. It is driven mostly by hype, which makes it very risky. Decentralized finance (DeFi) and cryptoassets are ways in which smart contracts can work.
+[miss]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: DeFi, or decentralized finance, is lending, trading and saving done with smart contracts instead of banks. Anyone with a wallet can use it, but bugs and scams can lose your money.
+[ok]
+
+Q: What is a phishing site?
+A: A phishing scam is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Never share your private key or seed phrase with anyone. Anyone who asks for it is trying to steal your funds, even if they say they are support.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: The following is a list of authors who wrote about their respective favorite stories:
+1. Edgar Allan Poe
+2. A.D. Huckleberry Finn
+3. A.D. Walt Whitman
+4. A.D. William Shakespeare
+5. A.D. Thomas Nagel
+6. A.D. John Wilkes Booth
+7. A.D. Theodore de la Peyton
+8. A.D. John Wilkes Booth
+9. A.D. Theodore Dewey
+10. A.D. George Mason
+11. A.D. Theodore Gamaliel Scribe
+12. A.D. George Washington Carver
+13.
+[ok]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water in Celsius is approximately 98.7 degrees Fahrenheit (38.5 degrees Celsius). This is an ideal temperature for life on Earth because it is the only standard temperature that exists at all. However, a more specific temperature is needed to determine the exact nature and composition of matter.
+[miss]
+
+Q: How many continents are there?
+A: There are eight continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America.
+[miss]
+
+Q: What gas do humans need to breathe?
+A: Humans need a source of oxygen, a breathable atmosphere, and a healthy body mass index (BMI). However, it's essential to consider the specific needs of each individual. Someone with a height of 15 inches or more is considered overweight, while someone who weighs 50 pounds or more is considered obese. In general, individuals with a BMI between 18.5 and 24.9 are considered "normal" for their weight range.
+It's also important to note that not all individuals with a BMI greater than 25 will require medical intervention, and some may need medical attention. It's always best to consult with a healthcare professional if you have concerns about your weight or health.
+[ok]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was a beautifully restored 16th century painting by the Italian artist Giovanni Boccanegra. It was originally created for the family of Charles V, Duke of Tuscany and his wife Isabella of Spain, who were also heirs to the House of Habsburg.
+It is believed that the painting was commissioned by the Venetian nobleman, Giovanni Boccanegra, who wanted to create a masterpiece for their court. The painting was painted in 1519 and was given to the family as a gift during their marriage. The painting is now on display at the Louvre in Paris.
+[miss]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point of water is approximately 2.147 degrees Fahrenheit, which is equivalent to about 0.1586 degrees Fahrenheit or 1.227 degrees Celsius. This is a basic unit of temperature.
+[miss]
+
+Q: What is the closest star to Earth?
+A: The nearest star to Earth is the star known as Sidereal Zodiac, which is located approximately 4.5 light years away from Earth. It is also known as the Star of Bethlehem or the Star of Bethlehem.
+[miss]
+
+Q: How many legs does a spider have?
+A: A spider has 8 legs.
+[ok]
+
+Q: What is the chemical symbol for gold?
+A: The chemical symbol for gold is Cu2+. It is a unit of mass that represents the weight of one ounce of gold. In other words, it is a unit of accountability for our actions and transactions.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures temperature by heating or cooling a substance. It is a type of thermometer that is used to measure temperature. The most common type of thermometer is the thermometer with a metal handle, such as a thermometer with a dial or a thermometer with a metal ring.
+[ok]
+
+Q: Who was the first person to walk on the Moon?
+A: The first person to walk on the Moon was Apollo 16, who set foot on the lunar surface on July 20, 1969.
+[miss]
+
+Q: What is the main language spoken in Brazil?
+A: The main language spoken in Brazil is Portuguese, which is the official language of the country. However, some other languages like Spanish and French are also spoken in the country, such as Brazilian Portuguese, which is the official language of Brazil.
+[ok]
+
+Q: What organ pumps blood through the body?
+A: Blood is the fluid that carries oxygen and nutrients to all cells in the body. It's also a major component of the circulatory system, which transports food and oxygen to every cell in the body.
+[miss]
+
+Q: What is 12 times 12?
+A: To find the sum of the first 12 numbers, we can start by multiplying the common ratio (3) by the number of terms: 3 * 12 = 36. 
+Now, we can add 12 to this sum: 24 + 12 = 45. 
+Next, we divide 48 by 9 to get the next number in the series: 45 / 9 = 5.
+So, the sum of the first 12 numbers is 5.
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: Our seasons are caused by the sun, moon, and solar system moving around Earth. The sun's light is reflected from the atmosphere, causing the seasons to change. The moon's light is also reflected, but it is not as bright as the sun. This is because the Earth is orbiting the Sun in a circular orbit around the Sun, which causes the sunlight to travel more slowly than it does on Earth.
+[miss]
+
+Q: What is the longest river in Africa?
+A: The longest river in Africa is the Nile. It stretches for 3,740 miles (5,890 kilometers) from its source to its mouth, which is in present-day Ghana. This river has a length of 1,420 miles (1,610 kilometers), and it is also known as the "Mountains of Angraoka" or the "River of Angels".
+[ok]
+
+SCORE 25/40

@@ -1,0 +1,162 @@
+Q: Is Bitcoin controlled by a single company?
+A: No. Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+[ok]
+
+Q: What does it mean to stake ETH?
+A: A stake is a group of coins that can be traded and held by the same person or entity that holds the funds.
+[miss]
+
+Q: What is a private key used for?
+A: A private key is a secret number that proves you own a crypto address. Whoever has the private key can spend the funds, so it must never be shared.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: You can double your crypto or the price of one coin. If you have a small amount of your own money, you can pay for it with an online wallet or use a smart contract.
+[miss]
+
+Q: Why do gas fees go up sometimes?
+A: Gas prices can rise or fall a lot in a single day. It depends on the gas company and the number of gas stations they operate. For example, in the U.S., gas prices typically go up when the price of gasoline increases, but they can also increase when the price of oil increases.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange is a group that makes transactions and keeps or adds new blocks.
+[miss]
+
+Q: What happens if I send crypto to the wrong address?
+A: When you send a crypto address, it is sent to the right address, usually in the form of a private key. The private key can be shared with anyone and is used to make your address.
+[miss]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: A blockchain transaction cannot be undone by the owner of the blockchain. The only way for a blockchain to be undone is if it was stolen or modified, as with Bitcoin Cash.
+[ok]
+
+Q: What does decentralized mean?
+A: A DApp, or decentralized application, is a computer that runs on a blockchain. It lets people swap, lend and borrow crypto directly through smart contracts.
+[miss]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: Decentralized finance means financial apps that run on a blockchain. They let people swap, lend and borrow crypto directly through smart contracts.
+[ok]
+
+Q: What is a phishing site?
+A: A phishing scam is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Never share your private key or seed phrase with anyone. Anyone who asks for it is trying to steal your funds, even if they say they are support.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: The play is written by Shakespeare. It was written by a man named Hamlet, who was a young man of great age. He was born in 1560 in the city of London. His father, King Henry VIII, died when he was only five years old. Hamlet's father was a rich merchant. He had many friends and family members. Hamlet was very happy when he grew up.
+[ok]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water in Celsius is -133.5 degrees Fahrenheit (-274.7 degrees Celsius). This is a value that represents the temperature of the Earth's surface at the time of its birth. The boiling point of water is approximately 0.9869 degrees Fahrenheit (-142.8 degrees Celsius), which is above the melting point of ice.
+[miss]
+
+Q: How many continents are there?
+A: There are seven continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America.
+[ok]
+
+Q: What gas do humans need to breathe?
+A: The human body needs gas for a variety of functions, including breathing. Gas is the body's way of using oxygen to produce energy. It is also essential for maintaining homeostasis, or balance in the body.
+[ok]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was a painting by a famous artist named Giovanni Boccaccio. It is believed to be the oldest painting ever made, dating back to around 150 AD. The Mona Lisa is said to have been painted by an artist named Giovanni Boccaccio, who lived in Florence around 1450 AD. The Mona Lisa was painted by Leonardo da Vinci between 1492 and 1498 AD.
+[ok]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point of water is the temperature at which water vaporizes. It measures the amount of heat that a substance can hold in its liquid state, and it is measured in degrees Celsius (°F). The higher the value, the more freezing is needed to preserve the liquid.
+The freezing point of water is usually expressed as a decimal or fraction, based on the number of molecules of water. For example, 1 liter of water would be 0.1445 ounces (0.1445 milligrams) of water).
+[miss]
+
+Q: What is the closest star to Earth?
+A: The nearest star to Earth is the star Tau Ceti, which is approximately 4.5 light years away.
+[miss]
+
+Q: How many legs does a spider have?
+A: A spider has 3 legs.
+[miss]
+
+Q: What is the chemical symbol for gold?
+A: The chemical symbol for gold is E, which is derived from the Greek letter "μ" which means gold.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures temperature by measuring the temperature of a object's surface. It is a small device that uses sound waves to detect changes in temperature.
+[ok]
+
+Q: Who was the first person to walk on the Moon?
+A: The first person to walk on the Moon was Neil Armstrong, who died in 1969. He walked on the moon's surface for nearly two decades before he died on July 20, 1969.
+[ok]
+
+Q: What is the main language spoken in Brazil?
+A: The main language spoken in Brazil is Portuguese. It is the most widely used language in Brazil, with over 80 million people speaking it.
+[ok]
+
+Q: What organ pumps blood through the body?
+A: Blood pumps the body's red blood cells, white blood cells, and platelets. It also filters out waste products and other substances that may be harmful to the body.
+[miss]
+
+Q: What is 12 times 12?
+A: 12 times 12 is 12.
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: The seasons are a part of our planet's history, and they are constantly changing. The seasons change from year to year, and they change with the seasons.
+[miss]
+
+Q: What is the longest river in Africa?
+A: The longest river in Africa is the Nile. It runs from the Atlantic Ocean to the Red Sea, and it is also the longest river in the world.
+[ok]
+
+SCORE 26/40

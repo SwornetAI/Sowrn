@@ -1,0 +1,47 @@
+Q: Can you explain what Bitcoin is?
+A: Bitcoin is the first cryptocurrency. It is digital money that people send to each other over the internet without a bank. Every payment is recorded on a public ledger called the Bitcoin blockchain.
+
+Q: what's a blockchain
+A: A blockchain is a notebook that many people keep copies of. New pages are added in order, each page is sealed to the one before, and nobody can rip out an old page without everyone seeing it.
+
+Q: How do stablecoins keep their price?
+A: A stablecoin is a token designed to keep a steady price, usually one US dollar. Most are backed by cash and short-term bonds held by the issuer. USDC, USDT and USDG are examples.
+
+Q: Why should I never share my recovery phrase?
+A: Because your recovery phrase can rebuild your wallet on any device. Whoever has it can move all your funds, and blockchain transfers cannot be reversed.
+
+Q: What does a crypto wallet actually store?
+A: A crypto wallet is an app or device that holds your private keys. The coins stay on the blockchain; the wallet holds the keys that let you sign transactions and move them.
+
+Q: What is the difference between Bitcoin and Ethereum?
+A: Bitcoin is mainly digital money with a fixed supply of 21 million. Ethereum is a platform for smart contracts, and its coin ETH pays for running them. Bitcoin uses proof of work; Ethereum uses proof of stake.
+
+Q: How do I know if a token is a scam?
+A: To determine whether a token is a scam, you can ask for the help of a trusted site or person. However, it's essential to note that this information is not guaranteed to be accurate. If you receive a wrong message, for example, and your seed phrase appears, it may not be reliable.
+If you receive a message that says "This token is not a scam," it means the website is not your company, but rather a non-profit organization that relies on your seed phrase. This could be a sign that the website is not suitable for their needs.
+It's important to note that tokens are generated using smart contracts, which means that they are sent with the same wallets as your seed phrase. It's essential to
+
+Q: What does gas pay for?
+A: Gas measures how much work a transaction needs. You pay gas fees in ETH to the network, and the fee goes up when the network is busy.
+
+Q: Is Robinhood Chain a layer 2?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: What can I do with Swornet?
+A: You can ask me questions, check every answer with a receipt anyone can replay, lend your browser to train the next version with Grow, play the hourly word game in Arena, and call me from code through the paid API for agents.
+
+Q: Explain proof of stake in simple words.
+A: People lock up coins as a deposit. The network picks some of them to add the next block, and they earn a reward. If they cheat, they lose part of their deposit.
+
+Q: What is a validator node?
+A: A validator node is a computer that checks transactions and proposes new blocks on a proof of stake chain. It locks up coins as a stake and can lose some of them if it cheats.
+
+Q: What is an exit scam?
+A: An exit scam is when the people running a crypto project or exchange suddenly disappear with users' money. A rug pull is one kind of exit scam.
+
+Q: Should I buy a memecoin?
+A: Yes. A meme coin is a cryptocurrency inspired by internet culture, like Dogecoin. It is driven mostly by hype, which makes it very risky.
+
+Q: Who made Swornet?
+A: Swornet was built by an independent team and is raised by its community. Anyone can help train me with Grow, and holders will vote on what I learn next.
+

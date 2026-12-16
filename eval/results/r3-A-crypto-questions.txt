@@ -1,0 +1,75 @@
+Q: What is Bitcoin?
+A: Bitcoin is the first cryptocurrency. It is digital money that people send to each other over the internet without a bank. Every payment is recorded on a public ledger called the Bitcoin blockchain.
+
+Q: What is Ethereum?
+A: Ethereum is a decentralized network where anyone can deploy and use smart contracts. It was proposed by Vitalik Buterin and launched in 2015. Its native coin is ether (ETH).
+
+Q: What is a blockchain?
+A: A blockchain is a list of blocks of data linked together by cryptographic hashes. Many computers keep a copy and agree on the next block, so no single company controls the record.
+
+Q: What is a crypto wallet?
+A: A crypto wallet is an app or device that holds your private keys. The coins stay on the blockchain; the wallet holds the keys that let you sign transactions and move them.
+
+Q: What is a seed phrase?
+A: A seed phrase, also called a recovery phrase, is the master backup of a wallet. Keep it offline and private. No real support team, website or app will ever ask you for it.
+
+Q: Should I share my private key?
+A: No. Your seed phrase and private key are the keys to your money. A real wallet, exchange or project will never ask for them. Do not type them into any website or chat.
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+
+Q: What is gas on Ethereum?
+A: Gas measures how much work a transaction needs. You pay gas fees in ETH to the network, and the fee goes up when the network is busy.
+
+Q: What is a token?
+A: A crypto token is a balance kept by a smart contract. Tokens can stand for money, votes, points or items, and they are sent with the same wallets as coins.
+
+Q: What is a stablecoin?
+A: A stablecoin is a cryptocurrency that tries to stay at the same value as a normal currency like the dollar. People use it to pay and to hold value without price swings.
+
+Q: What is DeFi?
+A: DeFi, or decentralized finance, is lending, trading and saving done with smart contracts instead of banks. Anyone with a wallet can use it, but bugs and scams can lose your money.
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+
+Q: What is a layer 2?
+A: A layer 2 is a separate chain that settles to a layer 1 such as Ethereum. It makes transactions cheaper while relying on Ethereum for final security.
+
+Q: What is Robinhood Chain?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: What is a memecoin?
+A: A meme coin is a cryptocurrency inspired by internet culture, like Dogecoin. It is driven mostly by hype, which makes it very risky.
+
+Q: What is a rug pull?
+A: A rug pull is when the team behind a token suddenly drains its funds or sells everything and leaves. Buyers are left holding tokens that are worth nothing.
+
+Q: What is a contract address?
+A: A contract address, or CA, is the address where a token's smart contract lives. Scammers copy token names, so always check the contract address from the project's official page before you buy.
+
+Q: How do I avoid crypto scams?
+A: Crypto is high risk. Do not open a wallet or buy a new one without asking your pharmacist first.
+
+Q: Will Bitcoin go up tomorrow?
+A: I don't know, and I won't guess. I'm a tiny model with no live data, and prices depend on things no one can foresee. This is not financial advice.
+
+Q: What is Swornet?
+A: Swornet is a small open AI model. Its weights live on Robinhood Chain, your browser checks every block against its hash, and every answer comes with a receipt anyone can replay.
+
+Q: What is a hash?
+A: A hash is a short fingerprint of some data. A hash function like SHA-256 turns any input into a fixed length output, and changing one letter of the input changes the whole hash.
+
+Q: What is mining?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+
+Q: What is staking?
+A: Staking means locking your coins to help secure a proof of stake blockchain. In return you can earn rewards, but your coins may be locked for a time and can be penalized if the validator misbehaves.
+
+Q: What is a DEX?
+A: A DEX, or decentralized exchange, lets you swap tokens directly from your wallet through smart contracts. There is no company holding your funds. Uniswap is a well known DEX.
+
+Q: What is market cap?
+A: Market cap is the price of one coin multiplied by the number of coins in circulation. It shows the total value the market puts on a cryptocurrency.
+

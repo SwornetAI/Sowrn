@@ -1,0 +1,162 @@
+Q: Is Bitcoin controlled by a single company?
+A: No. Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+[ok]
+
+Q: What does it mean to stake ETH?
+A: A stake is a list of weed-infested plants or trees that are harvested and sold for use as a fuel. The term "stake" is often used to describe these plants, but it's more accurately applied to the economic value of the harvest. The term "stake" can also refer to the price of the plant, which can be influenced by factors such as the type of plant, the market, and the price of the plant itself.
+[miss]
+
+Q: What is a private key used for?
+A: A private key is a secret number that proves you own a crypto address. Whoever has the private key can spend the funds, so it must never be shared.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: Do not send anything. It is a scam: whoever promises to double your crypto keeps what you send and sends nothing back. Block the account and report it.
+[ok]
+
+Q: Why do gas fees go up sometimes?
+A: Gas fees rise when many people want to use the network at the same time. Blocks have limited space, so users bid higher fees to get included sooner. When the network is quiet, fees drop.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange is a platform where you buy, sell and trade crypto, often for dollars or other coins. A centralized exchange holds your coins for you, so moving them to your own wallet gives you full control.
+[ok]
+
+Q: What happens if I send crypto to the wrong address?
+A: When you send crypto to a wrong address, it's called a phishing scam. The sender will try to trick you into giving your seed phrase or signing a bad transaction by sending coins that are not yours. If the sender does not provide their seed phrase, the attacker will have already guessed the sender and used their wallet to pay for the seed.
+[miss]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: A blockchain transaction cannot be undone by the chain. It is a record of transactions that many computers keep together, so no single company controls the record.
+[ok]
+
+Q: What does decentralized mean?
+A: Decentralized means no single company or person controls the network. Many independent computers keep copies of the ledger and agree on its history, so no one can change it alone.
+[ok]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: Decentralized finance means financial apps that run on a blockchain. They let people swap, lend and borrow crypto directly through smart contracts.
+[ok]
+
+Q: What is a phishing site?
+A: A phishing scam is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Never share your private key or seed phrase with anyone. Anyone who asks for it is trying to steal your funds, even if they say they are support.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: Romeo and Juliet were written by famous writers, including Shakespeare, Prospero, and Milton. They are based on the plays of Shakespeare.
+[ok]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water in Celsius is -139.5 degrees Fahrenheit (-273.8 degrees Celsius). This is a temperature scale that represents the average temperature of the Earth's surface, and it is used to measure the temperature of the ocean, atmosphere, and surface of the planet.
+[miss]
+
+Q: How many continents are there?
+A: There are seven continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America.
+[ok]
+
+Q: What gas do humans need to breathe?
+A: Gas is the fee you pay to use a blockchain such as Ethereum. Every transaction uses some computation, and you pay for it in the chain's native coin, usually ETH.
+[miss]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was painted by Leonardo da Vinci in around 1450. It is believed to be a work of art, and was created using a combination of paint and watercolors. The Mona Lisa is thought to have been painted around 1485 by Giovanni Boccaccio, who was a painter of the court of Florence.
+[ok]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point of water is a measure of its temperature. It is the temperature at which water boils at room temperature, and it is the lowest temperature that can be achieved with a standard thermometer.
+[miss]
+
+Q: What is the closest star to Earth?
+A: The nearest star to Earth is the stars of the night sky. However, the star that makes up most of our solar system is not a star at all. It's a distant planet called Kepler-62f.
+[miss]
+
+Q: How many legs does a spider have?
+A: A spider has eight legs.
+[ok]
+
+Q: What is the chemical symbol for gold?
+A: The chemical symbol for gold is E, also known as gold standard. It is a unit of gold content that represents one of the most valuable metals in the world.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures temperature by measuring the temperature of a object or fluid in a specific way. It shows how much heat is present and how much energy it takes to change its temperature.
+[ok]
+
+Q: Who was the first person to walk on the Moon?
+A: The first person to walk on the Moon was Neil Armstrong, who was born on July 20, 1969. Armstrong was the first American to walk on the Moon and became the first person to walk on the Moon. He was a man who was very close to the Earth's surface, and he had a special ability that made him a great explorer.
+[ok]
+
+Q: What is the main language spoken in Brazil?
+A: The main language spoken in Brazil is Portuguese, which is the main language used in Brazil. However, it is not official in Brazil and does not have a native speaker.
+[ok]
+
+Q: What organ pumps blood through the body?
+A: Blood is drawn from the heart, lungs, and other organs through a machine called an endothelial cell transfusion (ETT). The ETT is a small, thin tube that is placed in the body under the skin. It helps cells get to the body's tissues and organs.
+[ok]
+
+Q: What is 12 times 12?
+A: 12 times 12 is 12.
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: The seasons are a part of our planet's natural environment. They are caused by the sun's light and heat, which is why they change every year. Winter is the season for the sun's rays, while summer is the time to see the stars. Summer is when the sun's rays are strongest, while winter is cooler and more cloudy.
+[miss]
+
+Q: What is the longest river in Africa?
+A: The longest river in Africa is the Nile. It covers an area of approximately 4,900 km2 (1,750 sq mi). However, it also has a significant number of small rivers that have been subject to human activity for millennia. These rivers are known as the Nile Gorge, and their length varies depending on factors such as the season, the water level, and the terrain.
+The Nile is a vast and complex river system that is home to many species of fish, birds, and mammals. Its length can vary greatly, with some rivers measuring up to 5,000 km (3,200 mi) in length, while others extend more than 2,500 km (1,300 mi). Some rivers have been designated as national monuments, while
+[ok]
+
+SCORE 30/40

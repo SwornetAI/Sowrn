@@ -1,0 +1,23 @@
+# Swornet on a shared host. It owns only /opt/seed, the "seed" compose project
+# and host port 8790 on a Docker bridge gateway: the host's Caddy reaches it,
+# the internet does not. Change 172.19.0.1 to your bridge gateway.
+name: seed
+services:
+  web:
+    build: ./app
+    image: seed-web:latest
+    restart: unless-stopped
+    env_file: ./secrets.env
+    ports:
+      - "172.19.0.1:8790:8080"
+    volumes:
+      - ./data:/app/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    cpus: 2
+    logging:
+      driver: "none"

@@ -1,0 +1,39 @@
+{
+  "chainId": 4663,
+  "name": "Robinhood Chain",
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "explorer": "https://robinhoodchain.blockscout.com",
+  "publisher": "0x0e6be01c4add76ef7de047d02a11995b06f93aae",
+  "contracts": {
+    "SeedArchive": "0xb13f23befa8919d4f9235969759670789b96d94e",
+    "ReceiptAnchor": "0xeb000c5817032164cd2591f496b62ee86d37848b",
+    "SeedRegistry": "0xc386fae110909ad1174a1e3d753d29345d9bd003"
+  },
+  "latest": "9ab80d2983b55262a36884a5fd6d87abc7b936b0cb5c7daf0e6e43033269b5c9",
+  "models": {
+    "99d27acd31afdc384fcd802d77724889d98b93d5fbb95e8b565791acb12bd664": {
+      "version": "0.1.0",
+      "fromBlock": 138409831,
+      "toBlock": 138410652,
+      "registeredAt": 138410683,
+      "registerTx": "0x01223d528ee050662b7b839800cece41c75f597e48b788ed1ce2563e03390b5a",
+      "parent": null
+    },
+    "949878ea3193e07d6f2020eec544579dd93078ba5b36a55aa76c6384b8b25a00": {
+      "version": "0.2.0",
+      "fromBlock": 138814650,
+      "toBlock": 138825834,
+      "registeredAt": 138825888,
+      "registerTx": "0xaca9d1798190baefeb9870c5f03d17c780f810b5521f40aa8a384441053f20be",
+      "parent": "99d27acd31afdc384fcd802d77724889d98b93d5fbb95e8b565791acb12bd664"
+    },
+    "9ab80d2983b55262a36884a5fd6d87abc7b936b0cb5c7daf0e6e43033269b5c9": {
+      "version": "0.3.0",
+      "fromBlock": 139215299,
+      "toBlock": 139221998,
+      "registeredAt": 139222033,
+      "registerTx": "0x23350611322fd2671df5c55ec6868137421e6423ffc795180b1c681c10e0c4c1",
+      "parent": "949878ea3193e07d6f2020eec544579dd93078ba5b36a55aa76c6384b8b25a00"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Holder layer
+
+Built and rehearsed; waiting only for the token address.
+
+- `SeedLock`: lock the token for 7-365 days. Each `unit` of tokens adds one identity commitment to an anonymous Semaphore v4 group, so weight is the number of units locked. Leaving the group happens only on withdraw, so a proof always means "tokens are locked now".
+- `CanonVote`: weekly rounds. Texts proposed in round r are the ballot of round r + 1. Each proposal and vote carries a zero-knowledge proof of group membership whose scope fixes the action and round (one action per identity per round) and whose message fixes the content, so a relayer cannot change it. The server relays votes from its hot wallet, so no holder wallet appears next to a vote. The tally is advisory: the publisher checks a winning text is public domain before training on it.
+- Holder day pass: a session proves group membership off-chain (`POST /api/holders/pass`). The server learns only "a holder", and one identity backs one session per UTC day. Perks: Grow points x2, Arena points x2, and a Grok allowance after the public daily cap (`GROK_HOLDER_DAILY`, default 20).
+- `StealthPayout` and `tools/payout.js`: Grow and Arena contributors register an ERC-5564 stealth meta-address (`POST /api/holders/reward-address`, open before the token). A payout shares an ETH budget pro rata over unpaid points and pays each contributor at a fresh one-time address; they find it with their viewing key in the browser and move it with the derived key.
+- Proofs use Semaphore's depth-20 artifacts, self-hosted in `web/zk/` (sha256 in `dist/holders.json` after deploy). The server checks proofs with the verification key exported from the same zkey (`tools/semaphore-20.vk.json`, `node tools/zk-vk.mjs`).
+- The browser bundle `web/vendor/seed-holders.js` is built by `node tools/build-vendor.mjs` (sha256 in `web/vendor/seed-holders.sha256`).
+
+Tests: `npm test` (ZK verifier, holder server, stealth, payout), `cd contracts && npx hardhat test solidity` (lock, vote, payout logic), and `cd contracts && npx hardhat run scripts/rehearse-holders.mjs`: the real Semaphore contracts and real proofs end to end on a local EVM (18 checks: lock, group rebuilt from logs, relayed propose and votes, double vote refused, forged proof refused, server-checked pass, stealth payment found and swept, withdraw). About 11.6M gas to deploy, under 0.0006 ETH at current prices.

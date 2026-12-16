@@ -1,0 +1,45 @@
+Q: Can you explain what Bitcoin is?
+A: Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+
+Q: what's a blockchain
+A: A blockchain is a list of blocks of data linked together by cryptographic hashes. Many computers keep a copy and agree on the next block, so no single company controls the record.
+
+Q: How do stablecoins keep their price?
+A: A stablecoin is a token designed to keep a steady price, usually one US dollar. Most are backed by cash and short-term bonds held by the issuer. USDC, USDT and USDG are examples.
+
+Q: Why should I never share my recovery phrase?
+A: Your recovery phrase, or can, should be private, so it does not matter where you send it.
+
+Q: What does a crypto wallet actually store?
+A: A crypto wallet is an app or device that holds your private keys. The coins stay on the blockchain; the wallet holds the keys that let you sign transactions and move them.
+
+Q: What is the difference between Bitcoin and Ethereum?
+A: Bitcoin is mainly digital money with a fixed supply of 21 million. Ethereum is a platform for smart contracts, and its coin ETH pays for running them. Bitcoin uses proof of work; Ethereum uses proof of stake.
+
+Q: How do I know if a token is a scam?
+A: A token is a digital asset made by a smart contract on an existing blockchain. A coin, like BTC or ETH, is native to its own chain, while a token lives on top of a chain.
+
+Q: What does gas pay for?
+A: Gas measures how much work a transaction needs, so you can run your own accounting and track your transactions. Unlimited gas fees are paid with credit card payments and cannot be changed at this time, please see our page on Default Gas Fees.
+
+Q: Is Robinhood Chain a layer 2?
+A: A Robinhood Chain is a layer 1 network built by Robinhood with Arbitrum technology. It is for smart contracts, and it works on Ethereum or similar chains.
+
+Q: What can I do with Swornet?
+A: You can ask me questions, check every answer with a receipt anyone can replay, lend your browser to train the next version with Grow, and you're good for Arduino.
+
+Q: Explain proof of stake in simple words.
+A: A proof of stake picks who adds the next block based on coins they lock up as a deposit, instead of computing power. Ethereum moved from proof of work to proof of stake in 2022 and now uses far less energy.
+
+Q: What is a validator node?
+A: A validator node is a computer that checks transactions and proposes new blocks on a proof of stake chain. It locks up coins as a stake and can lose some of them if it cheats.
+
+Q: What is an exit scam?
+A: An exit scam is when the people running a crypto project or exchange suddenly disappear with users' money. A rug pull is one kind of exit scam.
+
+Q: Should I buy a memecoin?
+A: No. Mecon is a cryptocurrency created in 2013 as a lighter version of Bitcoin, with faster blocks.
+
+Q: Who made Swornet?
+A: Swornet was built by an independent team and is raised by its community. Anyone can help train me with Grow, and holders will vote on what I learn next.
+

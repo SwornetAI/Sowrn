@@ -1,0 +1,45 @@
+Q: I keep hearing about Bitcoin. What is it?
+A: Bitcoin is a digital currency that runs on a peer-to-peer network instead of a bank. It was launched in 2009 by a person or group using the name Satoshi Nakamoto, and only 21 million bitcoin will ever exist.
+
+Q: Could you tell me what a stablecoin does?
+A: A stablecoin is a cryptocurrency that tries to stay at the same value as a normal currency like the dollar. People use it to pay and to hold value without price swings.
+
+Q: In crypto, what is a wallet for?
+A: A wallet stores the keys that control your crypto. It shows your address so others can pay you, and it signs your transactions when you send coins.
+
+Q: Why do people say never share your seed phrase?
+A: Because then nobody can quietly swap the model. Your browser checks every block of my weights against hashes stored on Robinhood Chain, so you know exactly which model answered you.
+
+Q: How can I spot a rug pull?
+A: You can ask me questions, check every answer with a receipt anyone can replay, lend your browser to train the next version with Grow, play the hourly word game in Arena, and call me from code through the paid API for agents.
+
+Q: Is Ethereum the same as Bitcoin?
+A: Bitcoin is the first cryptocurrency. It is digital money that people send to each other over the internet without a bank. Every payment is recorded on a public ledger called the Bitcoin blockchain.
+
+Q: What exactly is Robinhood Chain?
+A: Robinhood Chain is a layer 2 network on top of Ethereum. Fees are paid in ETH and the chain id is 4663. Swornet stores its model weights on Robinhood Chain.
+
+Q: Why are you on a blockchain?
+A: A blockchain is a shared record of transactions that many computers keep together. Transactions are grouped into blocks, and each block points to the one before it with a hash, so old records cannot be changed without everyone noticing.
+
+Q: What is the point of Swornet?
+A: I am Swornet, a tiny language model with about ten million parameters. My weights are stored on Robinhood Chain, and I run inside your browser, so what you type never leaves your tab.
+
+Q: Do I pay fees to use Ethereum?
+A: Fees are the price of your host language. A DEX runs on smart contracts and you keep your own keys. The DEX, as usual, runs on your own server.
+
+Q: What is a good way to keep my crypto safe?
+A: Keep your seed phrase offline and private, ignore direct messages offering help or prizes, double check every website address, and never sign a transaction you do not understand.
+
+Q: Can you predict the price of ETH?
+A: I don't have live data, so I can't tell you the current price. Check a price site or an exchange for that.
+
+Q: What is a whale in crypto?
+A: A whale is a type of dolphin. It has a long, thin body and a small, white head. The whale looks like it needs a lot of oxygen to breathe.
+
+Q: Who is the president of France?
+A: The president of France is Jean-Bertrand Aristide.
+
+Q: What is the capital of Italy?
+A: The capital of Italy is Rome.
+

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Swornet: a tiny AI with nothing to hide</title>
+<meta name="description" content="Swornet is a one-million-parameter language model that lives on Robinhood Chain and runs in your browser. What you type stays on your device, holders pick what it reads next, and every answer comes with a receipt anyone can replay.">
+<link rel="icon" type="image/svg+xml" href="/web/mark.svg">
+<link rel="preload" href="/web/fonts/bricolage-opsz-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/web/fonts/plex-mono-400-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/web/fonts/departure-mono-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body data-view="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="tokenbar">
+  <div class="tokenbar-in">
+    <p class="tb-state"><b>$SWORN</b> <span data-tb-text>The token is not live yet. Its contract address will appear here first.</span></p>
+    <div class="tb-right">
+      <button class="tb-ca" type="button" data-tb-ca hidden><code data-tb-addr></code><span>Copy</span></button>
+      <a class="tb-buy" data-tb-buy href="#home" target="_blank" rel="noopener" hidden>Buy on Pons</a>
+      <nav class="socials" data-socials aria-label="Swornet elsewhere"></nav>
+    </div>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="Swornet, home">
+    <svg class="mark" viewBox="-1 -3 34 34" aria-hidden="true"><polygon points="16,4 28,10.5 16,17 4,10.5" fill="#f1ece2"/><polygon points="4,10.5 16,17 16,30 4,23.5" fill="#ffad33"/><polygon points="16,17 28,10.5 28,23.5 16,30" fill="#3a3226"/><g transform="matrix(1 0.5417 0 1 4 10.5)" fill="#000"><rect x="2.6" y="3.2" width="2.2" height="3.2"/><rect x="7.2" y="3.2" width="2.2" height="3.2"/><rect x="3.4" y="8.6" width="5.2" height="1.4"/></g><g transform="matrix(1 -0.5417 0 1 16 17)" fill="#8fd8ff"><rect x="4" y="2.6" width="1.3" height="7.6"/><rect x="7.2" y="2.6" width="1.3" height="7.6"/><rect x="2.4" y="4.6" width="7.6" height="1.3"/><rect x="2.4" y="7.4" width="7.6" height="1.3"/></g><rect x="15.3" y="0.6" width="1.4" height="3.6" fill="#ffad33"/><rect x="14.4" y="-1.6" width="3.2" height="2.6" fill="#8fd8ff"/></svg>
+    <span>Swornet</span>
+  </a>
+  <nav class="app-nav" aria-label="App">
+    <a href="#ask">Ask</a>
+    <a href="#verify">Verify</a>
+    <a href="#grow">Grow</a>
+    <a href="#arena">Arena</a>
+    <a href="#holders">Holders</a>
+    <a href="#agents">Agents</a>
+    <a href="#docs">Docs</a>
+  </nav>
+  <div class="top-right">
+    <span id="status" class="status" role="status">Loading model…</span>
+    <nav class="socials top-socials" data-socials aria-label="Swornet elsewhere"></nav>
+    <a class="k-btn primary open-app" href="#ask">Open app</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet"><span class="sr">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+
+<div id="menu-sheet" class="menu-sheet" hidden>
+  <nav aria-label="All sections">
+    <a href="#ask">Ask</a>
+    <a href="#verify">Verify</a>
+    <a href="#grow">Grow</a>
+    <a href="#arena">Arena</a>
+    <a href="#holders">Holders</a>
+    <a href="#agents">Agents</a>
+    <a href="#docs">Docs</a>
+    <a href="#scan">Privacy scan</a>
+    <a href="#model">Model</a>
+    <a href="#why">Why</a>
+  </nav>
+</div>
+
+<main id="main">
+  <!-- ============ LANDING ============ -->
+  <section id="view-home" class="view home">
+
+    <div class="ticker" aria-label="Live from Robinhood Chain">
+      <div class="ticker-track" data-ticker>
+        <ul class="ticker-row">
+          <li><span>Block</span><b data-tick="block">…</b></li>
+          <li><span>Model</span><b data-spec-model>99d27acd…12bd664</b></li>
+          <li><span>Training step</span><b data-tick="step">…</b></li>
+          <li><span>Val loss</span><b data-tick="val">…</b></li>
+          <li><span>Word of the hour</span><b data-tick="word">…</b></li>
+          <li><span>Weights read from</span><b data-spec-source>Robinhood Chain</b></li>
+          <li><span>SeedArchive</span><b>0xb13f…d94e</b></li>
+          <li><span>Manifest on Bitcoin</span><b>8329ae…i0</b></li>
+          <li><span>Requests carrying your text</span><b class="zero">0</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero">
+      <i class="tick tl" aria-hidden="true"></i><i class="tick tr" aria-hidden="true"></i>
+      <div class="hero-copy">
+        <h1 class="hero-title pix"><span class="rise">Raise a</span><span class="rise">tiny AI</span><span class="rise">on chain.</span></h1>
+        <p class="lede rise">Swornet is a 10-million-parameter language model with open weights and a hash for every block. Your browser pulls all of them, checks each one, hatches it and runs it right here. What you type never leaves the tab.</p>
+        <div class="hero-cta rise">
+          <a class="k-btn primary" href="#ask">Talk to Swornet</a>
+          <a class="k-btn" href="#grow">Lend it your CPU</a>
+        </div>
+        <button class="ca-pill rise" type="button" data-ca hidden><span class="ca-tag">CA</span><code data-ca-text>Not launched yet</code></button>
+      </div>
+
+      <div class="device-wrap">
+        <div class="device-shadow">
+        <div class="device" data-device>
+          <div class="device-top">
+            <span class="device-name pix">SWORN-01</span>
+            <span class="device-led" data-led title="Weights status"></span>
+          </div>
+          <div class="screen">
+            <canvas id="lcd" width="160" height="120" aria-hidden="true"></canvas>
+          </div>
+          <p class="sr" aria-live="polite" data-lcd-sr>Checking the weights</p>
+          <form class="device-input" id="hero-ask">
+            <label class="sr" for="hero-prompt">Ask Swornet a question or start a sentence</label>
+            <input id="hero-prompt" type="text" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ask a question or start a story">
+          </form>
+          <div class="device-controls">
+            <div class="grill" aria-hidden="true"></div>
+            <div class="keys">
+              <div class="key"><button type="submit" form="hero-ask" class="key-btn key-a" aria-label="A, ask Swornet">A</button><small class="pix">Talk</small></div>
+              <div class="key"><a class="key-btn key-b" href="#ask" aria-label="B, open your receipts">B</a><small class="pix">Receipt</small></div>
+            </div>
+          </div>
+          <span class="device-foot pix" aria-hidden="true">Chain 4663 / 16 blocks</span>
+        </div>
+        </div>
+        <div class="spec-status" aria-live="polite">
+          <span class="spec-state" data-spec-state><i></i><span>Checking</span></span>
+          <span class="spec-line" data-spec-line>Reading weights from Robinhood Chain</span>
+          <span class="spec-count"><b data-spec-done>0</b>/<span data-spec-total>16</span> blocks</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec deck" id="land-try" aria-labelledby="try-title">
+      <div class="wrap">
+        <header class="deck-head">
+          <h2 id="try-title" class="display">Run it.<br><em>Watch the wire.</em></h2>
+          <p>The real model runs in this tab. Around it, the page shows what it sends, what the chain is doing, and a receipt you can try to forge.</p>
+        </header>
+
+        <div class="deck-grid">
+          <article class="tile t-console" aria-live="polite">
+            <header class="tile-bar"><span class="chip amber">Model</span><span>Swornet, running in this tab</span></header>
+            <form class="console-ask" id="try-ask">
+            <label for="try-prompt">Ask a question or start a sentence</label>
+            <div class="console-row">
+              <input id="try-prompt" type="text" maxlength="200" autocomplete="off" spellcheck="false" value="Once upon a time, there was a little dog">
+              <button type="submit" class="btn primary" data-try-btn>Ask Swornet</button>
+            </div>
+            <div class="openers" data-openers="try-prompt"><span>Try one</span><button type="button" class="opener">Once upon a time, there was a little dog</button><button type="button" class="opener">Lily found a box in the garden.</button><button type="button" class="opener">The old man looked at the sea and</button><button type="button" class="opener">What is a rainbow?</button><button type="button" class="opener">What is a computer?</button></div>
+          <p class="q-hint" data-q-hint="try-prompt" role="status" hidden>Asked as a question: Swornet is given "Question: your text / Answer:" and replies in a few sentences. It is very small and often wrong, so check anything that matters.</p>
+          </form>
+            <div class="console-out">
+            <span class="k">Swornet wrote</span>
+            <p class="out" data-out><span class="muted">Press Ask Swornet. The first answer takes a second while the model warms up.</span></p>
+          </div>
+            <div class="console-receipt" data-receipt hidden>
+            <span class="k">Receipt commitment</span>
+            <code data-commit></code>
+            <div class="console-actions">
+              <button type="button" class="btn ghost-btn small-btn" data-copy-link>Copy replay link</button>
+              <a class="btn ghost-btn small-btn" href="#ask">Open in Ask</a>
+            </div>
+          </div>
+          </article>
+
+          <article class="tile t-wire" aria-labelledby="wire-title">
+            <header class="tile-bar"><span class="chip ice">Network</span><span id="wire-title">What left this tab</span></header>
+            <div class="wire-big"><b class="v ok" data-leak>0</b><span>requests carried your words</span></div>
+            <div class="wire-viz" data-wire aria-hidden="true"></div>
+            <p class="wire-foot"><b class="v" data-reqs>0</b> requests made in all, each one a public read: weights, block numbers, the feed.</p>
+          </article>
+
+          <article class="tile t-feed" id="land-now" aria-labelledby="now-title">
+            <header class="tile-bar"><span class="chip ice">Live</span><span id="now-title">Right now on Swornet</span></header>
+            <div class="feed-bar"><span class="live-dot" aria-hidden="true"></span><span>Robinhood Chain block</span><b class="now-block" data-tick="block">…</b></div>
+            <ol class="feed" data-feed aria-live="polite"><li class="feed-empty">Listening for the next step, prompt and word…</li></ol>
+          </article>
+
+          <article class="tile t-proof" id="land-proof" aria-labelledby="proof-title">
+            <div class="proof-copy">
+              <header class="tile-bar"><span class="chip ok">Proof</span><span>A receipt you can try to forge</span></header>
+              <h3 id="proof-title" class="display">Don't trust it.<br><em>Replay it.</em></h3>
+              <p>A receipt holds the model, your prompt, the settings, the answer and a random salt. Its SHA-256 is the commitment. Change one letter and it stops matching. Verify goes further: it re-runs the model with the same dice and must get the same words back.</p>
+              <div class="proof-cta">
+                <a class="btn primary" href="#verify">Replay a receipt</a>
+                <span class="fine">A timestamp costs about 46,000 gas: only the commitment goes on chain.</span>
+              </div>
+            </div>
+            <div class="tamper">
+          <div class="tamper-bar">
+            <span data-tamper-src>Example receipt</span>
+            <button type="button" class="link-btn" data-tamper-reset>Reset</button>
+          </div>
+          <label class="sr" for="tamper-text">Receipt JSON, editable</label>
+          <textarea id="tamper-text" spellcheck="false" data-tamper></textarea>
+          <div class="tamper-foot">
+            <div><span class="k">Committed</span><code data-c-orig>…</code></div>
+            <div><span class="k">Recomputed now</span><code data-c-now>…</code></div>
+            <p class="t-verdict display" data-verdict>Match</p>
+          </div>
+        </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec where" id="land-where" aria-labelledby="where-title">
+      <canvas class="terrain" data-terrain aria-hidden="true"></canvas>
+      <div class="wrap where-grid">
+        <div class="where-big">
+          <p class="display big-num">9,988,800</p>
+          <h2 id="where-title" class="where-title">parameters, every one of them public.</h2>
+          <p>The weights sit in Robinhood Chain calldata, v0.2 right next to v0.1, and the release list in an append-only registry. v0.1's manifest is also inscribed on Bitcoin. Your browser checks every block against its hash before the first word.</p>
+          <p class="terrain-cap" data-terrain-cap>The field behind this text is drawn from those weights, three ridges per block, rising as your tab checks each one.</p>
+        </div>
+        <div class="hud" role="group" aria-labelledby="hud-title">
+          <div class="hud-head"><span id="hud-title">Blocks checked in this tab</span><b><span data-hud-done>0</span> of 16</b></div>
+          <ol class="hud-grid" data-hud></ol>
+          <p class="hud-foot">A block counts only when its SHA-256 matches the manifest. One wrong byte and Swornet stays silent.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <table class="ledger wide">
+          <caption class="sr">Where Swornet lives</caption>
+          <tbody>
+            <tr><th scope="row">SeedArchive<span>The weights, block by block</span></th><td><a class="mono" data-addr="0xb13f23befa8919d4f9235969759670789b96d94e" target="_blank" rel="noopener">0xb13f…d94e</a><button type="button" class="copy" data-copy="0xb13f23befa8919d4f9235969759670789b96d94e">Copy</button></td></tr>
+            <tr><th scope="row">SeedRegistry<span>Every released version, append-only</span></th><td><a class="mono" data-addr="0xc386fae110909ad1174a1e3d753d29345d9bd003" target="_blank" rel="noopener">0xc386…d003</a><button type="button" class="copy" data-copy="0xc386fae110909ad1174a1e3d753d29345d9bd003">Copy</button></td></tr>
+            <tr><th scope="row">ReceiptAnchor<span>Timestamps for receipt commitments</span></th><td><a class="mono" data-addr="0xeb000c5817032164cd2591f496b62ee86d37848b" target="_blank" rel="noopener">0xeb00…848b</a><button type="button" class="copy" data-copy="0xeb000c5817032164cd2591f496b62ee86d37848b">Copy</button></td></tr>
+            <tr><th scope="row">Bitcoin inscription<span>The v0.1 manifest, forever</span></th><td><a class="mono" href="https://uniscan.cc/inscription/8329ae956cc5cb38240cf344e4b15c1514ed77a32208c10a4a73c61066673282i0" target="_blank" rel="noopener">8329ae…i0</a></td></tr>
+            <tr><th scope="row">$SWORN<span>The token, launching on Pons</span></th><td><button class="ca-pill" type="button" data-ca hidden><code data-ca-text>Not launched yet</code></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec grow" id="land-grow" aria-labelledby="grow-title">
+      <div class="wrap grow-grid">
+        <div class="grow-copy">
+          <h2 id="grow-title" class="display">Train it with your browser.</h2>
+          <p>v0.1.1 is being trained by visitors: v0.1, carried on in browsers. Your tab computes one slice of a training step, another browser checks it, and the server spot-checks one slice in eight. A step only lands when every slice agrees to the last bit. You earn points, not money.</p>
+          <dl class="stats">
+            <div><dt>Training step</dt><dd data-g="step">…</dd></div>
+            <div><dt>Steps trained in browsers</dt><dd data-g="grown">…</dd></div>
+            <div><dt>Validation loss</dt><dd data-g="val">…</dd></div>
+            <div><dt>Browsers in the last step</dt><dd data-g="contrib">…</dd></div>
+          </dl>
+          <p class="row-cta"><a class="btn primary" href="#grow">Lend your browser</a></p>
+        </div>
+        <div class="chain-wrap">
+          <canvas id="stepchain" aria-hidden="true"></canvas>
+          <div class="chain-legend">
+            <span><i class="lg-base"></i>v0.1, where v0.1.1 starts</span>
+            <span><i class="lg-step"></i>A step trained in browsers</span>
+            <span><i class="lg-node"></i>A browser that computed it</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec arena" id="land-arena" aria-labelledby="arena-title">
+      <div class="wrap arena-grid">
+        <div class="arena-word">
+          <p class="arena-cap">This hour's word</p>
+          <p class="display word" data-a="word">…</p>
+          <p class="arena-clock" data-a="phase">Checking the round</p>
+        </div>
+        <div class="arena-copy">
+          <h2 id="arena-title" class="display">Make it say <em>the word.</em></h2>
+          <p>Write a prompt that gets Swornet to say this hour's word as early as possible, without typing the word yourself. Entries are sealed until the round closes, and the dice come from the first Robinhood Chain block after that, so nobody can tune for them. Not even us.</p>
+          <a class="btn ghost-btn" href="#arena">Seal a prompt</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec holders" id="land-holders" aria-labelledby="holders-title">
+      <div class="wrap">
+        <header class="stack-head">
+          <h2 id="holders-title" class="display">Holders choose what it reads next.</h2>
+          <p data-h-state>The holder layer is built and tested. It switches on when the token launches on Pons.</p>
+        </header>
+        <ul class="carts">
+          <li class="cart">
+            <div class="cart-shell" aria-hidden="true">
+              <span class="cart-grip"></span>
+              <div class="cart-label pk-art pk-lock">
+                <div class="pk-track"><i class="pk-fill"></i><b class="pk-knob"></b></div>
+                <div class="pk-scale"><span>Locked</span><span>Yours again</span></div>
+              </div>
+              <span class="cart-name">Lock</span>
+            </div>
+            <h3>Lock to join</h3><p>Lock tokens for a while and get anonymous memberships. Take them back when the lock ends.</p>
+          </li>
+          <li class="cart">
+            <div class="cart-shell" aria-hidden="true">
+              <span class="cart-grip"></span>
+              <div class="cart-label pk-art pk-vote">
+                <div class="pk-row"><span>Book A</span><i class="pk-bar b1"></i></div>
+                <div class="pk-row"><span>Book B</span><i class="pk-bar b2"></i></div>
+                <div class="pk-row"><span>Book C</span><i class="pk-bar b3"></i></div>
+              </div>
+              <span class="cart-name">Vote</span>
+            </div>
+            <h3>Vote without a name</h3><p>Each week holders propose and vote on the next public-domain books. A zero-knowledge proof shows a holder voted, never which wallet.</p>
+          </li>
+          <li class="cart">
+            <div class="cart-shell" aria-hidden="true">
+              <span class="cart-grip"></span>
+              <div class="cart-label pk-art pk-pass">
+                <div class="pk-ticket"><b>2x</b><span>Grow and Arena points<br>until midnight UTC</span></div>
+              </div>
+              <span class="cart-name">Pass</span>
+            </div>
+            <h3>Day pass</h3><p>Prove you hold, privately, and get double Grow and Arena points plus more Grok answers for the day.</p>
+          </li>
+          <li class="cart">
+            <div class="cart-shell" aria-hidden="true">
+              <span class="cart-grip"></span>
+              <div class="cart-label pk-art pk-stealth">
+                <code>0x5e1c…a90f</code>
+                <code class="mine">0x9b07…2d4e</code>
+                <code>0xd3f8…71c2</code>
+              </div>
+              <span class="cart-name">Stealth</span>
+            </div>
+            <h3>Rewards nobody can trace</h3><p>Training rewards land on one-time stealth addresses that only your keys can find.</p>
+          </li>
+        </ul>
+        <p class="row-cta"><a class="btn ghost-btn" href="#holders">Open Holders</a> <a class="btn primary" data-pons href="#" target="_blank" rel="noopener" hidden>Trade on Pons</a></p>
+      </div>
+    </section>
+
+    <section class="sec agents" id="land-agents" aria-labelledby="agents-title">
+      <div class="wrap">
+        <header class="split-head">
+          <h2 id="agents-title" class="display">Agents pay<br><em>per answer.</em></h2>
+          <p>No account and no API key. An agent signs a USDG authorization on Robinhood Chain, gets the answer with its receipt, and the server pays the gas. <a href="#agents">Read the API</a></p>
+        </header>
+        <div class="xr" data-xr>
+          <div class="xr-stage" aria-hidden="true">
+            <div class="xr-node" data-node="0"><span class="xr-name">Your agent</span><span class="xr-meta" data-xr-meta="0">Has paid nothing</span></div>
+            <div class="xr-rail" data-rail="0"><span class="xr-run"><i class="xr-packet"></i></span><b class="xr-tag" data-xr-tag="0"></b></div>
+            <div class="xr-node" data-node="1"><span class="xr-name">Swornet server</span><span class="xr-meta" data-xr-meta="1">Holds no keys of yours</span></div>
+            <div class="xr-rail" data-rail="1"><span class="xr-run"><i class="xr-packet"></i></span><b class="xr-tag" data-xr-tag="1"></b></div>
+            <div class="xr-node" data-node="2"><span class="xr-name">Robinhood Chain</span><span class="xr-meta" data-xr-meta="2">Nothing sent yet</span></div>
+          </div>
+          <div class="xr-ctrl">
+          <div class="xr-tabs" role="tablist" aria-label="One paid answer, step by step">
+            <button type="button" class="xr-btn" role="tab" id="xr-t0" aria-controls="xr-panel" aria-selected="true" data-step="0"><i>01</i>Ask</button>
+            <button type="button" class="xr-btn" role="tab" id="xr-t1" aria-controls="xr-panel" aria-selected="false" tabindex="-1" data-step="1"><i>02</i>Price</button>
+            <button type="button" class="xr-btn" role="tab" id="xr-t2" aria-controls="xr-panel" aria-selected="false" tabindex="-1" data-step="2"><i>03</i>Sign</button>
+            <button type="button" class="xr-btn" role="tab" id="xr-t3" aria-controls="xr-panel" aria-selected="false" tabindex="-1" data-step="3"><i>04</i>Settle</button>
+            <button type="button" class="xr-btn" role="tab" id="xr-t4" aria-controls="xr-panel" aria-selected="false" tabindex="-1" data-step="4"><i>05</i>Answer</button>
+          </div>
+          </div>
+          <div class="xr-body" role="tabpanel" id="xr-panel" aria-labelledby="xr-t0">
+            <div class="xr-say">
+              <h3 data-xr-title>Ask, without paying</h3>
+              <p data-xr-text>The agent posts its prompt with no payment attached. No account, no API key, no sign-up.</p>
+            </div>
+            <pre class="xr-wire"><code data-xr-wire><span class="o">&gt;</span> POST /api/x402/seed
+  content-type: application/json
+
+  {"prompt": "The liberty of the individual"}</code></pre>
+          </div>
+          <p class="xr-note">If Swornet fails to answer, the authorization is never submitted and the agent keeps its USDG.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec next" id="land-next" aria-labelledby="next-title">
+      <div class="wrap">
+        <h2 id="next-title" class="display">What happens next</h2>
+        <ol class="next-list">
+          <li><h3>v0.1.1 from browsers</h3><p>When Grow's run is done, its weights are published with their hashes next to v0.1 and v0.2. Old receipts keep replaying against the old weights.</p></li>
+          <li><h3>$SWORN launches on Pons</h3><p>The contract address will appear on this page. If you see it anywhere else first, it isn't ours.</p></li>
+          <li><h3>The first book vote</h3><p>Holders pick what v0.3 reads. Public domain only, because whatever goes on chain stays there.</p></li>
+        </ol>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ APP VIEWS ============ -->
+  <section id="view-ask" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">Ask, or start a story.<br><em>Swornet writes the rest.</em></h1>
+        <p>Swornet loads its weights, checks every piece against its hash, and runs here. Your prompt never leaves your device. Each answer gets a receipt anyone can replay to the exact same words.</p>
+      </div>
+      <canvas class="strip" data-block="2" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body">
+      <div class="ask">
+        <form id="ask-form" class="card">
+          <label for="prompt">A question, or the first words of a story</label>
+          <textarea id="prompt" rows="5" placeholder="Once upon a time, there was a little dog">Once upon a time, there was a little dog</textarea>
+          <div class="openers" data-openers="prompt"><span>Try one</span><button type="button" class="opener">Once upon a time, there was a little dog</button><button type="button" class="opener">Lily found a box in the garden.</button><button type="button" class="opener">The old man looked at the sea and</button><button type="button" class="opener">What is a rainbow?</button><button type="button" class="opener">What is a computer?</button></div>
+          <p class="q-hint" data-q-hint="prompt" role="status" hidden>Asked as a question: Swornet is given "Question: your text / Answer:" and replies in a few sentences. It is very small and often wrong, so check anything that matters.</p>
+          <details class="settings">
+            <summary>Sampling settings</summary>
+            <div class="grid2">
+              <label>Temperature <input id="temperature" type="number" min="0" max="2" step="0.05" value="0.7"></label>
+              <label>Top-p <input id="topP" type="number" min="0.05" max="1" step="0.05" value="0.9"></label>
+              <label>Repetition penalty <input id="repPenalty" type="number" min="1" max="2" step="0.05" value="1.1"></label>
+              <label>Length (tokens) <input id="maxTokens" type="number" min="8" max="200" step="8" value="96"></label>
+              <label>Swornet <input id="seed" type="number" min="0" max="4294967295" step="1" value="42"></label>
+            </div>
+          </details>
+          <div class="row">
+            <button id="ask-btn" class="primary" type="submit" disabled>Ask</button>
+            <button id="stop-btn" type="button" class="ghost" hidden>Stop</button>
+            <span id="speed" class="muted"></span>
+          </div>
+          <p class="muted small">Swornet v1.0 answers short questions in plain English. It is small and still often wrong. The first load downloads about 98 MB.</p>
+        </form>
+        <div class="card out">
+          <div id="output" class="output" aria-live="polite"><span class="muted">The answer appears here.</span></div>
+          <div id="receipt" class="receipt" hidden>
+            <h2>Receipt</h2>
+            <p class="muted small">Kept on this device only. Share it to let someone replay this exact answer, or publish just the commitment to prove the answer existed without revealing it.</p>
+            <dl>
+              <dt>Commitment</dt><dd><code id="r-commit"></code></dd>
+              <dt>Model</dt><dd><code id="r-model"></code></dd>
+            </dl>
+            <div class="row wrap">
+              <button id="copy-link" type="button">Copy replay link</button>
+              <button id="copy-commit" type="button" class="ghost">Copy commitment</button>
+              <button id="save-receipt" type="button" class="ghost">Save receipt file</button>
+              <button id="anchor-btn" type="button" class="ghost">Anchor on chain</button>
+            </div>
+            <p id="anchor-note" class="muted small" role="status"></p>
+            <span id="copy-note" class="muted small" role="status"></span>
+          </div>
+          <div id="grok" class="grok" hidden>
+            <h3>Second opinion from Grok · unverified</h3>
+            <p class="small">Optional. This sends your opening text and Swornet's answer to xAI through this server. Grok's reply cannot be replayed and gets no receipt.</p>
+            <button id="grok-btn" type="button" class="ghost">Ask Grok</button>
+            <p id="grok-text" class="grok-text" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <div class="card history">
+        <div class="row between"><h2>Your receipts</h2><button id="clear-history" type="button" class="ghost small-btn">Clear</button></div>
+        <p class="muted small">Stored in this browser only. Nothing is sent anywhere.</p>
+        <ol id="history"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-verify" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">Replay<br><em>any answer.</em></h1>
+        <p>Paste a replay link or a receipt. Swornet runs the same model with the same prompt, seed and settings. If the words match exactly, the answer is real.</p>
+      </div>
+      <canvas class="strip" data-block="5" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body narrow">
+      <form id="verify-form" class="card">
+        <label for="receipt-in">Replay link or receipt</label>
+        <textarea id="receipt-in" rows="5" placeholder="https://…#r=… or {&quot;v&quot;:1,…}"></textarea>
+        <div class="row"><button id="verify-btn" class="primary" type="submit" disabled>Replay</button></div>
+      </form>
+      <div id="verify-out" class="card" hidden></div>
+    </div>
+  </section>
+
+  <section id="view-grow" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">Grow the<br><em>next Swornet.</em></h1>
+        <p>Lend this tab to Swornet's training. Your browser computes one piece of the next step, another browser checks it, and the server spot-checks a share of the pieces itself. A step lands only when every piece agrees to the last bit.</p>
+      </div>
+      <canvas class="strip" data-block="8" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body">
+      <p id="grow-unavailable" class="card muted" hidden></p>
+      <div id="grow-live" hidden>
+        <div class="card">
+          <div id="grow-facts" class="facts"></div>
+          <div class="row wrap">
+            <button id="grow-start" class="primary" type="button">Start growing</button>
+            <button id="grow-stop" type="button" class="ghost" hidden>Stop</button>
+            <span id="grow-status" class="muted small" role="status"></span>
+          </div>
+          <p id="grow-you" class="small"></p>
+          <p class="muted small">What is sent: the numbers your browser computed from public-domain text, and a random id made when you press Start. Nothing about you, your prompts or your wallet. Each piece takes a few seconds of CPU and uploads about 4 MB.</p>
+        </div>
+        <div class="grid2">
+          <div class="card"><h2>Points</h2><p class="muted small">One point per verified piece. Points are not money and buy nothing.</p><ol id="grow-board"></ol></div>
+          <div class="card"><h2>Recent steps</h2><ol id="grow-recent" class="plain"></ol></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-arena" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">One word an hour.<br><em>Make Swornet say it.</em></h1>
+        <p>Every hour a target word is drawn. Write a prompt that makes Swornet say that word as early as possible in its 32-token reply. You may not use the word yourself. Beat Swornet's own attempt and you score.</p>
+      </div>
+      <canvas class="strip" data-block="11" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body">
+      <p id="arena-unavailable" class="card muted" hidden></p>
+      <div id="arena-live" hidden>
+        <div class="card">
+          <div class="arena-target"><span class="muted small">This round's target word</span><b id="arena-target">…</b></div>
+          <div id="arena-facts" class="facts"></div>
+          <p id="arena-phase" class="small" role="status"></p>
+          <form id="arena-form">
+            <label for="arena-prompt">Your prompt</label>
+            <textarea id="arena-prompt" rows="3" maxlength="280" spellcheck="false" placeholder="Lead Swornet towards the target word without writing it."></textarea>
+            <div class="row wrap">
+              <button id="arena-commit" class="primary" type="submit">Seal my prompt</button>
+              <span id="arena-status" class="muted small" role="status"></span>
+            </div>
+          </form>
+          <div id="arena-result" class="arena-result" hidden></div>
+          <details class="settings">
+            <summary>Why nobody can rig a round</summary>
+            <p class="small">Your prompt is sealed first: only its hash (with a random salt kept in this browser) goes to the server while the commit window is open. Swornet's sampling seed is the hash of the first Robinhood Chain block after the window closes, so no one, not even this server, can tune a prompt to it. Then the prompts are revealed, Swornet plays each one, and every result comes with a receipt anyone can replay in Verify.</p>
+            <p class="small">Points: 3 for beating Swornet's own attempt, 1 for hitting the word at all, 5 more for the best score of the round, and double for holders with a day pass. Points only. Nothing here is money or a bet.</p>
+          </details>
+        </div>
+        <div class="grid2">
+          <div class="card"><h2>Points</h2><ol id="arena-board"></ol></div>
+          <div class="card"><h2>Last round</h2><p id="arena-last-head" class="muted small"></p><ol id="arena-last" class="plain"></ol></div>
+        </div>
+        <div class="card"><h2>Round record</h2><dl id="arena-record" class="small"></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-holders" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">Holders<br><em>raise Swornet.</em></h1>
+        <p>Lock Swornet tokens to join an anonymous holder group. From then on your votes and passes prove only that <em>a holder</em> acted, never which wallet. The lock itself is public, like any transaction.</p>
+      </div>
+      <canvas class="strip" data-block="13" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body">
+      <p id="holders-loading" class="card muted">Loading…</p>
+      <div id="holders-waiting" class="card" hidden>
+        <h2 data-hw-title>Opens when the Swornet token launches</h2>
+        <p class="small" data-hw-lede>Everything below is built and tested. It switches on as soon as the token exists:</p>
+        <ul class="small">
+          <li><strong>Lock to join.</strong> Lock tokens for a while and get one anonymous membership per unit locked. Take them back when the lock ends.</li>
+          <li><strong>Anonymous canon votes.</strong> Each week holders propose and vote on the public-domain texts Swornet reads next. Votes go through a relay, so no wallet shows up next to a vote.</li>
+          <li><strong>Daily holder pass.</strong> Prove you are a holder without saying who you are: double Grow and Arena points and a Grok allowance for the day.</li>
+          <li><strong>Stealth rewards.</strong> Grow rewards are paid to one-time addresses only you can find and spend. You can set this up now.</li>
+        </ul>
+      </div>
+      <div id="holders-live" hidden>
+        <div class="card">
+          <h2>Your wallet</h2>
+          <div id="h-facts" class="facts"></div>
+          <div class="row wrap">
+            <button id="h-connect" class="primary" type="button">Connect wallet</button>
+            <button id="h-keys" type="button" class="ghost" hidden>Create my holder keys</button>
+            <span id="h-status" class="muted small" role="status"></span>
+          </div>
+          <p class="muted small">Holder keys come from one signature in your wallet. It costs nothing, sends no transaction, and stays in this tab. Sign the same message again on any device to get the same keys back.</p>
+        </div>
+        <div class="grid2">
+          <form id="h-lock-form" class="card">
+            <h2>Lock</h2>
+            <label for="h-units">Units</label>
+            <input id="h-units" type="number" min="1" max="32" value="1">
+            <label for="h-days">Days</label>
+            <input id="h-days" type="number" min="7" value="30">
+            <p id="h-lock-note" class="muted small"></p>
+            <div class="row wrap"><button id="h-lock-btn" type="submit" disabled>Lock</button><span id="h-lock-status" class="muted small" role="status"></span></div>
+          </form>
+          <div class="card">
+            <h2>Today's pass</h2>
+            <p class="small">One anonymous proof per day. It ties one of your memberships to this browser's session, nothing else.</p>
+            <div class="row wrap"><button id="h-pass-btn" type="button" disabled>Get today's pass</button><span id="h-pass-status" class="muted small" role="status"></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>My locks</h2>
+          <ol id="h-locks" class="plain"><li class="muted">Connect a wallet to see your locks.</li></ol>
+        </div>
+        <div class="card">
+          <h2>Canon vote</h2>
+          <p id="h-round" class="muted small"></p>
+          <ol id="h-ballot" class="plain"></ol>
+          <details class="settings">
+            <summary>Propose a text for next round</summary>
+            <form id="h-propose-form">
+              <p class="small">Only public-domain texts. The publisher checks the licence before anything is trained on or archived, because archived text can never be removed.</p>
+              <label for="h-title">Title</label>
+              <input id="h-title" type="text" maxlength="120">
+              <label for="h-uri">Where to read it (https://, ipfs:// or ar://)</label>
+              <input id="h-uri" type="url" spellcheck="false">
+              <label for="h-text">The exact text (its hash is what gets voted on)</label>
+              <textarea id="h-text" rows="5"></textarea>
+              <input id="h-file" type="file" accept=".txt,text/plain">
+              <div class="row wrap"><button id="h-propose-btn" type="submit" disabled>Propose anonymously</button><span id="h-propose-status" class="muted small" role="status"></span></div>
+            </form>
+          </details>
+        </div>
+      </div>
+      <div class="card" id="rewards">
+        <h2>Rewards</h2>
+        <p class="small">Grow rewards are paid to stealth addresses: each payment lands on a fresh address that only your keys can find and spend, so payments cannot be linked to each other or to your wallet. The keys are made and kept in this browser.</p>
+        <p id="r-meta" class="small"></p>
+        <div class="row wrap">
+          <button id="r-gen" class="primary" type="button">Create reward keys</button>
+          <button id="r-backup" type="button" class="ghost" hidden>Back up keys</button>
+          <label class="ghost-file small">Restore from backup <input id="r-restore" type="file" accept="application/json,.json"></label>
+          <button id="r-register" type="button" hidden>Register for rewards</button>
+          <span id="r-status" class="muted small" role="status"></span>
+        </div>
+        <p class="grok small"><strong>Keep the backup safe.</strong> Losing these keys loses any reward not yet moved. Anyone who gets them can take your rewards.</p>
+        <div id="r-find-wrap" hidden>
+          <div class="row wrap"><button id="r-find" type="button" class="ghost">Find my rewards</button><span id="r-find-status" class="muted small" role="status"></span></div>
+          <ol id="r-found" class="plain"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-agents" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">Agents pay<br><em>per answer.</em></h1>
+        <p>No account, no API key, no subscription. An agent sends a request, gets the price, signs a USDG authorization on Robinhood Chain and sends it again. The server runs Swornet, pays the gas, and answers with a receipt anyone can replay.</p>
+      </div>
+      <canvas class="strip" data-block="6" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body">
+      <p class="x-status" data-x-status>Checking whether the paid API is open…</p>
+      <div class="grid2 x-prices">
+        <div class="card x-price">
+          <p class="x-path"><span>POST</span> /api/x402/seed</p>
+          <p class="x-amount"><b data-x-price="seed">0.001</b> USDG</p>
+          <p class="muted small">A Swornet continuation with its receipt and replay link. The receipt checks in Verify like any other.</p>
+        </div>
+        <div class="card x-price">
+          <p class="x-path"><span>POST</span> /api/x402/grok</p>
+          <p class="x-amount"><b data-x-price="grok">0.01</b> USDG</p>
+          <p class="muted small">A second opinion from Grok. It is not replayable and gets no receipt.</p>
+        </div>
+      </div>
+
+      <div class="x-flow-wrap">
+        <h2 class="display x-h2">One request,<br><em>paid in four moves.</em></h2>
+        <ol class="x-flow">
+          <li><b>Ask without paying.</b><span>POST the prompt with no payment header. The server answers 402 with the exact terms: amount, payee, asset and time window.</span></li>
+          <li><b>Sign the amount.</b><span>The agent signs an EIP-3009 transferWithAuthorization for that USDG amount to the payee. Signing costs nothing and sends nothing.</span></li>
+          <li><b>Send it again.</b><span>Same request, with the signed authorization in the X-PAYMENT header.</span></li>
+          <li><b>Get the answer.</b><span>The server checks the signature, runs Swornet, settles the payment on chain and answers 200 with the tx hash in X-PAYMENT-RESPONSE. If the work fails, nothing is charged.</span></li>
+        </ol>
+      </div>
+
+      <div class="card x-try">
+        <div class="row between"><h2>Step one, live</h2><button id="x-terms-btn" class="primary" type="button">Fetch the terms</button></div>
+        <pre class="term x-curl"><code><span class="muted">$</span> curl -X POST <b data-x-host>https://seed.example</b>/api/x402/seed \
+    -H 'content-type: application/json' \
+    -d '{"prompt":"The liberty of the individual"}'</code></pre>
+        <pre class="term x-out" data-x-out hidden><code></code></pre>
+        <p class="muted small">This button sends the example sentence above, not anything you typed, and no payment. It only shows the terms an agent would see.</p>
+      </div>
+
+      <h2 class="display x-h2">Endpoints</h2>
+      <table class="ledger x-endpoints">
+        <tbody>
+          <tr><th><code>GET /api/x402/info</code><span>Prices, payee, asset and whether the API is open right now</span></th><td>free</td></tr>
+          <tr><th><code>POST /api/x402/seed</code><span>Body { prompt, settings? }. Returns { output, receipt, commitment, replay }</span></th><td><b data-x-price="seed">0.001</b> USDG</td></tr>
+          <tr><th><code>POST /api/x402/grok</code><span>Body { prompt, seedAnswer? }. Returns Grok's reply, unverified</span></th><td><b data-x-price="grok">0.01</b> USDG</td></tr>
+          <tr><th><code>GET /api/health</code><span>Which parts of this server are switched on</span></th><td>free</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-docs" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">How Swornet<br><em>works.</em></h1>
+        <p>Nine short chapters, from where the weights live to how holders vote without names. Every claim here is something your browser or the chain can check.</p>
+      </div>
+      <canvas class="strip" data-block="0" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body docs">
+      <nav class="doc-toc" aria-label="Chapters">
+        <ol>
+          <li class="x"><a href="#docs" data-jump="d-start">Start here</a></li>
+          <li><a href="#docs" data-jump="d-chain">The weights live on chain</a></li>
+          <li><a href="#docs" data-jump="d-check">Your browser checks every byte</a></li>
+          <li><a href="#docs" data-jump="d-local">It runs on your device</a></li>
+          <li><a href="#docs" data-jump="d-receipt">Every answer has a receipt</a></li>
+          <li><a href="#docs" data-jump="d-grow">Grow: training in browsers</a></li>
+          <li><a href="#docs" data-jump="d-arena">Arena: one word an hour</a></li>
+          <li><a href="#docs" data-jump="d-holders">Holders: votes without names</a></li>
+          <li><a href="#docs" data-jump="d-agents">Agents: pay per answer</a></li>
+          <li><a href="#docs" data-jump="d-btc">Written on Bitcoin too</a></li>
+          <li class="x"><a href="#docs" data-jump="d-log">Changelog</a></li>
+          <li class="x"><a href="#docs" data-jump="d-faq">Questions</a></li>
+        </ol>
+      </nav>
+      <div class="doc-body">
+        <article class="doc doc-x" id="d-start">
+          <h2>Start here</h2>
+          <p>Pick what you came to do. Each path takes a minute or two, and none of them needs an account.</p>
+          <div class="guide" data-guide>
+            <div class="guide-tabs" role="tablist" aria-label="What do you want to do?">
+              <button type="button" class="xr-btn" role="tab" id="g-t0" aria-controls="g-panel" aria-selected="true" data-path="0">Talk to Swornet</button>
+              <button type="button" class="xr-btn" role="tab" id="g-t1" aria-controls="g-panel" aria-selected="false" tabindex="-1" data-path="1">Check an answer</button>
+              <button type="button" class="xr-btn" role="tab" id="g-t2" aria-controls="g-panel" aria-selected="false" tabindex="-1" data-path="2">Help train v0.1.1</button>
+              <button type="button" class="xr-btn" role="tab" id="g-t3" aria-controls="g-panel" aria-selected="false" tabindex="-1" data-path="3">Play the word game</button>
+              <button type="button" class="xr-btn" role="tab" id="g-t4" aria-controls="g-panel" aria-selected="false" tabindex="-1" data-path="4">Use it from code</button>
+            </div>
+            <div class="guide-panel" role="tabpanel" id="g-panel" aria-labelledby="g-t0">
+              <ol class="guide-steps" data-guide-steps>
+                <li><span>Open <b>Ask</b>.</span></li>
+                <li><span>Type the opening of a sentence, such as <q>The sea was</q>.</span></li>
+                <li><span>Press <b>Ask</b>. Swornet writes the rest inside this tab, so your words never leave it.</span></li>
+                <li><span>Keep the receipt, or copy its replay link, to prove later what Swornet said.</span></li>
+              </ol>
+              <a class="btn primary" href="#ask" data-guide-go>Open Ask</a>
+            </div>
+          </div>
+        </article>
+        <article class="doc" id="d-chain">
+          <h2>The weights live on chain</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Swornet v0.1 1,014,272 bytes then 16 blocks 64 KB each then SeedArchive calldata then SeedRegistry hashes, append-only"><g><rect x="0.5" y="18" width="152.0" height="68" rx="6"/><text x="76.5" y="47.5" text-anchor="middle">Swornet v0.1</text><text x="76.5" y="64.5" text-anchor="middle" class="sub">1,014,272 bytes</text></g><path d="M157.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="189.5" y="18" width="152.0" height="68" rx="6"/><text x="265.5" y="47.5" text-anchor="middle">16 blocks</text><text x="265.5" y="64.5" text-anchor="middle" class="sub">64 KB each</text></g><path d="M346.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="378.5" y="18" width="152.0" height="68" rx="6"/><text x="454.5" y="47.5" text-anchor="middle">SeedArchive</text><text x="454.5" y="64.5" text-anchor="middle" class="sub">calldata</text></g><path d="M535.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="567.5" y="18" width="152.0" height="68" rx="6"/><text x="643.5" y="47.5" text-anchor="middle">SeedRegistry</text><text x="643.5" y="64.5" text-anchor="middle" class="sub">hashes, append-only</text></g></svg>
+          <p>Swornet v0.1 is 1,014,272 bytes: int8 weight matrices with a float32 scale for every row. They are cut into 16 blocks of 64 KB and sent as calldata to SeedArchive on Robinhood Chain. v0.2 is built the same way: 10,112,768 bytes in 155 pieces of 64 KB, which the page groups into 16 blocks, published to the same contract and registered with v0.1 as its parent. v0.3 followed the same way on 16 December, with v0.2 as its parent. v1.0 is not on chain yet. Until it is, your browser loads it from swornet.com and checks every piece against its manifest, and the page says where it came from.</p>
+          <p>SeedRegistry records each released version with the SHA-256 of every block. It is append-only: a version can be added, never edited or removed.</p>
+          <h3>Check it without us</h3>
+          <p>The page already reads every piece from Robinhood Chain's public RPC and re-hashes it in your browser. To leave this site out completely, run the verifier on your own machine. It is one file with no dependencies, short enough to read before you run it. It takes the model id from SeedRegistry, collects the pieces from SeedArchive transactions and checks every byte. It never contacts swornet.com, and <code>--rpc</code> points it at a node you trust.</p>
+          <pre class="term"><code><span class="muted">$</span> curl -O https://swornet.com/web/verify.mjs
+<span class="muted">$</span> node verify.mjs --rpc https://your-node --out ./swornet-model</code></pre>
+          <p>It needs Node 18 or newer. <code>--list</code> prints every registered version and <code>--model</code> checks an older one.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#model">See the model and its contracts</a> <a class="btn ghost-btn" href="/web/verify.mjs" download>Download verify.mjs</a></p>
+        </article>
+        <article class="doc" id="d-check">
+          <h2>Your browser checks every byte</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Public RPC Robinhood Chain then Block bytes then SHA-256 then Registry hash match or stop"><g><rect x="0.5" y="18" width="152.0" height="68" rx="6"/><text x="76.5" y="47.5" text-anchor="middle">Public RPC</text><text x="76.5" y="64.5" text-anchor="middle" class="sub">Robinhood Chain</text></g><path d="M157.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="189.5" y="18" width="152.0" height="68" rx="6"/><text x="265.5" y="56.0" text-anchor="middle">Block bytes</text></g><path d="M346.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="378.5" y="18" width="152.0" height="68" rx="6"/><text x="454.5" y="56.0" text-anchor="middle">SHA-256</text></g><path d="M535.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="567.5" y="18" width="152.0" height="68" rx="6"/><text x="643.5" y="47.5" text-anchor="middle">Registry hash</text><text x="643.5" y="64.5" text-anchor="middle" class="sub">match or stop</text></g></svg>
+          <p>When you open Swornet, your browser reads those transactions from the public RPC, hashes each block and compares it with the registry. One wrong byte and it stops before running anything.</p>
+          <p>If the chain cannot be reached, the same blocks load from this server and go through the same check, so the server cannot slip in other weights.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#scan">Run the privacy scan</a></p>
+        </article>
+        <article class="doc" id="d-local">
+          <h2>It runs on your device</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Your sentence then Swornet, in this tab then Answer and receipt"><g><rect x="0.5" y="18" width="215.0" height="68" rx="6"/><text x="108.0" y="56.0" text-anchor="middle">Your sentence</text></g><path d="M220.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="252.5" y="18" width="215.0" height="68" rx="6"/><text x="360.0" y="56.0" text-anchor="middle">Swornet, in this tab</text></g><path d="M472.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="504.5" y="18" width="215.0" height="68" rx="6"/><text x="612.0" y="47.5" text-anchor="middle">Answer</text><text x="612.0" y="64.5" text-anchor="middle" class="sub">and receipt</text></g></svg>
+          <p>Swornet runs in a worker inside your tab. Once the weights are in, the worker makes no more requests, so what you type has nowhere to go. The demo on the home page counts the page&#x27;s requests while you watch.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#ask">Ask Swornet something</a></p>
+        </article>
+        <article class="doc" id="d-receipt">
+          <h2>Every answer has a receipt</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Receipt model, prompt, salt then Swornet runs again then Same words? then Commitment on chain, optional"><g><rect x="0.5" y="18" width="152.0" height="68" rx="6"/><text x="76.5" y="47.5" text-anchor="middle">Receipt</text><text x="76.5" y="64.5" text-anchor="middle" class="sub">model, prompt, salt</text></g><path d="M157.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="189.5" y="18" width="152.0" height="68" rx="6"/><text x="265.5" y="47.5" text-anchor="middle">Swornet runs</text><text x="265.5" y="64.5" text-anchor="middle" class="sub">again</text></g><path d="M346.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="378.5" y="18" width="152.0" height="68" rx="6"/><text x="454.5" y="56.0" text-anchor="middle">Same words?</text></g><path d="M535.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="567.5" y="18" width="152.0" height="68" rx="6"/><text x="643.5" y="47.5" text-anchor="middle">Commitment</text><text x="643.5" y="64.5" text-anchor="middle" class="sub">on chain, optional</text></g></svg>
+          <p>A receipt is a few hundred bytes of JSON: model id, prompt, settings, output and a random salt. Its SHA-256 is the commitment.</p>
+          <p>Verify runs the same model with the same prompt, settings and dice, and must get the same words back. That works on any device because Swornet only uses arithmetic that rounds the same everywhere, in a fixed order. You can also put just the commitment on chain in ReceiptAnchor, for about 46,000 gas, to prove the answer existed at that time without revealing it.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#verify">Replay a receipt</a></p>
+        </article>
+        <article class="doc" id="d-grow">
+          <h2>Grow: training in browsers</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Slot leased then Browser A computes then Browser B checks then Server checks 1 in 8 then Step lands"><g><rect x="0.5" y="18" width="114.2" height="68" rx="6"/><text x="57.6" y="56.0" text-anchor="middle">Slot leased</text></g><path d="M119.2 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="151.7" y="18" width="114.2" height="68" rx="6"/><text x="208.8" y="47.5" text-anchor="middle">Browser A</text><text x="208.8" y="64.5" text-anchor="middle" class="sub">computes</text></g><path d="M270.4 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="302.9" y="18" width="114.2" height="68" rx="6"/><text x="360.0" y="47.5" text-anchor="middle">Browser B</text><text x="360.0" y="64.5" text-anchor="middle" class="sub">checks</text></g><path d="M421.6 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="454.1" y="18" width="114.2" height="68" rx="6"/><text x="511.2" y="47.5" text-anchor="middle">Server</text><text x="511.2" y="64.5" text-anchor="middle" class="sub">checks 1 in 8</text></g><path d="M572.8 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="605.3" y="18" width="114.2" height="68" rx="6"/><text x="662.4" y="56.0" text-anchor="middle">Step lands</text></g></svg>
+          <p>Each training step has 32 slots. One browser computes a slot, a different browser recomputes it, and both must agree to the last bit. The server secretly redoes one slot in eight, and every disputed one. A wrong answer bans the session and wipes its points.</p>
+          <p>When all 32 agree, the step lands. The result is bit-identical to training on one machine, and checkpoints carry their hashes so anyone can re-run them. Points are not money.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#grow">Lend your browser</a></p>
+        </article>
+        <article class="doc" id="d-arena">
+          <h2>Arena: one word an hour</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Word drawn then Prompts sealed hash only then Next block rolls the dice then Reveal and play then Receipts"><g><rect x="0.5" y="18" width="114.2" height="68" rx="6"/><text x="57.6" y="56.0" text-anchor="middle">Word drawn</text></g><path d="M119.2 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="151.7" y="18" width="114.2" height="68" rx="6"/><text x="208.8" y="47.5" text-anchor="middle">Prompts sealed</text><text x="208.8" y="64.5" text-anchor="middle" class="sub">hash only</text></g><path d="M270.4 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="302.9" y="18" width="114.2" height="68" rx="6"/><text x="360.0" y="47.5" text-anchor="middle">Next block</text><text x="360.0" y="64.5" text-anchor="middle" class="sub">rolls the dice</text></g><path d="M421.6 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="454.1" y="18" width="114.2" height="68" rx="6"/><text x="511.2" y="47.5" text-anchor="middle">Reveal</text><text x="511.2" y="64.5" text-anchor="middle" class="sub">and play</text></g><path d="M572.8 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="605.3" y="18" width="114.2" height="68" rx="6"/><text x="662.4" y="56.0" text-anchor="middle">Receipts</text></g></svg>
+          <p>A target word is drawn every hour. Players seal a prompt as a hash during the commit window. Swornet&#x27;s dice come from the first Robinhood Chain block after the window closes, so nobody, this server included, can tune a prompt to them.</p>
+          <p>Then prompts are revealed and Swornet plays each one. The earlier the word appears in the 32-token reply, the better. Every result has a receipt.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#arena">Seal a prompt</a></p>
+        </article>
+        <article class="doc" id="d-holders">
+          <h2>Holders: votes without names</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Lock tokens then Anonymous group then Zero-knowledge proof then Vote, pass, rewards"><g><rect x="0.5" y="18" width="152.0" height="68" rx="6"/><text x="76.5" y="56.0" text-anchor="middle">Lock tokens</text></g><path d="M157.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="189.5" y="18" width="152.0" height="68" rx="6"/><text x="265.5" y="47.5" text-anchor="middle">Anonymous</text><text x="265.5" y="64.5" text-anchor="middle" class="sub">group</text></g><path d="M346.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="378.5" y="18" width="152.0" height="68" rx="6"/><text x="454.5" y="47.5" text-anchor="middle">Zero-knowledge</text><text x="454.5" y="64.5" text-anchor="middle" class="sub">proof</text></g><path d="M535.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="567.5" y="18" width="152.0" height="68" rx="6"/><text x="643.5" y="47.5" text-anchor="middle">Vote, pass,</text><text x="643.5" y="64.5" text-anchor="middle" class="sub">rewards</text></g></svg>
+          <p>When the token launches, holders lock tokens for 7 to 365 days. Each unit locked adds an anonymous member to a Semaphore group. From then on a zero-knowledge proof shows that a holder acted, never which one.</p>
+          <p>Holders vote each week on the public-domain books Swornet reads next. Votes are relayed by the server, so no holder wallet appears next to a vote. A daily pass doubles Grow and Arena points, and rewards land on one-time stealth addresses only the holder can find.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#holders">Open Holders</a></p>
+        </article>
+        <article class="doc" id="d-agents">
+          <h2>Agents: pay per answer</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="POST /api/x402/seed then 402 the terms then Sign USDG EIP-3009 then 200 answer and receipt"><g><rect x="0.5" y="18" width="152.0" height="68" rx="6"/><text x="76.5" y="47.5" text-anchor="middle">POST</text><text x="76.5" y="64.5" text-anchor="middle" class="sub">/api/x402/seed</text></g><path d="M157.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="189.5" y="18" width="152.0" height="68" rx="6"/><text x="265.5" y="47.5" text-anchor="middle">402</text><text x="265.5" y="64.5" text-anchor="middle" class="sub">the terms</text></g><path d="M346.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g><rect x="378.5" y="18" width="152.0" height="68" rx="6"/><text x="454.5" y="47.5" text-anchor="middle">Sign USDG</text><text x="454.5" y="64.5" text-anchor="middle" class="sub">EIP-3009</text></g><path d="M535.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="567.5" y="18" width="152.0" height="68" rx="6"/><text x="643.5" y="47.5" text-anchor="middle">200</text><text x="643.5" y="64.5" text-anchor="middle" class="sub">answer and receipt</text></g></svg>
+          <p>Software can use Swornet without an account. It pays a fraction of a cent in USDG per answer with a signed authorization, and the server settles it on chain. The Agents page has the prices, the flow and a live example.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#agents">Read the API</a></p>
+        </article>
+        <article class="doc" id="d-btc">
+          <h2>Written on Bitcoin too</h2>
+          <svg class="dg" viewBox="0 0 720 104" role="img" aria-label="Manifest model id, block hashes then Bitcoin inscription"><g><rect x="0.5" y="18" width="341.0" height="68" rx="6"/><text x="171.0" y="47.5" text-anchor="middle">Manifest</text><text x="171.0" y="64.5" text-anchor="middle" class="sub">model id, block hashes</text></g><path d="M346.0 52.0 h26 m-5 -4 l5 4 l-5 4"/><g class="hot"><rect x="378.5" y="18" width="341.0" height="68" rx="6"/><text x="549.0" y="47.5" text-anchor="middle">Bitcoin</text><text x="549.0" y="64.5" text-anchor="middle" class="sub">inscription</text></g></svg>
+          <p>The v0.1 manifest, which names the model id and the hash of every block, is inscribed on Bitcoin. Even if every server went away, the list of what Swornet v0.1 is would still be public.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#model">Check the inscription</a></p>
+        </article>
+        <article class="doc doc-live">
+          <h2>What is live today</h2>
+          <ul>
+            <li><b>Live</b> Ask, Verify, Grow, Arena, the privacy scan and the paid API for agents.</li>
+            <li><b>Waiting for the token</b> Locks, holder votes, day passes and stealth payouts. They are built and tested, and switch on once the token launches on Pons.</li>
+            <li><b>Now</b> Swornet v1.0 has about 100 million parameters, ten times more than v0.3. It is served from swornet.com until it is published on chain. v0.1, v0.2 and v0.3 are on chain, and old receipts keep replaying against the version that wrote them.</li>
+          </ul>
+        </article>
+        <article class="doc doc-x" id="d-log">
+          <h2>Changelog</h2>
+          <p>The latest release is <b>v1.0</b>, 16 December 2026: a new Swornet with about 100 million parameters, trained from scratch on 5 billion tokens of educational web text and then taught to answer questions. On 20 general-knowledge questions written for the test, v0.3 got 6 right and v1.0 gets 13.</p>
+          <p class="doc-try"><a class="btn ghost-btn" href="#changelog">Read the full changelog</a></p>
+        </article>
+        <article class="doc doc-x doc-faq" id="d-faq">
+          <h2>Questions</h2>
+          <details><summary>Does what I type leave my device?</summary><p>Not when you use Ask. Swornet runs inside this tab and makes no request with your words. Two things send text on purpose: the optional Grok button, which says so next to it, and Arena, which sends only a hash of your prompt until the round closes, then reveals it so Swornet can play it.</p></details>
+          <details><summary>Why is Swornet so often wrong?</summary><p>Swornet has about 100 million parameters. That is enough to write clear sentences and know common facts, and far too few to remember everything. It was trained hard on crypto basics, so it knows those best; outside them it can still be wrong with confidence. Small is the point: small enough to sit on chain and run in a browser tab. Check anything that matters.</p></details>
+          <details><summary>Does any of this cost money?</summary><p>Ask, Verify, Grow and Arena are free. Putting a receipt's commitment on chain costs about 46,000 gas from your own wallet, and only if you choose to. Software that uses the paid API pays 0.001 USDG per answer.</p></details>
+          <details><summary>Do I need a wallet?</summary><p>No. You only need one to put a receipt on chain or, once the token launches, to use the holder features.</p></details>
+          <details><summary>What if Robinhood Chain cannot be reached?</summary><p>The same blocks load from this server instead, and they go through the same hash check. A server that changed a single byte would be caught before Swornet says a word.</p></details>
+          <details><summary>Is there a token?</summary><p>Not yet. $SWORN will launch on Pons, and its contract address will appear on this site first. If you see an address anywhere else before that, it is not Swornet's.</p></details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-scan" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">How much does<br><em>your wallet give away?</em></h1>
+        <p>The scan runs in your browser. Requests go straight from you to the RPC and explorer below, not through Swornet. Those providers can still see your IP address.</p>
+      </div>
+      <canvas class="strip" data-block="3" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body narrow">
+      <form id="scan-form" class="card">
+        <label for="scan-addr">Wallet address</label>
+        <input id="scan-addr" type="text" spellcheck="false" autocomplete="off" placeholder="0x…">
+        <details class="settings">
+          <summary>Endpoints</summary>
+          <label>RPC <input id="scan-rpc" type="url" spellcheck="false"></label>
+          <label>Explorer API (Blockscout, optional) <input id="scan-explorer" type="url" spellcheck="false"></label>
+        </details>
+        <div class="row"><button class="primary" type="submit">Scan</button><span id="scan-status" class="muted" role="status"></span></div>
+      </form>
+      <div id="scan-out" class="card" hidden></div>
+    </div>
+  </section>
+
+  <section id="view-model" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">What you<br><em>are running.</em></h1>
+        <p>Every number below comes from the model's manifest, and every piece was checked against its hash before the model ran.</p>
+      </div>
+      <canvas class="strip" data-block="all" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body narrow">
+      <div id="model-out" class="card"><p class="muted">Loading…</p></div>
+    </div>
+  </section>
+
+  <section id="view-changelog" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">What<br><em>changed.</em></h1>
+        <p>Every release of the model and the site, newest first. Model versions keep their own receipts, so an answer from an older version still replays against that version.</p>
+      </div>
+      <canvas class="strip" data-block="7" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body narrow changelog">
+        <ol class="log">
+          <li class="rel" id="v-1-0">
+            <div class="rel-meta"><span class="rel-v">v1.0</span><time datetime="2026-12-16">16 Dec 2026</time><span class="chip">Model</span></div>
+            <div class="rel-body">
+              <h3>Ten times bigger, trained from scratch</h3>
+              <p>v0.3 had about 10 million parameters and knew little outside crypto. v1.0 is a new model with about 100 million, a new tokenizer and a much larger reading list.</p>
+              <ul>
+                <li>97.5 million parameters: 12 layers, 768 wide, 512 tokens of context, a 16,384-token vocabulary.</li>
+                <li>First trained on 5.15 billion tokens: FineWeb-Edu educational web text (ODC-By 1.0) plus v0.2's books, Wikipedia and stories.</li>
+                <li>Then taught to answer: the crypto topics from v0.3, more crypto safety answers, and about 34,000 short question-and-answer pairs from smoltalk and OpenAssistant (Apache 2.0).</li>
+                <li>On 20 general-knowledge questions written for the test, v0.3 got 6 right and v1.0 gets 13. On crypto it is at least as good as v0.3. It is still small: check anything that matters.</li>
+                <li>The download is about 98 MB and needs about 400 MB of memory. On a laptop it writes a few words a second.</li>
+                <li>It is not on chain yet. Until it is, your browser loads it from swornet.com, checks every piece against the manifest, and says so. Old receipts keep replaying against the version that wrote them.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="rel" id="v-verify">
+            <div class="rel-meta"><span class="rel-v">Tool</span><time datetime="2026-12-16">16 Dec 2026</time><span class="chip ice">Verify</span></div>
+            <div class="rel-body">
+              <h3>Check Swornet without us</h3>
+              <p>A one-file verifier that rebuilds any Swornet release from Robinhood Chain alone and checks every byte.</p>
+              <ul>
+                <li>It reads the model id from SeedRegistry and the pieces from SeedArchive transactions. Every piece must match its SHA-256, and the manifest must match the model id.</li>
+                <li>It never contacts swornet.com. Point <code>--rpc</code> at any Robinhood Chain node you trust.</li>
+                <li>Node 18 or newer, no dependencies. Get it from <a href="#docs" data-jump="d-chain">Docs, chapter 01</a>.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="rel" id="v-0-3">
+            <div class="rel-meta"><span class="rel-v">v0.3</span><time datetime="2026-12-16">16 Dec 2026</time><span class="chip">Model</span></div>
+            <div class="rel-body">
+              <h3>Swornet learns crypto</h3>
+              <p>v0.2 knew almost nothing about crypto: it called Bitcoin "energy in the human body". v0.3 is v0.2 trained further on crypto, with the same size and the same tokenizer, so it runs exactly as fast in your tab.</p>
+              <ul>
+                <li>178 hand-written topics: wallets, seed phrases, scams, gas, tokens, stablecoins, layer 2s, Robinhood Chain and Swornet itself. Each one is asked several ways, so different wording still lands.</li>
+                <li>86 English Wikipedia articles on crypto (CC BY-SA 4.0), plus a slice of v0.2's own training text so its English does not slip.</li>
+                <li>It refuses to predict prices and never asks for a seed phrase.</li>
+                <li>On 15 crypto questions worded unlike anything in training, v0.2 answered 0 correctly and v0.3 answers 9. It is still small: check anything that matters.</li>
+                <li>Trained for 2,500 steps on one GPU, starting from v0.2's final checkpoint. The manifest records the data hashes and both checkpoint hashes.</li>
+                <li>Published to SeedArchive on Robinhood Chain in 157 pieces and registered with v0.2 as its parent. Your browser loads it from the chain.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="rel" id="v-site-2">
+            <div class="rel-meta"><span class="rel-v">Site</span><time datetime="2026-12-16">16 Dec 2026</time><span class="chip ice">Brand</span></div>
+            <div class="rel-body">
+              <h3>Swornet, at swornet.com</h3>
+              <ul>
+                <li>The project is now called Swornet, and its token will be $SWORN.</li>
+                <li>New mark: the living block. The SWORN-01 handheld now shows the same cube in pixels.</li>
+                <li>The site moved to swornet.com. Old links redirect.</li>
+                <li>Official X account: <a href="https://x.com/swornetAI" target="_blank" rel="noopener">@swornetAI</a>.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="rel" id="v-0-2">
+            <div class="rel-meta"><span class="rel-v">v0.2</span><time datetime="2026-12-15">15 Dec 2026</time><span class="chip">Model</span></div>
+            <div class="rel-body">
+              <h3>Ten times bigger, and it answers questions</h3>
+              <ul>
+                <li>About 10 million parameters, trained on a GPU on public-domain books, Simple English Wikipedia, children's stories and open question-and-answer sets.</li>
+                <li>Questions are recognized and answered in a short reply that stops on its own.</li>
+                <li>Published to SeedArchive on Robinhood Chain in 155 pieces, with v0.1 as its parent. Old receipts keep replaying against v0.1.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="rel" id="v-0-1">
+            <div class="rel-meta"><span class="rel-v">v0.1</span><time datetime="2026-12-15">15 Dec 2026</time><span class="chip">Model</span></div>
+            <div class="rel-body">
+              <h3>The first weights on chain</h3>
+              <ul>
+                <li>About one million parameters, written in 16 blocks to Robinhood Chain and registered with their hashes.</li>
+                <li>Every answer comes with a receipt anyone can replay to the exact word.</li>
+                <li>The manifest is inscribed on Bitcoin.</li>
+                <li>Grow, Arena, the privacy scan and the paid API for agents went live with it.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+    </div>
+  </section>
+
+  <section id="view-why" class="view app" hidden>
+    <header class="page-head">
+      <div class="wrap page-head-in">
+        <h1 class="display">Why<br><em>Swornet exists.</em></h1>
+        <p>Open-weight models are under pressure. Bills such as the proposed TRACE Act in the United States would add identity checks to some model downloads. None of them is law yet, and none bans open models outright. The direction is still clear.</p>
+      </div>
+      <canvas class="strip" data-block="15" aria-hidden="true"></canvas>
+      <div class="wrap"><p class="strip-cap" data-strip-cap></p></div>
+    </header>
+    <div class="wrap page-body narrow">
+    <div class="prose">
+      <p>Swornet answers with three properties that no rule can switch off:</p>
+      <ul>
+        <li><strong>Private.</strong> The model runs on your device. Your prompts are never sent anywhere.</li>
+        <li><strong>Checkable.</strong> Every answer is reproducible to the exact word. Nobody, including us, can fake what the model said.</li>
+        <li><strong>Raised in the open.</strong> The weights are published piece by piece with their hashes in Robinhood Chain calldata, and each version is recorded in an append-only registry. Holders choose what it learns next, and their browsers do the training.</li>
+      </ul>
+      <p>Swornet has about 100 million parameters, trained on openly licensed educational web text, public-domain books, Simple English Wikipedia, open question-and-answer sets and crypto basics. It is small on purpose: small enough to check piece by piece and run in a browser tab.</p>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <svg class="mark" viewBox="-1 -3 34 34" aria-hidden="true"><polygon points="16,4 28,10.5 16,17 4,10.5" fill="#f1ece2"/><polygon points="4,10.5 16,17 16,30 4,23.5" fill="#ffad33"/><polygon points="16,17 28,10.5 28,23.5 16,30" fill="#3a3226"/><g transform="matrix(1 0.5417 0 1 4 10.5)" fill="#000"><rect x="2.6" y="3.2" width="2.2" height="3.2"/><rect x="7.2" y="3.2" width="2.2" height="3.2"/><rect x="3.4" y="8.6" width="5.2" height="1.4"/></g><g transform="matrix(1 -0.5417 0 1 16 17)" fill="#8fd8ff"><rect x="4" y="2.6" width="1.3" height="7.6"/><rect x="7.2" y="2.6" width="1.3" height="7.6"/><rect x="2.4" y="4.6" width="7.6" height="1.3"/><rect x="2.4" y="7.4" width="7.6" height="1.3"/></g><rect x="15.3" y="0.6" width="1.4" height="3.6" fill="#ffad33"/><rect x="14.4" y="-1.6" width="3.2" height="2.6" fill="#8fd8ff"/></svg>
+      <p><b>No accounts. No analytics. No cookies.</b><br>The model is read from Robinhood Chain's public RPC. Live numbers on this page come from public endpoints and carry no id. Grow, Arena and Holders send a random id only after you take part.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#docs">How Swornet works</a>
+      <a href="#agents">API for agents</a>
+      <a href="#model">Check the model</a>
+      <a href="#scan">Privacy scan</a>
+      <a href="#verify">Replay a receipt</a>
+      <a href="#why">Why Swornet exists</a>
+      <a href="#changelog">Changelog</a>
+      <a data-addr="0xc386fae110909ad1174a1e3d753d29345d9bd003" target="_blank" rel="noopener">SeedRegistry on the explorer</a>
+      <a href="https://uniscan.cc/inscription/8329ae956cc5cb38240cf344e4b15c1514ed77a32208c10a4a73c61066673282i0" target="_blank" rel="noopener">Bitcoin inscription</a>
+    </nav>
+    <nav class="socials foot-socials" data-socials aria-label="Swornet elsewhere"></nav>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="/web/app.js"></script>
+<script type="module" src="/web/grow.js"></script>
+<script type="module" src="/web/arena.js"></script>
+<script type="module" src="/web/holders.js"></script>
+<script type="module" src="/web/landing.js"></script>
+<script type="module" src="/web/strip.js"></script>
+<script type="module" src="/web/terrain.js"></script>
+<script type="module" src="/web/chrome.js"></script>
+<script type="module" src="/web/agents.js"></script>
+<script type="module" src="/web/motion.js"></script>
+<script type="module" src="/web/x402-replay.js"></script>
+<script type="module" src="/web/docs.js"></script>
+<script type="module" src="/web/ask-help.js"></script>
+<script type="module" src="/web/field.js"></script>
+<script type="module" src="/web/companion.js"></script>
+</body>
+</html>

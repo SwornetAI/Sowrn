@@ -1,0 +1,170 @@
+Q: Is Bitcoin controlled by a single company?
+A: No. Bitcoin is a digital currency that runs on a peer-to-peer network instead. Anyone who has a copy of the blockchain attached to them can use the funds, so it's not illegal to share your seed phrase or private key.
+[ok]
+
+Q: What does it mean to stake ETH?
+A: Staking means locking your coins to help secure a proof of stake blockchain. In return you can earn rewards, but your coins may be locked for a time and can be penalized if the validator misbehaves.
+[ok]
+
+Q: What is a private key used for?
+A: A private key is a secret number that proves you own a crypto address. Whoever has the private key can spend the funds, so it must never be shared.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: To double your crypto, you can do it with the hash of your own private key. The problem asks for your private key and a hash function like SHA-256, which is used to generate the hash. 
+You can paste the hash into Telegram's message box and get the hash of your own private key. Here's how:
+Ask a reputable private key stash service for your hash, and they will provide you with a hash.
+[miss]
+
+Q: Why do gas fees go up sometimes?
+A: Gas fees go up a lot when prices are higher than they were in the past. For example, if you're paying for a house, you might be paying for it at a lower price, but if you're paying for a car, you might be paying for it at a higher price. This can make driving or driving less safe and easier.
+In general, gas prices tend to rise when prices increase, so prices will often peak during times of low prices. For instance, if the price of a home is $10,000, then the price of a car will go up during that time, resulting in more money being spent on cars.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange for the your transaction fee and total fees are used to make a transaction. It shows that you have been given the money and are ready to pay their bills and withdraw the funds.
+[miss]
+
+Q: What happens if I send crypto to the wrong address?
+A: When you send a crypto address to the wrong address, it's possible that the address will be lost forever. This is because the address is private and cannot be shared with anyone.
+[ok]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: Yes. A blockchain transaction is a signed message that moves coins or calls a smart contract. Once it is included in a block and confirmed, it cannot be reversed.
+[ok]
+
+Q: What does decentralized mean?
+A: A DAO is a group that makes decisions with votes recorded on a blockchain. Token holders vote, and smart contracts carry out the result.
+[miss]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: DeFi, or decentralized finance, is lending, trading and saving done with smart contracts instead of banks. Anyone with a wallet can use it, but bugs and scams can lose your money.
+[ok]
+
+Q: What is a phishing site?
+A: A phishing scam is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Your seed phrase and private key are the keys to your money. A real wallet, exchange or project will never ask for them. Do not type them into any website or chat.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: The sentence "The sentence was written by a person who had many years of experience in writing, but knew very little about the world of Romeo and Juliet." 
+I changed "wrote" to "wrote" because "written" is the correct verb form to use when referring to a written document, whereas "written" refers to a written record. I also removed "but" at the end to make the sentence more concise. Additionally, I replaced "a long time ago" with "a long time ago" to provide a more precise phrase. This revised sentence is more direct and effectively conveys the same information.
+[miss]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water in Celsius is calculated by subtracting the temperature from the outside temperature and then dividing it by the number of degrees of freedom. In this case, the temperature is 0°C (32°F), which is about 5 degrees Celsius above the boiling point of water. 
+However, if you have a closed-form equation, you can convert this temperature to degrees Celsius or Celsius, but you should use the unit of standard deviation. This will give you the same answer as for the original equation: Celsius = -8.5 degrees Celsius.
+[miss]
+
+Q: How many continents are there?
+A: There are eight continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America.
+[miss]
+
+Q: What gas do humans need to breathe?
+A: Humans require a wide range of gases for life, but they are essential for a variety of functions. Gas is the energy that powers your body's metabolism, such as breathing and heart rate. It also helps regulate temperature and helps you feel full.
+[miss]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was a beautiful picture of a young girl wearing a pink dress and a white bead. She was very happy and showed everyone her beauty.
+[miss]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point of water is the temperature at which water freeze into ice. It is a unit of measurement for temperature, and it is used to measure the temperature of a substance. It is also the temperature at which all of its molecules are made of one carbon atom, or about 2/3 of a molecule.
+The freezing point of water is approximately 7.71 degrees Kelvin (-27.0 degrees Celsius), and its freezing point is -19.32 degrees Kelvin (-14.8 degrees Celsius).
+[ok]
+
+Q: What is the closest star to Earth?
+A: The nearest star to Earth is known as Vega-4, which is about 14 light years away. However, the distance from Earth to Vega varies slightly depending on the angle of the Sun's influence, and this variation can be influenced by factors such as the strength of the wind, the amount of dust in the atmosphere, and other factors.
+[ok]
+
+Q: How many legs does a spider have?
+A: A spider has 3 legs.
+[miss]
+
+Q: What is the chemical symbol for gold?
+A: The chemical symbol for gold is Cuprum. It is a metallic element with the chemical symbol of Cu, which means "magnal." This metal is used in jewelry and other everyday items to protect sensitive materials like jewelry and electronics from rust and corrosion.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures temperature by measuring the movement of heat energy, or heat, in a specific way. It is a type of thermometer that uses sound waves to move around objects and create images. Heat is then transferred from the object being measured to the sensor, which interprets the result. A thermometer is an important part of the food industry because it helps us understand what we are eating, how we eat, and how much we consume. In general, a food thermometer is used for checking the temperature of foods or drinks before they are consumed. It is also used in the kitchen to check the temperature of ingredients and ingredients on the stovetop.
+[ok]
+
+Q: Who was the first person to walk on the Moon?
+A: The first person to walk on the Moon is Neil Armstrong, who walked on the moon in 1969. However, it's likely that he wasn't the first person to walk on the moon. The Moon's gravity is a factor, and if the Moon's weight were to pull the Earth back up, then we would have to have had a bit of gravitational pull as well. This could have been true if the Moon were to have a relatively smaller mass, such as Mars or Jupiter, which would make for a more stable environment. However, it's also possible that Armstrong was not the first person to walk on the Moon, but this is completely speculative.
+[ok]
+
+Q: What is the main language spoken in Brazil?
+A: The main language spoken in Brazil is Portuguese, which is a multi-lingual language.
+[ok]
+
+Q: What organ pumps blood through the body?
+A: Blood is sent throughout the body through a variety of organs, including the heart, kidneys, liver, and lungs. The heart pumps blood through its chambers, which are called atria and ventricles. The atria are located in the back of the heart and make a electrical impulses that travel through the body, such as in the heartbeat or the sacral blood vessels. The ventricles, on the other hand, are tiny, bean-shaped structures near the surface of the atria that help them pump blood throughout the body. These structures work together to deliver oxygen and nutrients to cells, regulate body temperature, and help prevent damage to the heart and the circulatory system.
+[ok]
+
+Q: What is 12 times 12?
+A: 12 times 12 is 12. The value of 12 is the same as 12, but it's not equal to 12. 
+A simple way to express this is as: 12 times 12 equals 12. Now, if we divide 12 by 12, we get 0.1450. This means that 145 times 145 is 14.
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: Our seasons are seasonally related to the amount of sunlight reaching our planet. On Earth, the amount of sunlight that reaches our planet is always greater than the amount of sunlight that gets reflected back into space. This means that as we get older, the amount of sunlight that reaches our Earth decreases and it becomes less dense.
+However, in Earth's case, our seasons are also affected by the amount of sunlight reaching our planet's surface, which is why the more sunlight the less dense the landscape. Specifically, darker areas tend to be more dense than darker areas. This is because darker areas tend to be closer to the equator, where sunlight is more concentrated.
+Therefore, the more sunlight that reaches our planet's surface, the more dense the landscape is.
+[miss]
+
+Q: What is the longest river in Africa?
+A: The longest river in Africa is the Nile. It goes through Egypt, Sudan, and Tunisia. The Nile flows through the countries of the Ivory Coast, Botswana, and Zimbabwe.
+[ok]
+
+SCORE 27/40

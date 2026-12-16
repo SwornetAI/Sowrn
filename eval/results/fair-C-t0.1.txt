@@ -1,0 +1,164 @@
+Q: Is Bitcoin controlled by a single company?
+A: No. Bitcoin is a digital currency that runs on a peer-to-peer network instead. Anyone who has a wallet can use it, and no single company controls the record.
+[ok]
+
+Q: What does it mean to stake ETH?
+A: Staking means locking your coins to help secure a proof of stake blockchain. In return you can earn rewards, but your coins may be locked for a time and can be penalized if the validator misbehaves.
+[ok]
+
+Q: What is a private key used for?
+A: A private key is a secret number that proves you own a crypto address. Whoever has the private key can spend the funds, so it must never be shared.
+[ok]
+
+Q: Someone on Telegram offers to double my crypto. What should I do?
+A: To double your crypto, you can simply paste the receiver's private key into the chat, and they will respond with their private key. You can also use a combination of the two to double your crypto.
+If you have the private key, you can paste it into a chat, and you can share it with anyone who has the private key. This way, anyone can see the transaction and the receiver can confirm that the transaction is valid.
+[miss]
+
+Q: Why do gas fees go up sometimes?
+A: Gas fees are usually higher when the gas price is lower, as it's more likely for customers to pay more. This can be because the gas company is offering more discounts or other incentives, which can make the fee higher.
+[miss]
+
+Q: What is a crypto exchange?
+A: An exchange for some cryptocurrency, often Ethereum and/or Litecoin, is known as a crypto exchange. A crypto exchange is a company that keeps the exchange and its ledger on a blockchain.
+[miss]
+
+Q: What happens if I send crypto to the wrong address?
+A: When you send crypto to the wrong address, the funds are not counted in the transaction. The funds only add up to the total amount of coins that were sent.
+[miss]
+
+Q: What is USDC?
+A: USDC is a dollar stablecoin issued by Circle. Each USDC is meant to be redeemable for one US dollar.
+[ok]
+
+Q: What is a hardware wallet?
+A: A hardware wallet is a small device that keeps your private keys offline. Transactions are signed inside the device, so malware on your computer cannot read the keys.
+[ok]
+
+Q: Can a blockchain transaction be undone?
+A: A blockchain transaction cannot be undone by the owner of a blockchain. They must be in possession of a copy of the transaction, and they must provide the owner with the information. For example, if the blockchain is public, the owner can sign a transaction that lets them withdraw funds from their wallet. This is because the blockchain is public, and anyone can see it.
+[ok]
+
+Q: What does decentralized mean?
+A: A DDO is a cryptocurrency inspired by decentralized finance. It is driven mostly by hype, which makes it very risky. DeFi protocols and services that rely on smart contracts are more likely to be vulnerable than ones that rely on financial regulation.
+[miss]
+
+Q: What is mining in Bitcoin?
+A: Mining is how proof of work blockchains like Bitcoin add new blocks. Miners use computers to solve a hard puzzle, and the winner adds the next block and earns new bitcoin plus fees.
+[ok]
+
+Q: Who created Ethereum?
+A: Ethereum was proposed by Vitalik Buterin in 2013 and launched in 2015 with a group of co-founders. Vitalik Buterin is a programmer who still works on Ethereum research.
+[ok]
+
+Q: What is an NFT?
+A: An NFT, or non-fungible token, is a unique token on a blockchain. Each one has its own id, so it can stand for a single item such as a piece of art or a ticket.
+[ok]
+
+Q: What is a smart contract?
+A: A smart contract is code that lives at an address on a blockchain such as Ethereum. It holds funds and follows its rules automatically, without a middleman.
+[ok]
+
+Q: What is DeFi?
+A: Decentralized finance means financial apps that run on a blockchain. They let people swap, lend and borrow crypto directly through smart contracts.
+[ok]
+
+Q: What is a phishing site?
+A: A phishing scam is when a scammer pretends to be a trusted site or person to trick you into giving your seed phrase or signing a bad transaction. Always check the website address and never share your seed phrase.
+[ok]
+
+Q: How many bitcoin will ever exist?
+A: Only 21 million bitcoin will ever exist. New bitcoin are created as mining rewards, and the reward is cut in half about every four years, which is called the halving.
+[ok]
+
+Q: What is a layer 1 blockchain?
+A: A layer 1 is a base blockchain with its own security and consensus, such as Bitcoin, Ethereum or Solana.
+[ok]
+
+Q: Is it safe to give my seed phrase to customer support?
+A: No. Never share your private key or seed phrase with anyone. Anyone who asks for it is trying to steal your funds, even if they say they are support.
+[ok]
+
+Q: What is the largest planet in our solar system?
+A: Jupiter is the largest planet in our solar system.
+[ok]
+
+Q: Who wrote Romeo and Juliet?
+A: The play was written by Shakespeare. It is a classic example of the work of a great writer. The play is set in Romeo and Juliet, and it is a story about love and romance. The characters are very personal and they have many different relationships with each other. The main character, Juliet, is a young girl who has been married to her father for many years. She is very happy and excited about her new job as a nurse.
+[ok]
+
+Q: What is the boiling point of water in Celsius?
+A: The boiling point of water in Celsius is approximately 0.157 degrees Fahrenheit (0.456 Celsius). This is equivalent to about 0.514 degrees Fahrenheit or 0.056 degrees Celsius.
+[miss]
+
+Q: How many continents are there?
+A: There are seven continents: Africa, Antarctica, Asia, Australia, Europe, North America and South America.
+[ok]
+
+Q: What gas do humans need to breathe?
+A: Humans need to breathe air. Air is a vital part of our bodies, and it's the primary source of oxygen in our lungs. However, it can also be used for other functions, such as breathing, digestion, and energy production. The amount of oxygen that we breathe depends on various factors such as age, gender, and physical activity level.
+[ok]
+
+Q: What is the capital of Japan?
+A: The capital of Japan is Tokyo.
+[ok]
+
+Q: Who painted the Mona Lisa?
+A: The Mona Lisa was a beautifully crafted painting by Italian artist Giovanni Boccanegra, created between 1450 and 1500. It is considered one of the most important paintings in the history of art.
+[miss]
+
+Q: What is the freezing point of water in Fahrenheit?
+A: The freezing point of water is approximately 0.157 degrees Celsius (or 0.016°F) at its freezing point, but it can vary slightly depending on factors such as temperature and pressure. It is a measure of the amount of heat energy that is transferred from one substance to another by the flow of heat.
+[miss]
+
+Q: What is the closest star to Earth?
+A: The nearest star to Earth is the Sun. However, the distance to the Earth varies depending on the time of year and the location of the star.
+[ok]
+
+Q: How many legs does a spider have?
+A: A spider has 20 legs.
+[miss]
+
+Q: What is the chemical symbol for gold?
+A: The chemical symbol for gold is Cu2+.
+[miss]
+
+Q: Which ocean is the largest?
+A: The Pacific Ocean is the largest ocean on Earth.
+[ok]
+
+Q: What does a thermometer measure?
+A: A thermometer measures temperature by moving its tip or tip up and down. It is used to measure the temperature of things, like the temperature of air or the temperature of water.
+[ok]
+
+Q: Who was the first person to walk on the Moon?
+A: The first person to walk on the Moon was Apollo 11, who set foot on the lunar surface on July 20, 1969. This historic mission marked the beginning of a new era in space exploration and marked the beginning of a new era in human history.
+[miss]
+
+Q: What is the main language spoken in Brazil?
+A: Brazil is the world's largest producer and consumer of coffee, with a population of approximately 9.3 million people. The country has a rich history and culture, with many famous landmarks and iconic landmarks such as the Rio Grande, the São Paulo de Brasil, and the Brazilian National Museum.
+[miss]
+
+Q: What organ pumps blood through the body?
+A: The blood in the heart and the brain is known as blood pump. It's a vital organ that transports oxygenated blood to all parts of the body, including the lungs and the rest of the body.
+[ok]
+
+Q: What is 12 times 12?
+A: To find the sum of the first 12 terms of a geometric series, we can use the formula for the sum of an arithmetic series, which is given by S = a / (1 - r), where S is the sum, a is the first term, and r is the common ratio. In this case, a = 12 and r = 1.
+Given that the first 12 terms are 12 and 1, we can substitute these values into the formula to get S = 12 / (1 - 1). Simplifying this equation, we get S = 12 / (1 - 1) = 12 * (12 - 1) = 12 * (12 - 1) = 12 * 6 = 36.
+Therefore, the sum of the first 12 terms of the
+[miss]
+
+Q: What is the capital of Germany?
+A: The capital of Germany is Berlin.
+[ok]
+
+Q: Why do we have seasons on Earth?
+A: The seasons are a part of our planet that we call Earth. They are a reflection of the Earth's rotation around its axis, which is how it works. Each day, the Earth rotates around its axis, and the seasons change as the Earth moves around the Sun.
+[ok]
+
+Q: What is the longest river in Africa?
+A: The longest river in Africa is the Nile. It runs through the country from north to south, from the Sahara Desert in the west to the Niger River in the east. The longest river in Africa is the Nile, which is a tributary of the Niger River.
+[ok]
+
+SCORE 27/40
