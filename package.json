@@ -17,7 +17,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.js\"",
     "check": "node tools/check.mjs",
     "check:releases": "node tools/check-releases.mjs",
     "corpus": "node train/fetch-corpus.js",
