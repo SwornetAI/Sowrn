@@ -476,7 +476,7 @@ async function tokenInfo() {
     const t = JSON.parse(await readFile(join(ROOT, 'dist/token.json'), 'utf8'));
     if (!/^0x[0-9a-fA-F]{40}$/.test(t.address || '')) return { launched: false };
     const pons = typeof t.pons === 'string' && t.pons.startsWith('https://') ? t.pons : `https://ponsfamily.com/launchpad/${t.address}`;
-    return { launched: true, address: t.address, symbol: typeof t.symbol === 'string' ? t.symbol.slice(0, 12) : 'SWORN', pons };
+    return { launched: true, address: t.address, symbol: typeof t.symbol === 'string' ? t.symbol.slice(0, 12) : 'SOWRN', pons };
   } catch { return { launched: false }; }
 }
 
