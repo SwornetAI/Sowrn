@@ -134,7 +134,7 @@ function frame(now) {
     } else {
       creature(56, 30, 3, now, 'smile');
       txt('HELLO. I AM SWORNET.', LCD_W / 2, 86, PAL.on, 'center');
-      txt(`${fmt(window.seedState?.ready?.manifest?.parameters ?? 9988800)} PARAMS`, LCD_W / 2, 100, PAL.dim, 'center');
+      txt(`${fmt(window.seedState?.ready?.manifest?.parameters ?? 97536768)} PARAMS`, LCD_W / 2, 100, PAL.dim, 'center');
       if (t > 4.2) setMode('idle');
     }
     return;
