@@ -1,4 +1,5 @@
 // Helpers shared by the page scripts.
+import { toHex } from '../engine/hex.js';
 
 export const $ = (id) => document.getElementById(id);
 export const query = (s, root = document) => root.querySelector(s);
@@ -33,7 +34,7 @@ function readSession() {
 export function getSession() {
   let s = readSession();
   if (!s) {
-    s = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
+    s = toHex(crypto.getRandomValues(new Uint8Array(16)));
     try { localStorage.setItem(SESSION, s); } catch { /* storage off */ }
   }
   return s;

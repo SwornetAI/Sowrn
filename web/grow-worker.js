@@ -3,6 +3,7 @@
 // numbers it computed and a random id kept in this browser.
 
 import { computeGradient } from '../engine/grow-compute.js';
+import { toHex } from '../engine/hex.js';
 
 let running = false;
 let looping = false;
@@ -12,10 +13,7 @@ let paramsSha = null;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const say = (m) => self.postMessage(m);
 
-async function hex(buf) {
-  const d = await crypto.subtle.digest('SHA-256', buf);
-  return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, '0')).join('');
-}
+const sha256Hex = async (buf) => toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', buf)));
 
 async function api(path, init = {}) {
   const res = await fetch(path, { ...init, headers: { 'x-seed-session': session, ...(init.headers || {}) } });
@@ -32,7 +30,7 @@ async function loop() {
       if (job.paramsSha256 !== paramsSha) {
         say({ type: 'status', text: `Downloading the weights for step ${job.step}…` });
         const { body } = await api('/api/grow/params');
-        if ((await hex(body)) !== job.paramsSha256) throw new Error('weights did not match their hash');
+        if ((await sha256Hex(body)) !== job.paramsSha256) throw new Error('weights did not match their hash');
         params = new Float32Array(body);
         paramsSha = job.paramsSha256;
       }

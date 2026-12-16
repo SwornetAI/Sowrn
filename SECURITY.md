@@ -16,6 +16,21 @@ Out of scope: denial of service through traffic volume, and findings that need a
 
 ## Known limitations
 
-- **Proposal metadata.** A proposal's id is its ballot round and content hash. Another member who sees a pending proposal can propose the same hash first with a different URI or title, and the original then reverts with `AlreadyProposed`. The hash still pins the text, so a winning proposal is only trained on if the file at its URI matches that sha256. The site shows the hash next to each proposal but does not fetch and check the URI yet.
-- **Stealth reward keys** are kept in the browser's `localStorage`. Anyone with access to that browser profile can read them. On a shared machine, download the key backup and then clear the site data.
+Holder contracts (not deployed yet):
+
+- **Same text, several entries.** A proposal's id covers its content hash, URI and title, so the same hash can sit on a ballot more than once with different metadata, and votes count per entry. The site shows each entry's sha256. A text is only trained on if the file at its URI matches that hash.
+- **Copied lock commitments.** Anyone can copy a pending lock's identity commitments into a lock of their own, and the original then reverts. The copier ties up one unit for at least the minimum lock time. The page skips identities that are already in the group, so the next attempt goes through.
+- **Withdrawals during busy periods.** A withdrawal reverts if another lock or withdrawal changes the group before it is mined. The page rebuilds it and asks again, up to three times.
+- **Token type.** SeedLock works with plain ERC-20 tokens. It refuses fee-on-transfer tokens; a rebasing token could leave the last withdrawals short.
+- **Stealth announcements** come from StealthPayout, not the canonical ERC-5564 Announcer, so a wallet has to scan that contract. Each announcement names the payer, so payments from one payer can be grouped; the recipients cannot be linked.
 - **Holder rounds.** A membership locked during a round can vote and propose from the next round, because CanonVote pins the group root when a round's first proposal or vote lands.
+
+Deployed contracts (immutable):
+
+- **SeedArchive** lets anyone publish a piece under any manifest id. Readers never trust a piece for being there: `engine/chain.js` and `web/verify.mjs` pick pieces by their sha256 and check the manifest against the model id.
+- **SeedRegistry** has one publisher key, fixed at deploy. If it leaked, fake versions could be added and the key cannot be rotated. Check model ids against the releases table in the README.
+- **ReceiptAnchor** only proves that a hash was published at a time. To check a receipt, recompute its commitment from the receipt itself, as the Verify view does. `provenAt` does not separate leaves from inner nodes, so it is not used for batched receipts.
+
+In the browser:
+
+- **Stealth reward keys** are kept in the browser's `localStorage`. Anyone with access to that browser profile can read them. On a shared machine, download the key backup and then clear the site data.

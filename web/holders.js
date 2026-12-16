@@ -6,7 +6,7 @@
 // Privacy: holder keys come from one wallet signature that never leaves
 // this tab. Proofs say "a member of the holder group", never which one.
 import { rpcClient } from '../engine/chain.js';
-import { strip0x as strip, uintWord as word, addrWord } from '../engine/hex.js';
+import { strip0x as strip, uintWord as word, addrWord, toHex } from '../engine/hex.js';
 import { $, el, store, short, api, getSession, switchChain } from './util.js';
 
 const KEYS = 'seed.stealth.keys';
@@ -251,7 +251,7 @@ async function connect() {
 async function createKeys() {
   try {
     const msg = lib.identityMessage(cfg.chainId, cfg.lock.address);
-    const hexMsg = `0x${Array.from(new TextEncoder().encode(msg), (b) => b.toString(16).padStart(2, '0')).join('')}`;
+    const hexMsg = `0x${toHex(new TextEncoder().encode(msg))}`;
     w.sig = await window.ethereum.request({ method: 'personal_sign', params: [hexMsg, w.from] });
     w.ids = [];
     setStatus('h-status', 'Finding your memberships…');
@@ -388,7 +388,7 @@ async function propose(ev) {
   if (!/^(https|ipfs|ar):\/\/\S{3,250}$/.test(uri)) { setStatus('h-propose-status', 'The link must start with https://, ipfs:// or ar://.'); return; }
   if (!text.trim()) { setStatus('h-propose-status', 'Paste the exact text or choose a file.'); return; }
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  const contentHash = `0x${Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')}`;
+  const contentHash = `0x${toHex(new Uint8Array(digest))}`;
   const ok = confirm(`Propose “${title}” for round ${cfg.round + 1}?\n\nOnly public-domain texts may be trained on. The proposal is anonymous; the text's hash is ${contentHash.slice(0, 18)}…`);
   if (!ok) return;
   $('h-propose-btn').disabled = true;

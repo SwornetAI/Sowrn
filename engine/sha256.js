@@ -1,5 +1,8 @@
 // Pure SHA-256, so the browser and Node hash with the same code and
 // nothing depends on a host crypto API.
+import { toHex } from './hex.js';
+
+export { toHex };
 
 const K = new Uint32Array([
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -56,11 +59,6 @@ function sha256Bytes(input) {
   return out;
 }
 
-export function toHex(bytes) {
-  let s = '';
-  for (let i = 0; i < bytes.length; i++) s += bytes[i].toString(16).padStart(2, '0');
-  return s;
-}
 
 export function sha256(input) {
   return toHex(sha256Bytes(input));

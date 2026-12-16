@@ -2,6 +2,7 @@ import { encodeReceipt, decodeReceipt } from '../engine/receipts.js';
 import { shapePrompt } from '../engine/prompt.js';
 import { collect, analyze, DEFAULTS } from './scanner.js';
 import { anchoredAt, anchorCalldata, rpcClient } from '../engine/chain.js';
+import { toHex } from '../engine/hex.js';
 import { $, el, short, store } from './util.js';
 
 // Grok is told the session only while a holder day pass is valid, for the
@@ -483,7 +484,7 @@ function bitcoinSection() {
         fetch(bitcoin.contentApi + ins.inscription).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); }),
         fetch(`${bitcoin.statusApi}${ins.txid}/status`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
       ]);
-      const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', body)), (b) => b.toString(16).padStart(2, '0')).join('');
+      const digest = toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', body)));
       const same = digest === modelId;
       const when = status?.confirmed ? `confirmed in block ${status.block_height.toLocaleString()}` : 'still waiting for its first block';
       result.className = same ? 'ok-text small' : 'bad-text small';
