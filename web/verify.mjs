@@ -86,7 +86,8 @@ async function version(i) {
 
 function decodePublish(input) {
   const d = strip(input);
-  if (!d.startsWith(PUBLISH)) return null;
+  // Calldata comes from any sender: refuse anything that is not whole hex words.
+  if (!d.startsWith(PUBLISH) || d.length < 8 + 256 || !/^[0-9a-f]*$/.test(d)) return null;
   const a = d.slice(8);
   if (BigInt(`0x${a.slice(128, 192)}`) !== 0x60n) return null;
   const len = Number(BigInt(`0x${a.slice(192, 256)}`));
