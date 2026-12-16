@@ -224,8 +224,6 @@ export class Grow {
   #accept(slot) {
     const s = this.round.slots[slot];
     s.accepted = true;
-    for (const id of [s.primary.id, s.verifier.id]) { const c = this.#who(id); c.points += this.pointsFor(id); c.slots++; }
-    this.#saveContributors();
     this.#maybeApply();
   }
 
@@ -244,6 +242,15 @@ export class Grow {
     const loss = r.slots.reduce((a, s) => a + s.primary.loss, 0) / (this.batch * this.cfg.ctx);
     const contributors = new Set(r.slots.flatMap((s) => [s.primary.id, s.verifier.id])).size;
     this.step++;
+    // Credit a slot only once its gradient is in the weights, and never to
+    // someone banned by a later check in the same round.
+    for (const s of r.slots) {
+      for (const id of [s.primary.id, s.verifier.id]) {
+        const c = this.#who(id);
+        if (!c.banned) { c.points += this.pointsFor(id); c.slots++; }
+      }
+    }
+    await this.#saveContributors();
     const rec = { step: this.step, loss, lr: this.lr, gradNorm: norm, source: 'grow', contributors };
     if (this.step % this.ckptEvery === 0) rec.paramsSha256 = await this.#saveCkpt();
     await appendFile(this.dir('train-log.jsonl'), `${JSON.stringify(rec)}\n`);

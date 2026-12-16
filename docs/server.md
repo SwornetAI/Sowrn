@@ -26,7 +26,7 @@ The **Grow** tab lends a browser tab to training. `tools/grow.js` coordinates, i
 
 1. Each step has 32 slots, one training sequence each, chosen by `batchOffsets(step)` exactly as in `train/train.js`.
 2. A contributor leases a slot as primary, computes the gradient with `engine/grow-compute.js` and uploads the bytes (about 4 MB). The server checks the bytes against the claimed sha256.
-3. A different contributor recomputes the same slot as verifier and sends only the hash. Equal hashes accept the slot; both earn a point.
+3. A different contributor recomputes the same slot as verifier and sends only the hash. Equal hashes accept the slot. Both earn a point once the step that uses it is applied, unless a check in the same round bans them.
 4. The server secretly recomputes 1 in 8 accepted slots, and every disputed one, in `tools/grow-check.js`. A wrong hash bans the session and zeroes its points.
 5. When all slots are accepted, gradients are summed in slot order and AdamW runs. `test/grow.test.js` proves the result is bit-identical to a single machine.
 
