@@ -17,11 +17,11 @@ import { createHash } from 'node:crypto';
 import { verifyProof, checkShape } from './zk.js';
 import { voteScope, proposalMessage, proposalId, passScope, passMessage, utcDay, roundAt, proposeCalldata, voteCalldata, SELECTORS } from '../engine/holders.js';
 import { parseMetaAddress } from '../engine/stealth.js';
+import { uintWord as word } from '../engine/hex.js';
 
 const ROOT_TTL_MS = 60 * 60 * 1000; // Semaphore's default root validity
-const word = (v) => BigInt(v).toString(16).padStart(64, '0');
 // Same id as Grow and Arena: sha256 of the 16 session bytes, first 16 hex.
-export const validSession = (s) => typeof s === 'string' && /^[0-9a-f]{32}$/.test(s);
+const validSession = (s) => typeof s === 'string' && /^[0-9a-f]{32}$/.test(s);
 export const contributorId = (session) => createHash('sha256').update(Buffer.from(session, 'hex')).digest('hex').slice(0, 16);
 
 export async function loadHoldersConfig(root) {

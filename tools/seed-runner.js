@@ -16,7 +16,7 @@ import { generate } from '../engine/model.js';
 
 const fileSource = (dist) => ({ get: async (p) => new Uint8Array(await readFile(join(dist, p))) });
 
-export class BusyError extends Error {
+class BusyError extends Error {
   constructor(message) { super(message); this.code = 503; }
 }
 

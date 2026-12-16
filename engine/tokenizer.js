@@ -4,7 +4,7 @@
 
 const SPLIT = / ?[A-Za-z]+| ?[0-9]{1,3}| ?[^\sA-Za-z0-9]+|\s+(?!\S)|\s+/g;
 
-export function splitChunks(text) {
+function splitChunks(text) {
   return text.match(SPLIT) || [];
 }
 

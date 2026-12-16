@@ -3,12 +3,9 @@
 // checks, holder-pass scopes, and identity derivation.
 
 import { keccak_256 } from '@noble/hashes/sha3.js';
+import { toHex as hex, strip0x as strip, uintWord as word, addrWord } from './hex.js';
 
 const enc = new TextEncoder();
-const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
-const strip = (h) => (h.startsWith('0x') ? h.slice(2) : h);
-const word = (v) => BigInt(v).toString(16).padStart(64, '0');
-const addrWord = (a) => strip(a).toLowerCase().padStart(64, '0');
 const kHex = (h) => `0x${hex(keccak_256(Uint8Array.from(strip(h).match(/../g) || [], (x) => parseInt(x, 16))))}`;
 export const keccakText = (s) => `0x${hex(keccak_256(enc.encode(s)))}`;
 const strTail = (s) => {

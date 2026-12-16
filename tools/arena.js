@@ -29,9 +29,10 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { generate } from '../engine/model.js';
 import { createReceipt, commitment as receiptCommitment } from '../engine/receipts.js';
+import { usesWord } from '../engine/prompt.js';
 
 const sha = (s) => createHash('sha256').update(s).digest('hex');
-export const ARENA_VERSION = 'seed-arena-v1';
+const ARENA_VERSION = 'seed-arena-v1';
 export const GENESIS = sha(`${ARENA_VERSION}|genesis`);
 export const BASELINE_PROMPT = 'The';
 export const POINTS = { beat: 3, hit: 1, best: 5 };
@@ -43,7 +44,7 @@ export const arenaCommitment = (round, prompt, salt) => sha(`${ARENA_VERSION}|${
 // Whole English words a target may be. BPE vocabularies also hold word pieces
 // (' consid', ' appe') that can never appear as a whole word in an output, so
 // targets are this list intersected with the model's vocab.
-export const WORDS = new Set(('about after again against always another been before being between both call cannot case certain common consider could count country different does each either employ even every first form found from general good government great greater hand have himself however interest into itself kind know labour land less life like little long made make many might money more most much must nation natural nature necessary never number object only order other over part particular people person power present price produce proper public reason right same seem shall should small some species state still subject such than that their them themselves then there therefore these they things this those thou though time trade under upon value very well were what when where which whole will with without work world would years').split(' '));
+const WORDS = new Set(('about after again against always another been before being between both call cannot case certain common consider could count country different does each either employ even every first form found from general good government great greater hand have himself however interest into itself kind know labour land less life like little long made make many might money more most much must nation natural nature necessary never number object only order other over part particular people person power present price produce proper public reason right same seem shall should small some species state still subject such than that their them themselves then there therefore these they things this those thou though time trade under upon value very well were what when where which whole will with without work world would years').split(' '));
 
 /** Word-start tokens of the vocab that are whole words from WORDS, sorted, unique. */
 export function targetWords(tokenizer) {
@@ -63,7 +64,7 @@ export function targetFor(words, round, prevHash) {
 }
 
 /** Sampling seed from a block hash: its first 4 bytes as uint32. */
-export const seedFromHash = (hash) => parseInt(String(hash).replace(/^0x/, '').slice(0, 8), 16) >>> 0;
+const seedFromHash = (hash) => parseInt(String(hash).replace(/^0x/, '').slice(0, 8), 16) >>> 0;
 
 /** 0-based index of the first output word equal to the target, or null for a miss. */
 export function scoreOutput(output, target) {
@@ -72,7 +73,6 @@ export function scoreOutput(output, target) {
   return i < 0 ? null : i;
 }
 
-const usesWord = (prompt, target) => (prompt.match(/[A-Za-z]+/g) || []).some((w) => w.toLowerCase() === target);
 
 export class Arena {
   /**

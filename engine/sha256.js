@@ -14,7 +14,7 @@ const K = new Uint32Array([
 
 const rotr = (x, n) => (x >>> n) | (x << (32 - n));
 
-export function sha256Bytes(input) {
+function sha256Bytes(input) {
   const bytes = typeof input === 'string' ? new TextEncoder().encode(input) : input;
   const len = bytes.length;
   const padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);

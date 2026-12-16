@@ -6,6 +6,7 @@
 // model id. Runs in browsers, workers and Node.
 
 import { sha256 } from './sha256.js';
+import { strip0x } from './hex.js';
 
 export const PIECE_MANIFEST = 0xffffffff;
 export const PIECE_TOKENIZER = 0xfffffffe;
@@ -13,7 +14,7 @@ const PUBLISH = '9ca02b41'; // publish(bytes32,uint32,bytes)
 const PIECE_PUBLISHED = '0x691dee70c514641f9aae203f9bd20e979e57b8f1c9eb03589add97ec623f520e';
 const MAX_LOG_SPAN = 9_000_000;
 
-const strip = (h) => (h.startsWith('0x') ? h.slice(2) : h).toLowerCase();
+const strip = (h) => strip0x(h).toLowerCase();
 const hex = (n) => `0x${n.toString(16)}`;
 
 export function rpcClient(url) {

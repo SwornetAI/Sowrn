@@ -2,10 +2,9 @@
 // State is kept in localStorage so a closed tab or a failed tx can resume.
 
 import { strip, publishData, registerData, registryCreation } from './deploy-encode.js';
-import { $, el } from './util.js';
+import { $, el, switchChain } from './util.js';
 
 const CHAIN_ID = 4663;
-const CHAIN_HEX = '0x1237';
 const MANIFEST_INDEX = 0xffffffff;
 const TOKENIZER_INDEX = 0xfffffffe;
 const KEY = 'seed.deploy.4663';
@@ -28,19 +27,7 @@ function log(msg, tx) {
   $('log').prepend(li);
 }
 
-async function ensureChain() {
-  const id = await req('eth_chainId');
-  if (parseInt(id, 16) === CHAIN_ID) return;
-  try {
-    await req('wallet_switchEthereumChain', [{ chainId: CHAIN_HEX }]);
-  } catch (e) {
-    if (e.code !== 4902) throw e;
-    await req('wallet_addEthereumChain', [{
-      chainId: CHAIN_HEX, chainName: 'Robinhood Chain', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
-      rpcUrls: [$('rpc').value.trim()], blockExplorerUrls: ['https://robinhoodchain.blockscout.com'],
-    }]);
-  }
-}
+const ensureChain = () => switchChain(eth(), { chainId: CHAIN_ID, name: 'Robinhood Chain', rpc: $('rpc').value.trim(), explorer: 'https://robinhoodchain.blockscout.com' });
 
 async function waitReceipt(hash) {
   for (;;) {

@@ -9,15 +9,11 @@ import { sha256 } from '../engine/sha256.js';
 import { canonical } from '../engine/format.js';
 import { encodeReceipt } from '../engine/receipts.js';
 import { PAL, SPRITE, FACE, drawSprite } from './pixel.js';
-import { reduce, fmt, clamp01, easeOut } from './util.js';
+import { query as $, queryAll as $$, short, rgba, reduce, fmt, clamp01, easeOut } from './util.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const short = (h, a = 6, b = 4) => (h ? `${h.slice(0, a)}…${h.slice(-b)}` : '');
 const onHome = () => document.body.dataset.view === 'home';
 const live = () => onHome() && document.visibilityState === 'visible';
 const C = { bone: [241, 236, 226], ash: [154, 145, 131], amber: [255, 173, 51] };
-const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 async function getJSON(url) {
   try {

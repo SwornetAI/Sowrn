@@ -1,10 +1,9 @@
 // ABI encoding for the three Seed contracts, by hand (no library).
 // Shared by the operator deploy page and its tests.
 
-export const strip = (h) => (h.startsWith('0x') ? h.slice(2) : h);
-export const word = (h) => strip(h).padStart(64, '0');
-export const num = (n) => BigInt(n).toString(16).padStart(64, '0');
-export const bytesHex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+import { strip0x as strip, hexWord as word, uintWord as num, toHex as bytesHex } from '../engine/hex.js';
+
+export { strip, word, num, bytesHex };
 
 /** Length word plus right-padded data, for a dynamic `bytes` or `string`. */
 export function dyn(u8) {

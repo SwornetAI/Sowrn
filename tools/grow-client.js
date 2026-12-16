@@ -37,7 +37,7 @@ if (isMainThread) {
   let params = null;
   let paramsSha = null;
   const api = async (path, init = {}) => {
-    const res = await fetch(server + path, { ...init, headers: { 'x-grow-session': session, ...(init.headers || {}) } });
+    const res = await fetch(server + path, { ...init, headers: { 'x-seed-session': session, ...(init.headers || {}) } });
     const body = res.headers.get('content-type')?.includes('json') ? await res.json() : Buffer.from(await res.arrayBuffer());
     if (!res.ok) throw Object.assign(new Error(body.error || `HTTP ${res.status}`), { status: res.status });
     return body;

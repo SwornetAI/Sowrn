@@ -31,7 +31,7 @@ const SEED = 42;
 const CKPT = 'data/ckpt';
 const LOG = 'data/train-log.jsonl';
 
-export function lrAt(step) {
+function lrAt(step) {
   if (step < WARMUP) return (LR_MAX * (step + 1)) / WARMUP;
   const p = (step - WARMUP) / Math.max(1, STEPS - WARMUP);
   return LR_MIN + 0.5 * (LR_MAX - LR_MIN) * (1 + cos(Math.PI * Math.min(1, p)));

@@ -1,9 +1,8 @@
 // Agents page: prices and status from /api/x402/info, and a live look at the
 // first step of the flow (the 402 terms). The example request carries a fixed
 // sentence, never anything the visitor typed, and no payment.
+import { query as $, queryAll as $$ } from './util.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const EXAMPLE = { prompt: 'The liberty of the individual' };
 const usdg = (base) => String(Number(base) / 1e6);
 

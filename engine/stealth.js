@@ -14,11 +14,11 @@
 
 import { secp256k1 } from '@noble/curves/secp256k1.js';
 import { keccak_256 } from '@noble/hashes/sha3.js';
+import { toHex as hex } from './hex.js';
 
 const { Point } = secp256k1;
 const N = Point.Fn.ORDER;
 
-const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
 const bytes = (h) => {
   const s = h.startsWith('0x') ? h.slice(2) : h;
   if (s.length % 2 || /[^0-9a-f]/i.test(s)) throw new Error('bad hex');

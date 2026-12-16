@@ -160,7 +160,8 @@ async function growRoute(req, res, path) {
   if (!grow) return json(res, 503, { error: 'Grow is not running on this server.' });
   try { await grow.ready; } catch { return json(res, 503, { error: 'Grow failed to start.' }); }
   if (!sameOrigin(req)) return json(res, 403, { error: 'Cross-origin requests are refused.' });
-  const session = req.headers['x-grow-session'];
+  // x-grow-session is the older name; clients from before the rename still send it.
+  const session = req.headers['x-seed-session'] || req.headers['x-grow-session'];
   if (path === '/api/grow/state' && req.method === 'GET') return json(res, 200, { ...grow.state(session), released: releasedStep });
   if (path === '/api/grow/params' && req.method === 'GET') {
     res.writeHead(200, { ...HEADERS, 'content-type': 'application/octet-stream', 'x-step': String(grow.round.step), 'x-params-sha256': grow.paramsSha });

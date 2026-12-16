@@ -6,7 +6,7 @@
 // A block stays flat and grey until its hash has been checked, then rises.
 
 import { cellStats } from './cells.js';
-import { reduce, easeOut, clamp01 } from './util.js';
+import { short, reduce, easeOut, clamp01 } from './util.js';
 
 const COLS = 176, ROWS_PER_BLOCK = 6, BLOCKS = 16;
 const FOLD_C = 2, FOLD_R = 2;                       // fold cells so the mesh stays readable
@@ -35,7 +35,6 @@ if (hud) {
     tiles.push({ li, code });
   }
 }
-const short = (h) => `${h.slice(0, 8)}…${h.slice(-4)}`;
 function markTile(i) {
   const t = tiles[i];
   if (!t || t.li.dataset.ok !== undefined) return;
@@ -51,7 +50,7 @@ function nameTiles(manifest) {
   tiles.forEach((t, i) => {
     const run = chunks.slice(i * per, (i + 1) * per).filter((c) => c.sha256);
     if (!run.length) return;
-    t.code.textContent = short(run[0].sha256);
+    t.code.textContent = short(run[0].sha256, 8, 4);
     t.code.title = run.length === 1 ? run[0].sha256
       : `Pieces ${i * per}–${i * per + run.length - 1}, each checked against its own hash:\n${run.map((c) => c.sha256).join('\n')}`;
   });

@@ -3,14 +3,13 @@
 // shape of that block's bytes (mean |weight| around the ring) and turns ice.
 // Each check sends a few ice sparks into the device. Every word Swornet writes
 // sends one amber wave out. Nothing moves unless something happened.
-import { reduce, easeOut, clamp01 } from './util.js';
+import { rgba, reduce, easeOut, clamp01 } from './util.js';
 
 const hero = document.querySelector('.hero');
 const target = document.querySelector('.device .screen');
 
 const BLOCKS = 16, SEG = 144, RISE_MS = 1100;
 const ICE = [143, 216, 255], AMBER = [255, 173, 51], BONE = [241, 236, 226];
-const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
 
 if (hero && target) {
   const canvas = document.createElement('canvas');

@@ -6,12 +6,10 @@
 // Privacy: holder keys come from one wallet signature that never leaves
 // this tab. Proofs say "a member of the holder group", never which one.
 import { rpcClient } from '../engine/chain.js';
-import { $, el, store, short, getSession, readSession, sessionHeaders } from './util.js';
+import { strip0x as strip, uintWord as word, addrWord } from '../engine/hex.js';
+import { $, el, store, short, api, getSession, switchChain } from './util.js';
 
 const KEYS = 'seed.stealth.keys';
-const strip = (h) => (String(h).startsWith('0x') ? String(h).slice(2) : String(h));
-const word = (v) => BigInt(v).toString(16).padStart(64, '0');
-const addrWord = (a) => strip(a).toLowerCase().padStart(64, '0');
 const hexOf = (v) => `0x${BigInt(v).toString(16)}`;
 const fmtUnits = (v, decimals, digits = 4) => {
   const s = BigInt(v).toString().padStart(decimals + 1, '0');
@@ -26,14 +24,6 @@ let chain = null; // /dist/chain.json
 let rpc = null;
 let opened = false;
 const w = { from: null, sig: null, ids: [], used: new Map(), nextIndex: 0, group: null, locks: [] };
-
-async function api(path, body) {
-  const res = await fetch(path, body
-    ? { method: 'POST', headers: { ...sessionHeaders(true), 'content-type': 'application/json' }, body: JSON.stringify(body) }
-    : { headers: sessionHeaders(false) });
-  const j = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-  return { ok: res.ok, status: res.status, body: j };
-}
 
 // eth_getLogs in spans the RPC accepts.
 async function getLogs(filter, fromBlock) {
@@ -52,14 +42,7 @@ const proofJson = (p) => JSON.parse(JSON.stringify(p, (_, v) => (typeof v === 'b
 const artifacts = () => ({ wasm: `/${cfg.zk.wasm}`, zkey: `/${cfg.zk.zkey}` });
 
 // ---- wallet ----
-async function ensureChain(eth) {
-  const want = cfg.chainId;
-  if (parseInt(await eth.request({ method: 'eth_chainId' }), 16) === want) return;
-  try { await eth.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hexOf(want) }] }); } catch (e) {
-    if (e.code !== 4902 || !chain) throw e;
-    await eth.request({ method: 'wallet_addEthereumChain', params: [{ chainId: hexOf(want), chainName: chain.name, nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 }, rpcUrls: [chain.rpc], blockExplorerUrls: [chain.explorer] }] });
-  }
-}
+const ensureChain = (eth) => switchChain(eth, { chainId: cfg.chainId, name: chain?.name, rpc: chain?.rpc, explorer: chain?.explorer });
 
 async function sendTx(to, data, label) {
   const eth = window.ethereum;

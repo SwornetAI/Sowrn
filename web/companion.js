@@ -4,9 +4,8 @@
 // you back to the live demo. Hidden on small screens and on the app pages.
 
 import { PAL, SPRITE, FACE, drawSprite } from './pixel.js';
-import { reduce } from './util.js';
+import { query as $, reduce } from './util.js';
 
-const $ = (s) => document.querySelector(s);
 const W = 96, H = 36;
 const hero = $('.hero');
 

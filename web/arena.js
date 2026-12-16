@@ -5,15 +5,15 @@
 // the deadline; then this page reveals the prompt and salt, Swornet plays it on
 // the server, and the result comes back with a replayable receipt.
 import { encodeReceipt } from '../engine/receipts.js';
-import { $, el, store, readSession, getSession, sessionHeaders } from './util.js';
+import { toHex } from '../engine/hex.js';
+import { usesWord } from '../engine/prompt.js';
+import { $, el, store, api } from './util.js';
 
 const PENDING = 'seed.arena.pending';
 const VERSION = 'seed-arena-v1';
 
-const hex = (buf) => Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+const hex = (buf) => toHex(new Uint8Array(buf));
 const sha256 = async (text) => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const usesWord = (prompt, word) => new RegExp(`(^|[^a-z])${escapeRe(word)}([^a-z]|$)`, 'i').test(prompt);
 
 function fmtLeft(ms) {
   if (ms <= 0) return 'now';
@@ -26,14 +26,6 @@ let state = null;
 let chain = null;
 let revealing = false;
 fetch('/dist/chain.json').then((r) => (r.ok ? r.json() : null)).then((c) => { chain = c; }).catch(() => {});
-
-async function api(path, body) {
-  const res = await fetch(path, body
-    ? { method: 'POST', headers: { ...sessionHeaders(true), 'content-type': 'application/json' }, body: JSON.stringify(body) }
-    : { headers: sessionHeaders(false) });
-  const j = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-  return { ok: res.ok, status: res.status, body: j };
-}
 
 function phaseText(s) {
   const now = Date.now();

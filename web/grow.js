@@ -40,7 +40,7 @@ $('grow-stop').addEventListener('click', () => {
 async function refresh() {
   if ($('view-grow').hidden) return;
   try {
-    const res = await fetch('/api/grow/state', session ? { headers: { 'x-grow-session': session } } : {});
+    const res = await fetch('/api/grow/state', session ? { headers: { 'x-seed-session': session } } : {});
     const s = await res.json();
     if (!res.ok) throw new Error(s.error);
     $('grow-unavailable').hidden = true;

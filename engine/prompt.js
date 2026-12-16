@@ -8,7 +8,7 @@
 
 export const QUESTION = /\?\s*$|^\s*(who|what|which|when|where|why|how|is|are|am|can|could|do|does|did|should|will|would|tell me|explain|give me|list|describe|name)\b/i;
 
-export const ANSWER_STOP = '\n\n';
+const ANSWER_STOP = '\n\n';
 
 export function canAnswer(manifest) {
   return typeof manifest?.prompting?.question === 'string';
@@ -22,3 +22,6 @@ export function shapePrompt(text, manifest) {
   }
   return { prompt: t, stop: undefined, question: false };
 }
+
+/** Arena's rule: true when `prompt` holds `word` as a whole word, in any case. */
+export const usesWord = (prompt, word) => (prompt.match(/[A-Za-z]+/g) || []).some((w) => w.toLowerCase() === word.toLowerCase());

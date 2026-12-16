@@ -69,7 +69,7 @@ export function dequantize(cfg, bytes) {
   return p;
 }
 
-export const CHUNK = 65536;
+const CHUNK = 65536;
 
 export function chunk(bytes, size = CHUNK) {
   const out = [];

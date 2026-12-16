@@ -92,11 +92,11 @@ export function dot(a, ao, b, bo, n) {
 }
 
 // y[i] = sum_j W[i, j] x[j]; W stored row-major at p[wOff].
-export function matvec(p, wOff, rows, cols, x, xOff, y, yOff) {
+function matvec(p, wOff, rows, cols, x, xOff, y, yOff) {
   for (let i = 0; i < rows; i++) y[yOff + i] = dot(p, wOff + i * cols, x, xOff, cols);
 }
 
-export function rmsnorm(x, xOff, p, wOff, D, eps, y, yOff) {
+function rmsnorm(x, xOff, p, wOff, D, eps, y, yOff) {
   let ss = 0;
   for (let i = 0; i < D; i++) ss += x[xOff + i] * x[xOff + i];
   const inv = 1 / Math.sqrt(ss / D + eps);
@@ -104,7 +104,7 @@ export function rmsnorm(x, xOff, p, wOff, D, eps, y, yOff) {
   return inv;
 }
 
-export function applyRope(v, off, pos, rope, heads) {
+function applyRope(v, off, pos, rope, heads) {
   const { half, hd } = rope;
   for (let h = 0; h < heads; h++) {
     const base = off + h * hd;

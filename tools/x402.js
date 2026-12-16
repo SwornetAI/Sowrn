@@ -9,6 +9,7 @@
 // with the settlement transaction. If the work fails, nothing is settled.
 
 import { Transaction, addr, verifyTyped } from 'micro-eth-signer';
+import { strip0x, uintWord } from '../engine/hex.js';
 
 export const USDG = {
   address: '0x5fc5360d0400a0fd4f2af552add042d716f1d168',
@@ -29,9 +30,8 @@ const TYPES = {
   ],
 };
 
-const strip = (h) => String(h).replace(/^0x/, '').toLowerCase();
+const strip = (h) => strip0x(h).toLowerCase();
 const word = (h) => strip(h).padStart(64, '0');
-const num = (n) => BigInt(n).toString(16).padStart(64, '0');
 const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(a || '');
 const fail = (reason) => ({ ok: false, reason });
 const KNOWN = new Set(['this authorization was already used', 'payer has too little USDG']);
@@ -135,7 +135,7 @@ export class X402 {
     const r = s.slice(0, 64), ss = s.slice(64, 128);
     let v = parseInt(s.slice(128, 130), 16);
     if (v < 27) v += 27;
-    return `0x${SEL.transferWithAuthorization}${word(a.from)}${word(a.to)}${num(a.value)}${num(a.validAfter)}${num(a.validBefore)}${word(a.nonce)}${num(v)}${r}${ss}`;
+    return `0x${SEL.transferWithAuthorization}${word(a.from)}${word(a.to)}${uintWord(a.value)}${uintWord(a.validAfter)}${uintWord(a.validBefore)}${word(a.nonce)}${uintWord(v)}${r}${ss}`;
   }
 
   /** Sign, send and wait for one tx from the hot wallet. Callers serialize via #enqueue. */

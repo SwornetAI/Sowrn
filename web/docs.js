@@ -6,7 +6,7 @@
 // under reduced motion, where the boxes stay as drawn.
 
 import { rich } from './rich.js';
-import { reduce } from './util.js';
+import { SVG_NS, reduce } from './util.js';
 
 // ---- guide ----
 const PATHS = [
@@ -76,7 +76,6 @@ if (guide) {
 }
 
 // ---- flow diagrams ----
-const NS = 'http://www.w3.org/2000/svg';
 const LOOP_MS = 5200;
 const diagrams = [...document.querySelectorAll('svg.dg')];
 
@@ -95,10 +94,10 @@ for (const svg of diagrams) {
     const m = /M([\d.]+)/.exec(p.getAttribute('d'));
     p.style.setProperty('--d', `${Math.round(at(m ? Number(m[1]) + 13 : 0))}ms`);
   });
-  const trail = document.createElementNS(NS, 'rect');
+  const trail = document.createElementNS(SVG_NS, 'rect');
   trail.setAttribute('class', 'dg-trail');
   trail.setAttribute('x', '-40'); trail.setAttribute('y', '51'); trail.setAttribute('width', '40'); trail.setAttribute('height', '2');
-  const pk = document.createElementNS(NS, 'rect');
+  const pk = document.createElementNS(SVG_NS, 'rect');
   pk.setAttribute('class', 'dg-pk');
   pk.setAttribute('x', '-5'); pk.setAttribute('y', '47'); pk.setAttribute('width', '10'); pk.setAttribute('height', '10');
   svg.style.setProperty('--w', `${W + 10}px`);

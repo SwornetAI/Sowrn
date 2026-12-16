@@ -17,10 +17,9 @@ import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { computeStealthAddress } from '../engine/stealth.js';
 import { keccakText } from '../engine/holders.js';
+import { uintWord as word, strip0x as strip } from '../engine/hex.js';
 
-const word = (v) => BigInt(v).toString(16).padStart(64, '0');
-const strip = (h) => (h.startsWith('0x') ? h.slice(2) : h);
-export const PAY_ETH_SELECTOR = keccakText('payETH((address,uint256,bytes,bytes1)[])').slice(0, 10);
+const PAY_ETH_SELECTOR = keccakText('payETH((address,uint256,bytes,bytes1)[])').slice(0, 10);
 
 /** ABI-encode payETH(Payment[]) where Payment = (address, uint256, bytes, bytes1). */
 export function payEthCalldata(payments) {

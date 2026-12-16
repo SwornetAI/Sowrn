@@ -18,7 +18,7 @@ async function hex(buf) {
 }
 
 async function api(path, init = {}) {
-  const res = await fetch(path, { ...init, headers: { 'x-grow-session': session, ...(init.headers || {}) } });
+  const res = await fetch(path, { ...init, headers: { 'x-seed-session': session, ...(init.headers || {}) } });
   const body = res.headers.get('content-type')?.includes('json') ? await res.json() : await res.arrayBuffer();
   if (!res.ok) throw Object.assign(new Error(body.error || `HTTP ${res.status}`), { status: res.status });
   return { res, body };
