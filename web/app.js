@@ -532,7 +532,7 @@ function bitcoinSection() {
       el('dd', {}, ...ins.weights.flatMap((id, i) => [i ? ' ' : '', el('a', { href: bitcoin.explorer + id, target: '_blank', rel: 'noopener noreferrer', textContent: `part ${i + 1}` })]),
         ' ', el('a', { href: bitcoin.explorer + ins.tokenizer, target: '_blank', rel: 'noopener noreferrer', textContent: 'tokenizer' })))] : []),
     el('p', { className: 'small', textContent: ins.weights
-      ? 'The manifest, whose sha256 is the model id, is inscribed on Bitcoin, and so are the weights in parts and the tokenizer as their blocks confirm.'
+      ? 'The whole model is inscribed on Bitcoin: the manifest, whose sha256 is the model id, the weights in parts and the tokenizer.'
       : 'The manifest, which holds the hash of every weight piece and the tokenizer, is inscribed on Bitcoin. Its sha256 is the model id.' }),
     el('div', { className: 'row wrap' }, check, result));
 }
