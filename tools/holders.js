@@ -94,6 +94,10 @@ export class Holders {
     if (owner && owner !== id) return { error: 'this identity already backs another session today' };
     if (!(await this.rootOk(proof.merkleTreeRoot))) return { error: 'proof is for an old or unknown holder group' };
     if (!(await verifyProof(proof))) return { error: 'invalid proof' };
+    // Check again: another request with the same nullifier may have finished
+    // while this one was verifying. Nothing below awaits.
+    const taken = this.nullifiers.get(nk);
+    if (taken && taken !== id) return { error: 'this identity already backs another session today' };
     // Forget yesterday.
     for (const k of this.nullifiers.keys()) if (!k.startsWith(`${day}:`)) this.nullifiers.delete(k);
     for (const [k, d] of this.passes) if (d !== day) this.passes.delete(k);

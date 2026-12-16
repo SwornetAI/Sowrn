@@ -73,10 +73,12 @@ const ipSessions = new Map(); // ip -> Map(contributor id -> last seen), Grow
 // Behind the reverse proxy the client address comes from X-Forwarded-For.
 // TRUSTED_PROXIES (comma-separated addresses) limits which peers may set it.
 const TRUSTED_PROXIES = new Set(String(process.env.TRUSTED_PROXIES || '').split(',').map((a) => a.trim()).filter(Boolean));
+if (TRUST_PROXY && !TRUSTED_PROXIES.size) console.warn('TRUST_PROXY is on without TRUSTED_PROXIES: only publish the port where the proxy alone can reach it.');
 function clientIp(req) {
   const peer = req.socket.remoteAddress || 'unknown';
   if (TRUST_PROXY && (!TRUSTED_PROXIES.size || TRUSTED_PROXIES.has(peer))) {
-    const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    // The last entry is the one our proxy wrote; earlier ones come from the client.
+    const xff = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim();
     if (xff) return networkOf(xff);
   }
   return networkOf(peer);
