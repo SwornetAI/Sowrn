@@ -3,6 +3,7 @@
 [![CI](https://github.com/SwornetAI/Sowrn/actions/workflows/ci.yml/badge.svg)](https://github.com/SwornetAI/Sowrn/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18242/badge)](https://www.bestpractices.dev/projects/18242)
+[![swornet on HEY Research Lab](https://heyresearch.xyz/api/badge/swornet)](https://heyresearch.xyz/project/swornet?utm_source=badge&utm_medium=readme)
 
 A small open language model whose weights live on Robinhood Chain and run in your browser.
 
