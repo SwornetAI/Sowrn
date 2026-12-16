@@ -2,13 +2,25 @@
   "network": "bitcoin",
   "contentApi": "https://static.unisat.io/content/",
   "statusApi": "https://mempool.space/api/tx/",
-  "explorer": "https://uniscan.cc/inscription/",
+  "explorer": "https://ordinals.com/inscription/",
   "inscriptions": {
     "99d27acd31afdc384fcd802d77724889d98b93d5fbb95e8b565791acb12bd664": {
       "version": "0.1.0",
       "inscription": "8329ae956cc5cb38240cf344e4b15c1514ed77a32208c10a4a73c61066673282i0",
       "txid": "8329ae956cc5cb38240cf344e4b15c1514ed77a32208c10a4a73c61066673282",
-      "content": "manifest.json"
+      "content": "manifest.json",
+      "weights": [
+        "6770ad5f183dadf86b37affeadbeee01b87785f76f07e9d88a598a51b517c6d6i0",
+        "638dc58700b3b98dfbcad19431c24c8d384faedbd59653f8b65eaf69490d9692i0",
+        "432429f085a0513fd6be5ff81934ce9d64513a129333cb01b30398d021390fb1i0",
+        "64bb93077e62666340c18caf2940cb63b536ea1f8b8c8c857bc9c37bd5876ad7i0",
+        "987a92c307088b6b1e149749e0936a077c6bd905ed0a2daca7c661fcded40735i0",
+        "5409ba00787d52cd64423f3ce870885281779eed4a6b87bce74d36453bb97a38i0",
+        "9019b64c9752e848f91b6f0bc3e517d3dbdbd2478be31fbf1da3f6d023354aa3i0",
+        "94d96a65b7444ae73ec37469e9358a38043b6f09658dfc2bba42ef3910a44986i0"
+      ],
+      "tokenizer": "24553a69af1b6f207898c5df29cc01375510f823c61942f0f859e5985e1cb8aai0",
+      "weightsFormat": "JSON parts: base64 \"data\" placed at \"offset\"; joined they are the manifest weights"
     }
   }
 }

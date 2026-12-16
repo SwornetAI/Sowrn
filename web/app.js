@@ -470,6 +470,27 @@ function chainSection() {
 
 // The manifest inscribed on Bitcoin. Checked only when asked: it contacts
 // the inscription content host and mempool.space.
+// Rebuild the weights from their inscriptions and hash them against the
+// manifest, block by block, then the tokenizer.
+async function wholeModelOnBitcoin(ins) {
+  const get = (id) => fetch(bitcoin.contentApi + id).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); });
+  const sha = async (b) => toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', b)));
+  const parts = await Promise.all(ins.weights.map(async (id) => JSON.parse(new TextDecoder().decode(await get(id)))));
+  const bytes = new Uint8Array(manifest.weights.bytes);
+  for (const p of parts) {
+    const data = Uint8Array.from(atob(p.data), (c) => c.charCodeAt(0));
+    if (!Number.isInteger(p.offset) || p.offset < 0 || p.offset + data.length > bytes.length) return false;
+    bytes.set(data, p.offset);
+  }
+  let at = 0;
+  for (const c of manifest.weights.chunks) {
+    if (await sha(bytes.subarray(at, at + c.bytes)) !== c.sha256) return false;
+    at += c.bytes;
+  }
+  if (at !== bytes.length) return false;
+  return (await sha(await get(ins.tokenizer))) === manifest.tokenizer.sha256;
+}
+
 function bitcoinSection() {
   const ins = bitcoin?.inscriptions?.[modelId];
   if (!ins) return el('span');
@@ -487,10 +508,16 @@ function bitcoinSection() {
       const digest = toHex(new Uint8Array(await crypto.subtle.digest('SHA-256', body)));
       const same = digest === modelId;
       const when = status?.confirmed ? `confirmed in block ${status.block_height.toLocaleString()}` : 'still waiting for its first block';
-      result.className = same ? 'ok-text small' : 'bad-text small';
-      result.textContent = same
-        ? `Match: the inscribed manifest hashes to this model id (${when}).`
-        : 'Mismatch: the inscription does not hash to this model id.';
+      let whole = null;
+      if (same && ins.weights) {
+        result.textContent = 'Manifest matches. Fetching the weights and tokenizer from Bitcoin…';
+        whole = await wholeModelOnBitcoin(ins).catch(() => null);
+      }
+      result.className = same && whole !== false ? 'ok-text small' : 'bad-text small';
+      result.textContent = !same ? 'Mismatch: the inscription does not hash to this model id.'
+        : whole === false ? 'Mismatch: the inscribed weights or tokenizer do not match this manifest.'
+          : whole ? `Match: the manifest, all ${ins.weights.length} weight parts and the tokenizer on Bitcoin are this model (manifest ${when}).`
+            : `Match: the inscribed manifest hashes to this model id (${when}).${ins.weights ? ' The weights are still waiting for their blocks.' : ''}`;
     } catch (e) {
       result.textContent = `Could not check: ${e.message}`;
     }
@@ -500,7 +527,13 @@ function bitcoinSection() {
     el('dl', {},
       el('dt', { textContent: 'Bitcoin' }),
       el('dd', {}, el('a', { href: bitcoin.explorer + ins.inscription, target: '_blank', rel: 'noopener noreferrer' }, el('code', { textContent: ins.inscription })))),
-    el('p', { className: 'small', textContent: 'The manifest, which holds the hash of every weight piece and the tokenizer, is inscribed on Bitcoin. Its sha256 is the model id.' }),
+    ...(ins.weights ? [el('dl', {},
+      el('dt', { textContent: 'Weights' }),
+      el('dd', {}, ...ins.weights.flatMap((id, i) => [i ? ' ' : '', el('a', { href: bitcoin.explorer + id, target: '_blank', rel: 'noopener noreferrer', textContent: `part ${i + 1}` })]),
+        ' ', el('a', { href: bitcoin.explorer + ins.tokenizer, target: '_blank', rel: 'noopener noreferrer', textContent: 'tokenizer' })))] : []),
+    el('p', { className: 'small', textContent: ins.weights
+      ? 'The manifest, whose sha256 is the model id, is inscribed on Bitcoin, and so are the weights in parts and the tokenizer as their blocks confirm.'
+      : 'The manifest, which holds the hash of every weight piece and the tokenizer, is inscribed on Bitcoin. Its sha256 is the model id.' }),
     el('div', { className: 'row wrap' }, check, result));
 }
 
