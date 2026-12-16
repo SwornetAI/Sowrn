@@ -75,6 +75,8 @@ The archive is permissionless: anyone can publish pieces under any id, so reader
 - [docs/server.md](docs/server.md): server endpoints, the x402 paid API, Grow, Arena and receipt anchoring.
 - [docs/holders.md](docs/holders.md): the token-holder layer (locks, anonymous votes, day passes, stealth payouts).
 - [docs/operations.md](docs/operations.md): deploying contracts, publishing releases and running the public server.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each release.
+- [CONTRIBUTING.md](CONTRIBUTING.md): reporting bugs and sending changes.
 
 ## Status
 
