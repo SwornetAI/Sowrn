@@ -21,3 +21,17 @@ export const registerData = (C, manifestId, parent, uri) =>
 
 /** SeedRegistry constructor(address publisher) appended to creation code. */
 export const registryCreation = (C, publisher) => `0x${strip(C.SeedRegistry.bytecode)}${word(publisher.toLowerCase())}`;
+
+/** SeedArchive refuses pieces larger than this. */
+export const MAX_PIECE = 128 * 1024;
+
+/**
+ * Bytes to publish for a manifest or tokenizer. One over MAX_PIECE goes on
+ * chain gzipped; readers inflate it and check the sha256 of the result.
+ */
+export async function packPiece(u8) {
+  if (u8.length <= MAX_PIECE) return { bytes: u8, packed: false };
+  const gz = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  if (gz.length > MAX_PIECE) throw new Error(`piece is ${gz.length} bytes gzipped, over the ${MAX_PIECE} byte limit`);
+  return { bytes: gz, packed: true };
+}

@@ -1,7 +1,7 @@
 // Operator deploy for Robinhood Chain mainnet, through the browser wallet.
 // State is kept in localStorage so a closed tab or a failed tx can resume.
 
-import { strip, publishData, registerData, registryCreation } from './deploy-encode.js';
+import { strip, publishData, registerData, registryCreation, packPiece } from './deploy-encode.js';
 import { $, el, switchChain } from './util.js';
 
 const CHAIN_ID = 4663;
@@ -169,8 +169,8 @@ async function init() {
   const manifestBytes = await get('manifest.json');
   const manifest = JSON.parse(new TextDecoder().decode(manifestBytes));
   const files = [
-    { index: MANIFEST_INDEX, label: 'manifest', short: 'M', bytes: manifestBytes },
-    { index: TOKENIZER_INDEX, label: 'tokenizer', short: 'T', bytes: await get(manifest.tokenizer.path) },
+    { index: MANIFEST_INDEX, label: 'manifest', short: 'M', bytes: (await packPiece(manifestBytes)).bytes },
+    { index: TOKENIZER_INDEX, label: 'tokenizer', short: 'T', bytes: (await packPiece(await get(manifest.tokenizer.path))).bytes },
   ];
   for (let i = 0; i < manifest.weights.chunks.length; i++) {
     files.push({ index: i, label: `weights ${i}`, short: String(i), bytes: await get(manifest.weights.chunks[i].path) });

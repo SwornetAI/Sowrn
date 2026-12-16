@@ -7,9 +7,9 @@ How the operator deploys contracts, publishes releases and runs the public serve
 Every transaction is signed in the operator's own browser wallet. No private key touches this repo.
 
 1. `cd contracts && npx hardhat test && npx hardhat build && node scripts/export.mjs` writes `dist/deploy/contracts.json`.
-2. `cd contracts && npx hardhat run scripts/rehearse.mjs` runs the whole deploy on a local EVM, reads every piece back from calldata, and prints gas per step (about 42.6M gas in total for v0.1).
+2. `cd contracts && npx hardhat run scripts/rehearse.mjs` runs the whole deploy on a local EVM, reads every piece back from calldata, loads the release through the site's chain reader, and prints gas per step (about 42.6M gas in total for v0.1, 3.93B for v1.0).
 3. Either open `http://localhost:8080/web/deploy.html` and sign in the browser wallet, or put `DEPLOYER_KEY=` in `.env` and run `cd contracts && node --use-system-ca scripts/deploy-mainnet.mjs` (try `DRY_RUN=1` first). The script refuses a key that is not `EXPECT_ADDRESS` and caps spend at `MAX_SPEND_ETH` (default 0.005). Remove the key from `.env` afterwards.
-4. Connect the wallet, then deploy contracts, publish the 18 pieces, and register the version. Progress is saved in the browser. A tab closed mid-transaction resumes by waiting on the sent hash, not by sending again.
+4. Connect the wallet, then deploy contracts, publish the pieces (a manifest or tokenizer over 128 KiB is gzipped first), and register the version. Progress is saved in the browser. A tab closed mid-transaction resumes by waiting on the sent hash, not by sending again.
 5. The script writes `dist/deployments/4663.json` (the page offers **Copy deployment record**). Then run `npm run chain-config`.
 
 The contracts are not audited. SeedRegistry's publisher is fixed to the deploying address forever.

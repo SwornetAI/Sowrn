@@ -5,7 +5,8 @@
 // It never talks to swornet.com: the model id comes from the on-chain
 // SeedRegistry, the pieces come from SeedArchive transactions, and each piece
 // must hash (sha256) to the value the manifest expects. The manifest must hash
-// to the model id the registry holds.
+// to the model id the registry holds. A manifest or tokenizer too large for one
+// archive piece is stored gzipped and checked after inflating.
 //
 //   node verify.mjs                          verify the latest registered model
 //   node verify.mjs --rpc https://my-node     use your own RPC endpoint
@@ -21,6 +22,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
 const CHAIN_ID = 4663n;
 const REGISTRY = '0xc386fae110909ad1174a1e3d753d29345d9bd003';
@@ -31,6 +33,8 @@ const SEL = { count: '0x06661abd', get: '0x9507d39a', publisher: '0x8c72c54e' };
 const PIECE_MANIFEST = 0xffffffff;
 const PIECE_TOKENIZER = 0xfffffffe;
 const LOG_SPAN = 9_000_000;
+const PACKED_TRIES = 32;
+const INFLATE_LIMIT = 4 << 20;
 
 const args = process.argv.slice(2);
 const opt = (name, fallback) => {
@@ -120,6 +124,24 @@ async function pick(found, id, index, want) {
     if (strip(tx.to || '') !== strip(ARCHIVE)) continue;
     if (sha256(p.data) === want) return { data: p.data, tx: c.tx, block: c.block };
   }
+  // A manifest or tokenizer over the archive's 128 KiB piece limit is stored
+  // gzipped, so its on-chain hash is the hash of the gzip bytes. Try the
+  // earliest few other pieces and accept one that inflates to `want`.
+  if (index === PIECE_MANIFEST || index === PIECE_TOKENIZER) {
+    for (const c of (found.get(index) || []).filter((x) => x.sha !== want).slice(0, PACKED_TRIES)) {
+      const tx = await rpc('eth_getTransactionByHash', [c.tx]);
+      const p = tx && decodePublish(tx.input);
+      if (!p || p.manifest !== id || p.index !== index || strip(tx.to || '') !== strip(ARCHIVE)) continue;
+      if (p.data[0] !== 0x1f || p.data[1] !== 0x8b) continue;
+      let raw;
+      try {
+        raw = gunzipSync(p.data, { maxOutputLength: INFLATE_LIMIT });
+      } catch {
+        continue;
+      }
+      if (sha256(raw) === want) return { data: raw, tx: c.tx, block: c.block, packed: true };
+    }
+  }
   throw new Error(`piece ${index >>> 0} not found on chain with sha256 ${want}`);
 }
 
@@ -158,10 +180,10 @@ async function main() {
   const found = await scan(id);
   const man = await pick(found, id, PIECE_MANIFEST, id);
   const manifest = JSON.parse(man.data.toString('utf8'));
-  console.log(`manifest   ${manifest.name || 'swornet'} ${manifest.version}  sha256 ok  tx ${man.tx}`);
+  console.log(`manifest   ${manifest.name || 'swornet'} ${manifest.version}  sha256 ok${man.packed ? ' (gzip)' : ''}  tx ${man.tx}`);
 
   const tok = await pick(found, id, PIECE_TOKENIZER, manifest.tokenizer.sha256);
-  console.log(`tokenizer  ${manifest.tokenizer.path}  ${tok.data.length} B  sha256 ok`);
+  console.log(`tokenizer  ${manifest.tokenizer.path}  ${tok.data.length} B  sha256 ok${tok.packed ? ' (gzip)' : ''}`);
 
   const chunks = manifest.weights.chunks;
   let done = 0;

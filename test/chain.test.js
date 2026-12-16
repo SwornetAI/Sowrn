@@ -1,12 +1,14 @@
 // Chain source: picks the honest piece even when the permissionless archive
-// also holds forged pieces under the same manifest id and index.
+// also holds forged pieces under the same manifest id and index, including
+// for a manifest or tokenizer stored gzipped.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import { chainSource, decodePublish, PIECE_MANIFEST, PIECE_TOKENIZER } from '../engine/chain.js';
 import { loadModel } from '../engine/loader.js';
 import { sha256 } from '../engine/sha256.js';
-import { publishData } from '../web/deploy-encode.js';
+import { MAX_PIECE, packPiece, publishData } from '../web/deploy-encode.js';
 
 const root = new URL('../', import.meta.url);
 const C = JSON.parse(await readFile(new URL('dist/deploy/contracts.json', root), 'utf8'));
@@ -23,7 +25,9 @@ const pieces = [
 const ARCHIVE = '0x00000000000000000000000000000000000000aa';
 const topic = (n) => `0x${BigInt(n).toString(16).padStart(64, '0')}`;
 
-function fakeChain({ forge = false, forgeTopic = false } = {}) {
+const isMeta = (index) => index === PIECE_MANIFEST || index === PIECE_TOKENIZER;
+
+function fakeChain({ forge = false, forgeTopic = false, bomb = false } = {}) {
   const txs = new Map();
   const logs = [];
   const add = (index, bytes, claimedSha) => {
@@ -31,10 +35,12 @@ function fakeChain({ forge = false, forgeTopic = false } = {}) {
     txs.set(hash, { input: publishData(C, entry.id, index, bytes) });
     logs.push({ transactionHash: hash, topics: [C.SeedArchive.events.PiecePublished, `0x${entry.id}`, topic(index), `0x${claimedSha ?? sha256(bytes)}`] });
   };
-  for (const [index, bytes] of pieces) {
+  for (const [index, bytes, stored] of pieces) {
     if (forge) add(index, bytes.map((b) => b ^ 0xff)); // forged piece, published first
+    if (forge && isMeta(index)) add(index, new Uint8Array(gzipSync(bytes.map((b) => b ^ 0xff)))); // forged gzip piece
+    if (bomb && isMeta(index)) add(index, new Uint8Array(gzipSync(new Uint8Array(64 << 20)))); // inflates to 64 MiB
     if (forgeTopic) add(index, bytes.map((b) => b ^ 0x0f), sha256(bytes)); // log lies about the hash
-    add(index, bytes);
+    add(index, stored);
   }
   return async (method, params) => {
     if (method === 'eth_getLogs') return logs.filter((l) => l.topics[1] === params[0].topics[1]);
@@ -52,7 +58,16 @@ test('decodePublish round-trips the deploy encoder', () => {
   assert.equal(decodePublish('0xdeadbeef'), null);
 });
 
-for (const [name, opts] of [['honest chain', {}], ['forged pieces first', { forge: true }], ['logs lying about hashes', { forgeTopic: true }]]) {
+for (const p of pieces) p.push(isMeta(p[0]) ? (await packPiece(p[1])).bytes : p[1]);
+
+test('oversized manifest and tokenizer are stored gzipped, within the piece limit', () => {
+  for (const [index, bytes, stored] of pieces.filter(([i]) => isMeta(i))) {
+    assert.ok(stored.length <= MAX_PIECE, `piece ${index >>> 0} is ${stored.length} bytes`);
+    assert.equal(stored !== bytes, bytes.length > MAX_PIECE);
+  }
+});
+
+for (const [name, opts] of [['honest chain', {}], ['forged pieces first', { forge: true }], ['logs lying about hashes', { forgeTopic: true }], ['gzip bomb first', { bomb: true }]]) {
   test(`chainSource loads the release: ${name}`, async () => {
     const src = chainSource({ rpc: fakeChain(opts), archive: ARCHIVE, modelId: entry.id, fromBlock: 1, toBlock: 10 });
     const loaded = await loadModel(src, src.manifestPath);

@@ -12,7 +12,8 @@ import { keccak_256 } from '@noble/hashes/sha3.js';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { publishData, registerData, registryCreation, strip } from '../../web/deploy-encode.js';
+import { gunzipSync } from 'node:zlib';
+import { MAX_PIECE, packPiece, publishData, registerData, registryCreation, strip } from '../../web/deploy-encode.js';
 
 const root = new URL('../../', import.meta.url);
 const RPC = process.env.RPC || 'https://rpc.mainnet.chain.robinhood.com';
@@ -71,6 +72,9 @@ const createAddress = (from, nonce) => {
   return `0x${Buffer.from(keccak_256(Uint8Array.from([0xc0 + body.length, ...body]))).slice(12).toString('hex')}`;
 };
 
+// A manifest or tokenizer over the archive's piece limit is published gzipped.
+const pack = async (f) => ({ ...f, ...(await packPiece(f.raw)) });
+
 async function main() {
   const key = await loadKey();
   const from = addr.fromPrivateKey(key).toLowerCase();
@@ -86,9 +90,13 @@ async function main() {
   const manifest = JSON.parse(manifestBytes);
   if (createHash('sha256').update(manifestBytes).digest('hex') !== entry.id) throw new Error('index.json id does not match manifest.json sha256.');
   const files = [
-    { index: 0xffffffff, label: 'manifest', bytes: manifestBytes },
-    { index: 0xfffffffe, label: 'tokenizer', bytes: await readFile(new URL(manifest.tokenizer.path, base)) },
-    ...(await Promise.all(manifest.weights.chunks.map(async (c, i) => ({ index: i, label: `weights ${i}`, bytes: await readFile(new URL(c.path, base)) })))),
+    await pack({ index: 0xffffffff, label: 'manifest', raw: manifestBytes }),
+    await pack({ index: 0xfffffffe, label: 'tokenizer', raw: await readFile(new URL(manifest.tokenizer.path, base)) }),
+    ...(await Promise.all(manifest.weights.chunks.map(async (c, i) => {
+      const raw = await readFile(new URL(c.path, base));
+      if (raw.length > MAX_PIECE) throw new Error(`chunk ${i} is over the ${MAX_PIECE} byte piece limit`);
+      return { index: i, label: `weights ${i}`, raw, bytes: raw };
+    }))),
   ];
   for (const [i, c] of manifest.weights.chunks.entries()) {
     if (createHash('sha256').update(files[i + 2].bytes).digest('hex') !== c.sha256) throw new Error(`chunk ${i} sha256 mismatch on disk`);
@@ -201,8 +209,9 @@ async function main() {
     const index = Number(BigInt(`0x${d.slice(64, 128)}`));
     const len = Number(BigInt(`0x${d.slice(192, 256)}`));
     const bytes = Buffer.from(d.slice(256, 256 + len * 2), 'hex');
-    const want = files.find((f) => f.index === index)?.bytes;
-    if (!want || !bytes.equals(want) || `0x${createHash('sha256').update(bytes).digest('hex')}` !== log.topics[3]) throw new Error(`piece ${index} mismatch on chain`);
+    const f = files.find((x) => x.index === index);
+    const got = f?.packed ? gunzipSync(bytes, { maxOutputLength: f.raw.length + 1 }) : bytes;
+    if (!f || !got.equals(f.raw) || `0x${createHash('sha256').update(bytes).digest('hex')}` !== log.topics[3]) throw new Error(`piece ${index} mismatch on chain`);
     seen.add(index);
   }
   const reg = await rpc('eth_call', [{ to: s.contracts.SeedRegistry, data: `${C.SeedRegistry.selectors.isRegistered}${entry.id}` }, 'latest']);

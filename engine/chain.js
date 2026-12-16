@@ -13,11 +13,38 @@ export const PIECE_TOKENIZER = 0xfffffffe;
 const PUBLISH = '9ca02b41'; // publish(bytes32,uint32,bytes)
 const PIECE_PUBLISHED = '0x691dee70c514641f9aae203f9bd20e979e57b8f1c9eb03589add97ec623f520e';
 const MAX_LOG_SPAN = 9_000_000;
+const PACKED_TRIES = 32;
+const INFLATE_LIMIT = 4 << 20;
 
 const strip = (h) => strip0x(h).toLowerCase();
 const hex = (n) => `0x${n.toString(16)}`;
 
+/** Inflate gzip bytes, refusing output past `limit` bytes. */
+async function gunzip(bytes, limit) {
+  const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+  const parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) {
+      await reader.cancel();
+      throw new Error(`gzip piece inflates past ${limit} bytes`);
+    }
+    parts.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) {
+    out.set(p, at);
+    at += p.length;
+  }
+  return out;
+}
+
 export function rpcClient(url) {
+  if (!/^https?:\/\//.test(String(url))) throw new Error('RPC URL must start with http:// or https://');
   let id = 0;
   return async (method, params = []) => {
     for (let attempt = 0; ; attempt++) {
@@ -82,14 +109,29 @@ export function chainSource({ rpc, archive, modelId, fromBlock, toBlock }) {
     return found;
   }
 
+  async function fetchPiece(c, index) {
+    const tx = await call('eth_getTransactionByHash', [c.tx]);
+    const p = tx && decodePublish(tx.input);
+    return p && p.manifest === id && p.index === index ? p.data : null;
+  }
+
   async function pick(index, wantSha) {
     const list = (await scan()).get(index) || [];
     for (const c of list) {
       if (c.sha !== wantSha) continue;
-      const tx = await call('eth_getTransactionByHash', [c.tx]);
-      const p = tx && decodePublish(tx.input);
-      if (!p || p.manifest !== id || p.index !== index) continue;
-      if (sha256(p.data) === wantSha) return p.data;
+      const data = await fetchPiece(c, index);
+      if (data && sha256(data) === wantSha) return data;
+    }
+    // A manifest or tokenizer over the archive's 128 KiB piece limit is stored
+    // gzipped. Its on-chain hash is then the hash of the gzip bytes, so try
+    // the earliest few other pieces and accept one that inflates to wantSha.
+    if (index === PIECE_MANIFEST || index === PIECE_TOKENIZER) {
+      for (const c of list.filter((x) => x.sha !== wantSha).slice(0, PACKED_TRIES)) {
+        const data = await fetchPiece(c, index);
+        if (!data || data[0] !== 0x1f || data[1] !== 0x8b) continue;
+        const raw = await gunzip(data, INFLATE_LIMIT).catch(() => null);
+        if (raw && sha256(raw) === wantSha) return raw;
+      }
     }
     throw new Error(`piece ${index >>> 0} not found on chain with the expected hash`);
   }
