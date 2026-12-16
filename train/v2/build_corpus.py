@@ -7,7 +7,8 @@
 #
 # Usage: py -3 train/v2/build_corpus.py
 
-import gzip, json, random, re, hashlib, os, sys
+import gzip, json, random, re, hashlib, os
+from pathlib import Path
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 RAW = os.path.join(ROOT, 'data', 'v2', 'raw')
@@ -34,12 +35,12 @@ def qa(q, a):
 docs = {}
 
 # 1. Seed v0.1's public-domain canon (Project Gutenberg), split into paragraphs groups.
-canon = clean(open(os.path.join(ROOT, 'data', 'corpus.txt'), encoding='utf-8').read())
+canon = clean(Path(os.path.join(ROOT, 'data', 'corpus.txt')).read_text(encoding='utf-8'))
 paras = [p for p in canon.split('\n\n') if len(p) > 40]
 docs['gutenberg'] = ['\n\n'.join(paras[i:i + 8]) for i in range(0, len(paras), 8)]
 
 # 2. TinyStories (CDLA-Sharing-1.0). The download is a prefix; drop the last, cut-off story.
-ts = open(os.path.join(RAW, 'tinystories.txt'), encoding='utf-8', errors='ignore').read()
+ts = Path(os.path.join(RAW, 'tinystories.txt')).read_text(encoding='utf-8', errors='ignore')
 stories = [clean(s) for s in ts.split('<|endoftext|>')][:-1]
 docs['tinystories'] = [s for s in stories if len(s) > 80]
 
@@ -63,12 +64,13 @@ docs['oasst1'] = oa
 
 # 5. Databricks Dolly 15k (CC BY-SA 3.0): items without a reading passage.
 dl = []
-for line in open(os.path.join(RAW, 'dolly.jsonl'), encoding='utf-8'):
-    r = json.loads(line)
-    if r.get('context'):
-        continue
-    d = qa(r['instruction'], r['response'])
-    if d: dl.append(d)
+with open(os.path.join(RAW, 'dolly.jsonl'), encoding='utf-8') as src:
+    for line in src:
+        r = json.loads(line)
+        if r.get('context'):
+            continue
+        d = qa(r['instruction'], r['response'])
+        if d: dl.append(d)
 docs['dolly'] = dl
 
 # Repeat the small sources so they matter next to TinyStories.
@@ -98,6 +100,5 @@ valtxt = '\n\n'.join(val) + '\n'
 with open(os.path.join(OUT, 'corpus.txt'), 'w', encoding='utf-8', newline='\n') as f: f.write(corpus)
 with open(os.path.join(OUT, 'val.txt'), 'w', encoding='utf-8', newline='\n') as f: f.write(valtxt)
 sha = hashlib.sha256(corpus.encode('utf-8')).hexdigest()
-json.dump({'sha256': sha, 'valSha256': hashlib.sha256(valtxt.encode('utf-8')).hexdigest(), 'sources': stats},
-          open(os.path.join(OUT, 'sources.json'), 'w'), indent=1)
+Path(os.path.join(OUT, 'sources.json')).write_text(json.dumps({'sha256': sha, 'valSha256': hashlib.sha256(valtxt.encode('utf-8')).hexdigest(), 'sources': stats}, indent=1))
 print(f'corpus {len(corpus) / 1e6:.1f} M chars, val {len(valtxt) / 1e6:.1f} M chars, sha256 {sha}')

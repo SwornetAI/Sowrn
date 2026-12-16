@@ -39,12 +39,6 @@ async function copy(text, what) {
   try { await navigator.clipboard.writeText(text); toast(`${what} copied`); } catch { toast('Copy failed. Select it by hand.'); }
 }
 
-// Small deterministic random, so the same input always draws the same shape.
-function rng(seed) {
-  let s = (seed * 2654435761) >>> 0 || 1;
-  return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
-}
-
 // ================= SWORN-01: the handheld =================
 // A 160x120 LCD drawn at its real resolution and scaled up with hard pixels.
 // It checks the 16 weight blocks, hatches when all of them match, and then

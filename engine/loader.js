@@ -48,11 +48,16 @@ export async function loadModel(source, manifestPath, onProgress = () => {}) {
   return { manifest, modelId, tokenizer, params, model: new Model(manifest.config, params) };
 }
 
+// Paths come from the manifest: plain relative names only, so a manifest can
+// never point a fetch outside `root`.
+const SAFE_PATH = /^(?!.*\.\.)[A-Za-z0-9._/-]+$/;
+
 export function httpSource(root) {
   return {
     // A dropped connection or a 5xx is retried a few times; the bytes are
     // hash-checked afterwards anyway, so a retry can never slip in bad data.
     async get(path) {
+      if (!SAFE_PATH.test(path) || path.startsWith('/')) throw new Error(`refusing path ${JSON.stringify(path)}`);
       for (let attempt = 1; ; attempt++) {
         let res;
         try {

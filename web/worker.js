@@ -16,7 +16,8 @@ const yieldNow = () => new Promise((r) => setTimeout(r, 0));
 // Jobs run one at a time: a replay or a second question waits for the answer
 // in progress, because they share the model's KV cache. Stop acts at once.
 let queue = Promise.resolve();
-self.onmessage = ({ data: msg }) => {
+self.onmessage = ({ origin, data: msg }) => {
+  if (origin && origin !== self.location.origin) return;
   if (msg.type === 'stop') { stopFlag = true; return; }
   queue = queue.then(() => handle(msg));
 };

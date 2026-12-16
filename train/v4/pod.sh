@@ -5,7 +5,7 @@
 # source records next to them.
 set -e
 cd /workspace/seed/proj
-pip install -q "pyarrow<16" "numpy<2" 2>&1 | tail -1 || true
+pip install -q --require-hashes -r train/requirements-pod.txt
 mkdir -p data/v4
 python train/v4/fineweb.py > data/v4/fineweb.log 2>&1 &
 WEB=$!

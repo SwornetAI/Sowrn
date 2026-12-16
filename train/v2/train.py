@@ -12,6 +12,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from pathlib import Path
 
 CFG = dict(vocab=4096, dim=320, layers=7, heads=5, ffn=864, ctx=512, ropeTheta=10000, eps=1e-5)
 
@@ -188,7 +189,6 @@ def main():
                             lr=a.lr, betas=(0.9, 0.95), eps=1e-8, fused=(dev == 'cuda'))
     cos, sin = rope_tables(CFG, dev)
     it = batches(tokens, B, T, torch.Generator().manual_seed(42))
-    log = open(os.path.join(a.out, 'train-log.jsonl'), 'a')
     t0 = time.time()
     for step in range(1, steps + 1):
         lr = a.lr * (step / warm if step <= warm else 0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * (step - warm) / (steps - warm))))
@@ -209,14 +209,14 @@ def main():
             if step % 1000 == 0 or step == steps:
                 for name, v in vals.items():
                     rec['val' if name == 'val' else f'val_{name}'] = round(evaluate(model, v, cos, sin, dev, T), 4)
-            log.write(json.dumps(rec) + '\n'); log.flush()
+            with open(os.path.join(a.out, 'train-log.jsonl'), 'a') as log:
+                log.write(json.dumps(rec) + '\n')
             print(rec, flush=True)
         if step % a.save_every == 0 or step == steps:
             flat = model.flat()
             flat.tofile(os.path.join(a.out, f'params-{step}.bin'))
-            json.dump({'step': step, 'cfg': CFG, 'params': int(flat.size),
-                       'paramsSha256': hashlib.sha256(flat.tobytes()).hexdigest()},
-                      open(os.path.join(a.out, 'latest.json'), 'w'))
+            Path(os.path.join(a.out, 'latest.json')).write_text(json.dumps({'step': step, 'cfg': CFG, 'params': int(flat.size),
+                       'paramsSha256': hashlib.sha256(flat.tobytes()).hexdigest()}))
 
 
 if __name__ == '__main__':

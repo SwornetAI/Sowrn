@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'train', 'v2'))
 from bpe import Enc  # noqa: E402
+from pathlib import Path
 
 V2 = os.path.join(ROOT, 'data', 'v2')
 V3 = os.path.join(ROOT, 'data', 'v3')
@@ -27,7 +28,7 @@ WIKI_REPEAT = int(os.environ.get('WIKI_REPEAT', 3))
 REPLAY_TOKENS = int(os.environ.get('REPLAY_TOKENS', 24_000_000))
 random.seed(42)
 
-enc = Enc(json.load(open(os.path.join(BASE, 'tokenizer.json')))['merges'])
+enc = Enc(json.loads(Path(os.path.join(BASE, 'tokenizer.json')).read_text())['merges'])
 
 
 def qa(q, a):
@@ -59,8 +60,8 @@ def paraphrases(topic):
 
 # 1. Q&A: the crypto set and the round 2 extras (missed topics, general basics).
 #    Every way of asking, plus generated rewordings, is paired with every answer.
-data = json.load(open(os.path.join(V3, 'crypto-qa.json'), encoding='utf-8'))
-extra = json.load(open(os.path.join(V3, 'extra-qa.json'), encoding='utf-8'))
+data = json.loads(Path(os.path.join(V3, 'crypto-qa.json')).read_text(encoding='utf-8'))
+extra = json.loads(Path(os.path.join(V3, 'extra-qa.json')).read_text(encoding='utf-8'))
 topics = data['topics'] + extra['topics']
 pairs, n_para = [], 0
 for t in topics:
@@ -75,12 +76,13 @@ print('qa pairs', len(pairs), 'topics', len(topics), 'generated rewordings', n_p
 
 # 2. Wikipedia: articles cut into groups of paragraphs, like v0.2's book data.
 wiki_docs, wiki_meta = [], []
-for line in open(os.path.join(V3, 'raw', 'wiki.jsonl'), encoding='utf-8'):
-    o = json.loads(line)
-    paras = [p.strip() for p in o['text'].split('\n\n') if len(p.strip()) > 40]
-    for i in range(0, len(paras), 6):
-        wiki_docs.append('\n\n'.join(paras[i:i + 6]))
-    wiki_meta.append({'title': o['title'], 'url': o['url'], 'revid': o['revid'], 'chars': o['chars']})
+with open(os.path.join(V3, 'raw', 'wiki.jsonl'), encoding='utf-8') as src:
+    for line in src:
+        o = json.loads(line)
+        paras = [p.strip() for p in o['text'].split('\n\n') if len(p.strip()) > 40]
+        for i in range(0, len(paras), 6):
+            wiki_docs.append('\n\n'.join(paras[i:i + 6]))
+        wiki_meta.append({'title': o['title'], 'url': o['url'], 'revid': o['revid'], 'chars': o['chars']})
 print('wiki articles', len(wiki_meta), 'docs', len(wiki_docs))
 
 # 3. Encode each distinct document once (with its blank-line separator), then
@@ -113,8 +115,8 @@ tokens.tofile(os.path.join(OUT, 'tokens.bin'))
 val_text = '\n\n'.join(qa(t['q'][0], t['a'][0]) for t in topics) + '\n\n'
 np.array(enc.encode(val_text), dtype='<u2').tofile(os.path.join(OUT, 'val-crypto.bin'))
 
-sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-json.dump({
+sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+Path(os.path.join(OUT, 'sources.json')).write_text(json.dumps({
     'tokens': len(tokens), 'tokensSha256': sha(os.path.join(OUT, 'tokens.bin')),
     'parent': {'version': PARENT, 'tokensSha256': sha(os.path.join(BASE, 'tokens.bin'))},
     'mix': {'qaPairs': len(pairs), 'rewordings': n_para, 'qaRepeat': QA_REPEAT, 'wikiDocs': len(wiki_docs), 'wikiRepeat': WIKI_REPEAT,
@@ -125,5 +127,5 @@ json.dump({
         'wikipedia': {'licence': 'CC BY-SA 4.0 (English Wikipedia, plain-text extracts)', 'articles': wiki_meta},
         'replay': {'licence': 'as recorded in data/v2/sources.json'},
     },
-}, open(os.path.join(OUT, 'sources.json'), 'w'), indent=1)
+}, indent=1))
 print('total tokens', len(tokens))

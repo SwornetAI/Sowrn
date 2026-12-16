@@ -13,13 +13,14 @@
 # Output: data/v4/instruct.txt, data/v4/instruct.bin (v4 tokenizer),
 #         data/v4/instruct.json (sources, licences, sha256, counts).
 # Env: MAX_ANSWER (500 chars), MAX_QUESTION (400 chars).
-import glob, gzip, hashlib, json, os, re, sys, urllib.request
+import gzip, hashlib, json, os, re, sys, urllib.request
 from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'train', 'v2'))
 from bpe import parts_of, _init, _work  # noqa: E402
+from pathlib import Path
 
 V4 = os.path.join(ROOT, 'data', 'v4')
 RAW = os.path.join(V4, 'raw-instruct')
@@ -104,12 +105,12 @@ def main():
     text = '\n\n'.join(d for docs in groups.values() for d in docs) + '\n\n'
     with open(os.path.join(V4, 'instruct.txt'), 'w', encoding='utf-8') as f:
         f.write(text)
-    merges = json.load(open(os.path.join(V4, 'tokenizer.json')))['merges']
+    merges = json.loads(Path(os.path.join(V4, 'tokenizer.json')).read_text())['merges']
     n = 0
     with Pool(os.cpu_count(), initializer=_init, initargs=(merges,)) as pool, open(os.path.join(V4, 'instruct.bin'), 'wb') as f:
         for b in pool.imap(_work, parts_of(text, 512), chunksize=1):
             f.write(b); n += len(b) // 2
-    json.dump({
+    Path(os.path.join(V4, 'instruct.json')).write_text(json.dumps({
         'counts': {k: len(v) for k, v in groups.items()}, 'tokens': n,
         'maxAnswerChars': MAX_A, 'maxQuestionChars': MAX_Q,
         'sources': {
@@ -117,7 +118,7 @@ def main():
             'oasst2': {'dataset': 'OpenAssistant/oasst2', **oa_file, 'licence': 'Apache-2.0 (OpenAssistant/oasst2)'},
         },
         'sha256': hashlib.sha256(text.encode('utf-8')).hexdigest(),
-    }, open(os.path.join(V4, 'instruct.json'), 'w'), indent=1)
+    }, indent=1))
     print({k: len(v) for k, v in groups.items()}, 'tokens', n, flush=True)
 
 

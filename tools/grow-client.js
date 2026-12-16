@@ -8,7 +8,6 @@
 // across runs. Stop with Ctrl+C; a half-done piece is leased again later.
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import { randomBytes, createHash } from 'node:crypto';
 import { cpus } from 'node:os';
 import { computeGradient } from '../engine/grow-compute.js';
@@ -17,7 +16,7 @@ if (isMainThread) {
   const threads = Number(process.argv[2] || Math.max(1, cpus().length - 2));
   const server = (process.argv[3] || 'http://localhost:8080').replace(/\/$/, '');
   const file = 'data/grow/client-sessions.json';
-  const sessions = existsSync(file) ? JSON.parse(await readFile(file, 'utf8')) : [];
+  const sessions = await readFile(file, 'utf8').then(JSON.parse, () => []);
   while (sessions.length < threads) sessions.push(randomBytes(16).toString('hex'));
   await mkdir('data/grow', { recursive: true });
   await writeFile(file, JSON.stringify(sessions));

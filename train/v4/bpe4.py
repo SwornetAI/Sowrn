@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'train', 'v2'))
 from bpe import learn, parts_of, _init, _work  # noqa: E402
+from pathlib import Path
 
 V2 = os.path.join(ROOT, 'data', 'v2')
 V3 = os.path.join(ROOT, 'data', 'v3')
@@ -27,7 +28,7 @@ BLOCK = 256_000_000  # characters per streamed block
 def qa_text():
     out = []
     for name in ('crypto-qa.json', 'extra-qa.json'):
-        for t in json.load(open(os.path.join(V3, name), encoding='utf-8'))['topics']:
+        for t in json.loads(Path(os.path.join(V3, name)).read_text(encoding='utf-8'))['topics']:
             for q in t['q']:
                 for a in t['a']:
                     out.append(f'Question: {q}\nAnswer: {a}')
@@ -92,19 +93,18 @@ def main():
     if sys.argv[1:] != ['encode']:
         t0 = time.time()
         merges = learn(sample(), VOCAB - 256)
-        json.dump({'version': 1, 'merges': merges}, open(tok, 'w'), separators=(',', ':'))
+        Path(tok).write_text(json.dumps({'version': 1, 'merges': merges}, separators=(',', ':')))
         print(f'learned {len(merges)} merges in {time.time() - t0:.0f}s', flush=True)
-    merges = json.load(open(tok))['merges']
+    merges = json.loads(Path(tok).read_text())['merges']
     with Pool(os.cpu_count(), initializer=_init, initargs=(merges,)) as pool:
         counts = {
             'val.bin': encode([os.path.join(V2, 'val.txt')], os.path.join(V4, 'val.bin'), pool),
             'val-web.bin': encode([os.path.join(V4, 'val-web.txt')], os.path.join(V4, 'val-web.bin'), pool),
             'tokens.bin': encode(sorted(glob.glob(os.path.join(V4, 'fineweb-*.txt'))) + [os.path.join(V2, 'corpus.txt')], os.path.join(V4, 'tokens.bin'), pool),
         }
-    json.dump({'vocab': VOCAB, 'tokenizerSha256': sha(tok), 'counts': counts,
+    Path(os.path.join(V4, 'tokens.json')).write_text(json.dumps({'vocab': VOCAB, 'tokenizerSha256': sha(tok), 'counts': counts,
                'tokensSha256': sha(os.path.join(V4, 'tokens.bin')),
-               'parts': ['data/v4/fineweb-*.txt (FineWeb-Edu, ODC-By 1.0, see data/v4/fineweb.json)', 'data/v2/corpus.txt (see data/v2/sources.json)']},
-              open(os.path.join(V4, 'tokens.json'), 'w'), indent=1)
+               'parts': ['data/v4/fineweb-*.txt (FineWeb-Edu, ODC-By 1.0, see data/v4/fineweb.json)', 'data/v2/corpus.txt (see data/v2/sources.json)']}, indent=1))
 
 
 if __name__ == '__main__':

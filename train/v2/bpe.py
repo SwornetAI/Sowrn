@@ -11,6 +11,7 @@
 import heapq, json, os, re, sys, time
 from collections import Counter
 from multiprocessing import Pool
+from pathlib import Path
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 D = os.path.join(ROOT, 'data', 'v2')
@@ -140,7 +141,7 @@ def parts_of(text, n):
 
 
 def encode_file(name, merges, out):
-    text = open(os.path.join(D, name), encoding='utf-8').read()
+    text = Path(os.path.join(D, name)).read_text(encoding='utf-8')
     parts = parts_of(text, 400)
     t0 = time.time()
     with Pool(os.cpu_count(), initializer=_init, initargs=(merges,)) as pool, open(os.path.join(D, out), 'wb') as f:
@@ -155,8 +156,8 @@ if __name__ == '__main__':
         with open(os.path.join(D, 'corpus.txt'), encoding='utf-8') as f:
             sample = f.read(SAMPLE)
         merges = learn(sample, VOCAB - 256)
-        json.dump({'version': 1, 'merges': merges}, open(os.path.join(D, 'tokenizer.json'), 'w'), separators=(',', ':'))
+        Path(os.path.join(D, 'tokenizer.json')).write_text(json.dumps({'version': 1, 'merges': merges}, separators=(',', ':')))
         print(f'learned {len(merges)} merges')
-    merges = json.load(open(os.path.join(D, 'tokenizer.json')))['merges']
+    merges = json.loads(Path(os.path.join(D, 'tokenizer.json')).read_text())['merges']
     encode_file('val.txt', merges, 'val.bin')
     encode_file('corpus.txt', merges, 'tokens.bin')

@@ -4,6 +4,7 @@
 import json, sys, torch
 sys.path.insert(0, '.')
 from train import Seed, CFG, rope_tables
+from pathlib import Path
 torch.manual_seed(42)
 m = Seed(CFG).float().eval()
 with torch.no_grad():
@@ -15,5 +16,5 @@ ids = [(i * 37 + 11) % CFG['vocab'] for i in range(40)]
 cos, sin = rope_tables(CFG, 'cpu')
 with torch.no_grad():
     lg = m(torch.tensor([ids]), cos, sin)[0]
-json.dump({'ids': ids, 'logits': [lg[t].tolist()[:64] for t in (0, 1, 17, 39)], 'at': [0, 1, 17, 39]}, open('parity.json', 'w'))
+Path('parity.json').write_text(json.dumps({'ids': ids, 'logits': [lg[t].tolist()[:64] for t in (0, 1, 17, 39)], 'at': [0, 1, 17, 39]}))
 print('ok', sum(p.numel() for p in m.parameters()))

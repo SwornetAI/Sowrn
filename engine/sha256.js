@@ -22,8 +22,8 @@ function sha256Bytes(input) {
   const len = bytes.length;
   const padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
   padded.set(bytes);
-  padded[len] = 0x80;
   const view = new DataView(padded.buffer);
+  view.setUint8(len, 0x80);
   const bits = len * 8;
   view.setUint32(padded.length - 8, Math.floor(bits / 4294967296));
   view.setUint32(padded.length - 4, bits >>> 0);

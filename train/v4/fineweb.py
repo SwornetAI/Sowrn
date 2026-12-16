@@ -7,8 +7,9 @@
 #         shard, never trained on), data/v4/fineweb.json (shards, sha256 of
 #         each, counts, licence).
 # Env: SHARDS (default 6), VAL_DOCS (default 3000).
-import hashlib, json, os, re, sys, urllib.request
+import hashlib, json, os, re, urllib.request
 from multiprocessing import Pool
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'data', 'v4')
@@ -66,11 +67,10 @@ def main():
     jobs = [(n, p, n == len(files) - 1) for n, p in enumerate(files)]
     with Pool(len(jobs)) as pool:
         shards = pool.map(shard, jobs)
-    json.dump({'dataset': REPO, 'subset': PREFIX, 'licence': 'ODC-By 1.0 (HuggingFaceFW/fineweb-edu)',
+    Path(os.path.join(OUT, 'fineweb.json')).write_text(json.dumps({'dataset': REPO, 'subset': PREFIX, 'licence': 'ODC-By 1.0 (HuggingFaceFW/fineweb-edu)',
                'shards': shards, 'documents': sum(s['documents'] for s in shards),
-               'chars': sum(s['chars'] for s in shards), 'valDocuments': VAL_DOCS},
-              open(os.path.join(OUT, 'fineweb.json'), 'w'), indent=1)
+               'chars': sum(s['chars'] for s in shards), 'valDocuments': VAL_DOCS}, indent=1))
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    main()

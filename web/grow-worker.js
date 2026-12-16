@@ -55,7 +55,8 @@ async function loop() {
   say({ type: 'stopped' });
 }
 
-self.onmessage = ({ data: m }) => {
+self.onmessage = ({ origin, data: m }) => {
+  if (origin && origin !== self.location.origin) return;
   // Start while the old loop is still inside an await resumes it instead of starting a second one.
   if (m.type === 'start') { session = m.session; running = true; if (!looping) { looping = true; loop(); } }
   else if (m.type === 'stop') running = false;

@@ -13,6 +13,6 @@ curl -sSfL -r 0-734003199 -o tinystories.txt $HF/roneneldan/TinyStories/resolve/
 wait
 ls -l
 cd /workspace/seed/proj
-pip install -q "pyarrow<16" 2>&1 | tail -1 || true
+pip install -q --require-hashes -r train/requirements-pod.txt
 python train/v2/build_corpus.py
 python -c "import json;print(json.load(open('data/v2/sources.json'))['sha256'])"

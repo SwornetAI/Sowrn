@@ -3,7 +3,6 @@
 // licence footer are stripped, as their terms ask when redistributing.
 
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
 import { sha256 } from '../engine/sha256.js';
 
 const BOOKS = [
@@ -44,13 +43,14 @@ async function main() {
   const sources = [];
   for (const [id, title] of BOOKS) {
     const file = `${RAW}/${id}.txt`;
-    if (!existsSync(file)) {
+    let raw = await readFile(file, 'utf8').catch(() => null);
+    if (raw === null) {
       const url = `https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt`;
       const res = await fetch(url, { headers: { 'User-Agent': 'seed-corpus-fetch/0.1' } });
       if (!res.ok) { console.error(`skip ${id}: HTTP ${res.status}`); continue; }
-      await writeFile(file, await res.text());
+      raw = await res.text();
+      await writeFile(file, raw);
     }
-    const raw = await readFile(file, 'utf8');
     const head = (raw.match(/Title: ([^\r\n]+)/) || [])[1] || '?';
     const body = strip(raw);
     parts.push(body);
