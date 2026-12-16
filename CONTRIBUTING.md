@@ -4,7 +4,7 @@ Bug reports, fixes and ideas are welcome.
 
 ## Reporting
 
-- **Bugs and feature requests:** open an issue at https://github.com/SwornetAI/Sworn/issues. Say what you did, what you expected and what happened. Include the browser or Node version and, for a wrong answer, the receipt.
+- **Bugs and feature requests:** open an issue at https://github.com/SwornetAI/Sowrn/issues. Say what you did, what you expected and what happened. Include the browser or Node version and, for a wrong answer, the receipt.
 - **Security problems:** do not open a public issue. Follow [SECURITY.md](SECURITY.md).
 
 We aim to answer new issues within a week.

@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Report it privately through GitHub: [open a draft security advisory](https://github.com/SwornetAI/Sworn/security/advisories/new), or open the repository's **Security** tab and choose **Report a vulnerability**. Please do not open a public issue.
+Report it privately through GitHub: [open a draft security advisory](https://github.com/SwornetAI/Sowrn/security/advisories/new), or open the repository's **Security** tab and choose **Report a vulnerability**. Please do not open a public issue.
 
 Include what you found, how to reproduce it, and what an attacker could do with it. We reply within 72 hours and tell you when a fix ships.
 

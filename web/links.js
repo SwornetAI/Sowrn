@@ -3,5 +3,5 @@
 export const LINKS = {
   x: 'https://x.com/swornetAI',
   telegram: '',
-  github: 'https://github.com/SwornetAI/Sworn',
+  github: 'https://github.com/SwornetAI/Sowrn',
 };
