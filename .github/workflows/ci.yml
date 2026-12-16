@@ -29,3 +29,25 @@ jobs:
       - run: npm test
       - name: Release files match their manifests
         run: node tools/check-releases.mjs
+      - name: Browser bundle matches its sources
+        run: |
+          node tools/build-vendor.mjs
+          git diff --exit-code web/vendor
+
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: contracts/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npx hardhat test solidity

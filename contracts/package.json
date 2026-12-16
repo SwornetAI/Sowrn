@@ -1,5 +1,5 @@
 {
-  "name": "seed-contracts",
+  "name": "swornet-contracts",
   "private": true,
   "type": "module",
   "scripts": {
