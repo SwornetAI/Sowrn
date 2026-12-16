@@ -29,7 +29,7 @@ async function handle(msg) {
       let registry = null;
       if (msg.source === 'chain') {
         const c = msg.chain;
-        const src = chainSource({ rpc: c.rpc, archive: c.contracts.SeedArchive, modelId: c.latest, ...c.models[c.latest] });
+        const src = chainSource({ rpc: c.rpc, archive: c.contracts.SeedArchive, modelId: c.latest, publisher: c.publisher, ...c.models[c.latest] });
         loaded = await loadModel(src, src.manifestPath, progress);
         if (loaded.modelId !== c.latest) throw new Error('chain model id mismatch');
         registry = await registryStatus({ rpc: c.rpc, registry: c.contracts.SeedRegistry, modelId: c.latest }).catch(() => null);

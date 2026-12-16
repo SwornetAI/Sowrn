@@ -27,7 +27,7 @@ Holder contracts (not deployed yet):
 
 Deployed contracts (immutable):
 
-- **SeedArchive** lets anyone publish a piece under any manifest id. Readers never trust a piece for being there: `engine/chain.js` and `web/verify.mjs` pick pieces by their sha256 and check the manifest against the model id. A manifest or tokenizer over the 128 KiB piece limit is stored gzipped; for those, readers inflate at most the 32 earliest other pieces at that index, each capped at 4 MiB. Someone who published 32 or more junk pieces there before the real one could stop a chain-only load, but could not change what loads.
+- **SeedArchive** lets anyone publish a piece under any manifest id. Readers never trust a piece for being there: `engine/chain.js` and `web/verify.mjs` pick pieces by their sha256 and check the manifest against the model id. A manifest or tokenizer over the 128 KiB piece limit is stored gzipped; readers inflate only pieces sent by the registry's publisher, capped at 4 MiB, and check the sha256 of the result.
 - **SeedRegistry** has one publisher key, fixed at deploy. If it leaked, fake versions could be added and the key cannot be rotated. Check model ids against the releases table in the README.
 - **ReceiptAnchor** only proves that a hash was published at a time. To check a receipt, recompute its commitment from the receipt itself, as the Verify view does. `provenAt` does not separate leaves from inner nodes, so it is not used for batched receipts.
 

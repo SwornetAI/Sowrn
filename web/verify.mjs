@@ -33,7 +33,6 @@ const SEL = { count: '0x06661abd', get: '0x9507d39a', publisher: '0x8c72c54e' };
 const PIECE_MANIFEST = 0xffffffff;
 const PIECE_TOKENIZER = 0xfffffffe;
 const LOG_SPAN = 9_000_000;
-const PACKED_TRIES = 32;
 const INFLATE_LIMIT = 4 << 20;
 
 const args = process.argv.slice(2);
@@ -115,7 +114,7 @@ async function scan(id) {
  * The archive is permissionless: anyone can publish a piece under any id.
  * Only a piece whose bytes hash to the expected value is accepted.
  */
-async function pick(found, id, index, want) {
+async function pick(found, id, index, want, publisher) {
   for (const c of found.get(index) || []) {
     if (c.sha !== want) continue;
     const tx = await rpc('eth_getTransactionByHash', [c.tx]);
@@ -125,13 +124,14 @@ async function pick(found, id, index, want) {
     if (sha256(p.data) === want) return { data: p.data, tx: c.tx, block: c.block };
   }
   // A manifest or tokenizer over the archive's 128 KiB piece limit is stored
-  // gzipped, so its on-chain hash is the hash of the gzip bytes. Try the
-  // earliest few other pieces and accept one that inflates to `want`.
-  if (index === PIECE_MANIFEST || index === PIECE_TOKENIZER) {
-    for (const c of (found.get(index) || []).filter((x) => x.sha !== want).slice(0, PACKED_TRIES)) {
+  // gzipped, so its on-chain hash is the hash of the gzip bytes. Only pieces
+  // the registry's publisher sent are inflated; one must inflate to `want`.
+  if (publisher && (index === PIECE_MANIFEST || index === PIECE_TOKENIZER)) {
+    for (const c of (found.get(index) || []).filter((x) => x.sha !== want)) {
       const tx = await rpc('eth_getTransactionByHash', [c.tx]);
-      const p = tx && decodePublish(tx.input);
-      if (!p || p.manifest !== id || p.index !== index || strip(tx.to || '') !== strip(ARCHIVE)) continue;
+      if (!tx || strip(tx.from || '') !== strip(publisher) || strip(tx.to || '') !== strip(ARCHIVE)) continue;
+      const p = decodePublish(tx.input);
+      if (!p || p.manifest !== id || p.index !== index) continue;
       if (p.data[0] !== 0x1f || p.data[1] !== 0x8b) continue;
       let raw;
       try {
@@ -178,11 +178,11 @@ async function main() {
 
   const t0 = Date.now();
   const found = await scan(id);
-  const man = await pick(found, id, PIECE_MANIFEST, id);
+  const man = await pick(found, id, PIECE_MANIFEST, id, publisher);
   const manifest = JSON.parse(man.data.toString('utf8'));
   console.log(`manifest   ${manifest.name || 'swornet'} ${manifest.version}  sha256 ok${man.packed ? ' (gzip)' : ''}  tx ${man.tx}`);
 
-  const tok = await pick(found, id, PIECE_TOKENIZER, manifest.tokenizer.sha256);
+  const tok = await pick(found, id, PIECE_TOKENIZER, manifest.tokenizer.sha256, publisher);
   console.log(`tokenizer  ${manifest.tokenizer.path}  ${tok.data.length} B  sha256 ok${tok.packed ? ' (gzip)' : ''}`);
 
   const chunks = manifest.weights.chunks;

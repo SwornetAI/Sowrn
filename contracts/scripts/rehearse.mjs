@@ -61,7 +61,7 @@ const call = async (sel, args = '') => req('eth_call', [{ to: registry, data: `$
 const registered = await call(C.SeedRegistry.selectors.isRegistered, entry.id);
 const pub = await call(C.SeedRegistry.selectors.publisher);
 const latest = Number(BigInt(await req('eth_blockNumber')));
-const src = chainSource({ rpc: req, archive, modelId: entry.id, fromBlock: 0, toBlock: latest });
+const src = chainSource({ rpc: req, archive, modelId: entry.id, fromBlock: 0, toBlock: latest, publisher: from });
 const loaded = await loadModel(src, src.manifestPath);
 const packed = files.filter((f) => f.packed).length;
 console.log(`\npieces verified from calldata: ${ok}/${files.length} (${packed} gzipped)`);

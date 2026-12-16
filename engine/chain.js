@@ -13,7 +13,6 @@ export const PIECE_TOKENIZER = 0xfffffffe;
 const PUBLISH = '9ca02b41'; // publish(bytes32,uint32,bytes)
 const PIECE_PUBLISHED = '0x691dee70c514641f9aae203f9bd20e979e57b8f1c9eb03589add97ec623f520e';
 const MAX_LOG_SPAN = 9_000_000;
-const PACKED_TRIES = 32;
 const INFLATE_LIMIT = 4 << 20;
 
 const strip = (h) => strip0x(h).toLowerCase();
@@ -81,12 +80,14 @@ export function decodePublish(input) {
 
 /**
  * A loader source backed by chain. `model` is { fromBlock, toBlock } from
- * dist/chain.json. Path names match the manifest: 'manifest.json', the
- * tokenizer path and the chunk paths.
+ * dist/chain.json; `publisher` is the registry's publisher, needed only for a
+ * gzipped manifest or tokenizer. Path names match the manifest:
+ * 'manifest.json', the tokenizer path and the chunk paths.
  */
-export function chainSource({ rpc, archive, modelId, fromBlock, toBlock }) {
+export function chainSource({ rpc, archive, modelId, fromBlock, toBlock, publisher }) {
   const call = typeof rpc === 'function' ? rpc : rpcClient(rpc);
   const id = strip(modelId);
+  const from = publisher ? strip(publisher) : null;
   let candidates = null;
   let manifest = null;
 
@@ -109,9 +110,10 @@ export function chainSource({ rpc, archive, modelId, fromBlock, toBlock }) {
     return found;
   }
 
-  async function fetchPiece(c, index) {
+  async function fetchPiece(c, index, sender) {
     const tx = await call('eth_getTransactionByHash', [c.tx]);
-    const p = tx && decodePublish(tx.input);
+    if (!tx || (sender && strip(tx.from || '') !== sender)) return null;
+    const p = decodePublish(tx.input);
     return p && p.manifest === id && p.index === index ? p.data : null;
   }
 
@@ -123,11 +125,11 @@ export function chainSource({ rpc, archive, modelId, fromBlock, toBlock }) {
       if (data && sha256(data) === wantSha) return data;
     }
     // A manifest or tokenizer over the archive's 128 KiB piece limit is stored
-    // gzipped. Its on-chain hash is then the hash of the gzip bytes, so try
-    // the earliest few other pieces and accept one that inflates to wantSha.
-    if (index === PIECE_MANIFEST || index === PIECE_TOKENIZER) {
-      for (const c of list.filter((x) => x.sha !== wantSha).slice(0, PACKED_TRIES)) {
-        const data = await fetchPiece(c, index);
+    // gzipped, so its on-chain hash is the hash of the gzip bytes. Only pieces
+    // the publisher sent are inflated; one must inflate to wantSha.
+    if (from && (index === PIECE_MANIFEST || index === PIECE_TOKENIZER)) {
+      for (const c of list.filter((x) => x.sha !== wantSha)) {
+        const data = await fetchPiece(c, index, from);
         if (!data || data[0] !== 0x1f || data[1] !== 0x8b) continue;
         const raw = await gunzip(data, INFLATE_LIMIT).catch(() => null);
         if (raw && sha256(raw) === wantSha) return raw;

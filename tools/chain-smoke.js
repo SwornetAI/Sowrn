@@ -8,7 +8,7 @@ import { generate, DEFAULT_SAMPLING } from '../engine/model.js';
 const cfg = JSON.parse(await readFile(new URL('../dist/chain.json', import.meta.url), 'utf8'));
 const m = cfg.models[cfg.latest];
 const t0 = Date.now();
-const src = chainSource({ rpc: cfg.rpc, archive: cfg.contracts.SeedArchive, modelId: cfg.latest, ...m });
+const src = chainSource({ rpc: cfg.rpc, archive: cfg.contracts.SeedArchive, modelId: cfg.latest, publisher: cfg.publisher, ...m });
 const loaded = await loadModel(src, src.manifestPath);
 console.log(`loaded from chain ${cfg.chainId} in ${Date.now() - t0}ms, id ${loaded.modelId.slice(0, 16)} (expected ${cfg.latest.slice(0, 16)})`);
 if (loaded.modelId !== cfg.latest) throw new Error('model id mismatch');

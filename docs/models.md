@@ -24,7 +24,7 @@ v0.2 trained further on crypto Q&A and Wikipedia; same size and tokenizer. Archi
 
 ## v1.0 (about 100M parameters)
 
-A new model trained from scratch: 97.5M parameters, a 16,384-token vocabulary, 5.15B pretraining tokens (FineWeb-Edu plus the v2 corpus), then a fine-tune on the crypto Q&A and about 34,000 openly licensed instruction pairs. The release is about 98 MB in 1,496 pieces. Its manifest (186 KB) and tokenizer (171 KB) are over SeedArchive's 128 KiB piece limit, so they go on chain gzipped (about 65 KB each); the site's chain reader and `web/verify.mjs` inflate them, capped at 4 MiB, and check the sha256 of the result. It is not archived on chain yet, so the site loads it from this server and says so. Server-side generation (paid API, Arena) runs in a worker thread, `tools/seed-runner.js`, with a short queue and a time limit. Steps and results: `train/v4/README.md`.
+A new model trained from scratch: 97.5M parameters, a 16,384-token vocabulary, 5.15B pretraining tokens (FineWeb-Edu plus the v2 corpus), then a fine-tune on the crypto Q&A and about 34,000 openly licensed instruction pairs. The release is about 98 MB in 1,496 pieces. Its manifest (186 KB) and tokenizer (171 KB) are over SeedArchive's 128 KiB piece limit, so they go on chain gzipped (about 65 KB each); the site's chain reader and `web/verify.mjs` inflate only pieces the registry's publisher sent, capped at 4 MiB, and check the sha256 of the result. It is not archived on chain yet, so the site loads it from this server and says so. Server-side generation (paid API, Arena) runs in a worker thread, `tools/seed-runner.js`, with a short queue and a time limit. Steps and results: `train/v4/README.md`.
 
 ## The arithmetic contract
 
