@@ -307,5 +307,10 @@ export class Grow {
     };
   }
 
-  close() { return this.worker?.terminate(); }
+  /** Stop the checker after any step being applied and any save in flight. */
+  async close() {
+    await this.applying;
+    await this.saving;
+    await this.worker?.terminate();
+  }
 }
