@@ -20,7 +20,7 @@ Site: [swornet.com](https://swornet.com) · X: [@swornetAI](https://x.com/sworne
 | v1.0 | 97.5M | `d370ab5ed508fb0662f92fc8bb061f62c1f68ff36ba76d6c2d22a546ca93ef55` | not yet |
 | v0.3 | ~10M | `9ab80d2983b55262a36884a5fd6d87abc7b936b0cb5c7daf0e6e43033269b5c9` | yes |
 | v0.2 | ~10M | `949878ea3193e07d6f2020eec544579dd93078ba5b36a55aa76c6384b8b25a00` | yes |
-| v0.1 | ~1M | `99d27acd31afdc384fcd802d77724889d98b93d5fbb95e8b565791acb12bd664` | yes, and inscribed on Bitcoin in full: manifest, weights, tokenizer (`dist/bitcoin.json`) |
+| v0.1 | ~1M | `99d27acd31afdc384fcd802d77724889d98b93d5fbb95e8b565791acb12bd664` | yes, and inscribed on Bitcoin in full: manifest, weights, tokenizer, plus [a page that runs it](https://ordinals.com/content/d3a1be55b3c42cd802af0c7414b45f9ba4035a2b11ee59baf2c0bf003d27a444i0) (`dist/bitcoin.json`) |
 
 Manifests, tokenizers and weights are in `dist/models/<version>/`. How each release was trained, with data sources, licences and evaluation: [docs/models.md](docs/models.md).
 

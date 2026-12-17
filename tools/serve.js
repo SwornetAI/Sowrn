@@ -550,6 +550,7 @@ function btcPieces() {
     { name: 'Manifest', inscription: ins.inscription },
     ...ins.weights.map((id, i) => ({ name: `Weights ${i + 1}/${ins.weights.length}`, inscription: id })),
     { name: 'Tokenizer', inscription: ins.tokenizer },
+    ...(ins.runner ? [{ name: 'Runner page', inscription: ins.runner }] : []),
   ].filter((p) => /^[0-9a-f]{64}i\d+$/.test(p.inscription || '')).map((p) => ({ ...p, txid: txOf(p.inscription) }));
 }
 async function btcStatus() {

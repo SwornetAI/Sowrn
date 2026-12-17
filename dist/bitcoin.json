@@ -20,7 +20,9 @@
         "94d96a65b7444ae73ec37469e9358a38043b6f09658dfc2bba42ef3910a44986i0"
       ],
       "tokenizer": "24553a69af1b6f207898c5df29cc01375510f823c61942f0f859e5985e1cb8aai0",
-      "weightsFormat": "JSON parts: base64 \"data\" placed at \"offset\"; joined they are the manifest weights"
+      "weightsFormat": "JSON parts: base64 \"data\" placed at \"offset\"; joined they are the manifest weights",
+      "runner": "d3a1be55b3c42cd802af0c7414b45f9ba4035a2b11ee59baf2c0bf003d27a444i0",
+      "runnerSha256": "9e2d7f4ad8d302d1b37a1bebe2ddb2482fb833de6383e8ca2b627552d1a664d2"
     }
   }
 }
