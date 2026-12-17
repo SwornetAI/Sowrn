@@ -415,7 +415,7 @@ document.addEventListener('click', (e) => {
   const pill = e.target.closest('[data-ca]');
   if (pill && token.launched) copy(token.address, 'Contract address');
   const btn = e.target.closest('[data-copy]');
-  if (btn) copy(btn.dataset.copy, 'Address');
+  if (btn) copy(btn.dataset.copy, btn.dataset.copyWhat || 'Address');
 });
 
 // ---------- explorer links and block number ----------
