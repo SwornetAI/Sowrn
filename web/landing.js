@@ -680,3 +680,31 @@ kickLcd();
   setInterval(pollFeed, 15_000);
   document.addEventListener('visibilitychange', () => { if (live()) { refresh(); readBlock(); } });
 })();
+
+// ---------- v0.1 on Bitcoin: which pieces are in a block ----------
+// Asked of this site's own server, which reads the block explorers, so the
+// browser never contacts one.
+(async () => {
+  const cells = $$('[data-btc-state]');
+  if (!cells.length) return;
+  const s = await getJSON('/api/btc-status');
+  if (!s?.pieces?.length) return;
+  const byTx = new Map(s.pieces.map((p) => [p.txid, p]));
+  let inBlock = 0;
+  for (const cell of cells) {
+    const p = byTx.get(cell.dataset.btcState);
+    if (!p || p.confirmed === null) continue;
+    if (p.confirmed) {
+      inBlock++;
+      cell.dataset.ok = '';
+      cell.textContent = `block ${fmt(p.height)}`;
+      const deep = s.tip && p.height ? s.tip - p.height + 1 : 0;
+      cell.title = [p.time ? new Date(p.time * 1000).toUTCString() : '', deep ? `${fmt(deep)} confirmations` : '', p.size ? `${fmt(p.size)} bytes` : ''].filter(Boolean).join(', ');
+    } else {
+      cell.textContent = 'waiting for a block';
+    }
+  }
+  const count = $('[data-btc-count]');
+  count.textContent = `${inBlock} of ${s.pieces.length} pieces in a Bitcoin block${s.tip ? `, tip ${fmt(s.tip)}` : ''}`;
+  count.hidden = false;
+})();

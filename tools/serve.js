@@ -526,6 +526,51 @@ async function heyBadge() {
   return heyCache.pending;
 }
 
+// The v0.1 inscriptions and whether each one is in a Bitcoin block. Fetched
+// here so visitors' browsers never contact a block explorer. A confirmed
+// transaction never changes, so it is kept; the rest are asked again.
+const BTC_APIS = ['https://mempool.space/api/', 'https://blockstream.info/api/'];
+const btcTx = new Map(); // txid -> { confirmed, height, time, size, fee }
+let btcCache = { at: 0, body: null, pending: null };
+async function btcGet(path, as = 'json') {
+  for (const base of BTC_APIS) {
+    try {
+      const r = await fetch(base + path, { signal: AbortSignal.timeout(8000), redirect: 'error' });
+      if (r.ok) return as === 'json' ? await r.json() : await r.text();
+    } catch { /* try the next explorer */ }
+  }
+  return null;
+}
+function btcPieces() {
+  const b = JSON.parse(readFileSync(join(ROOT, 'dist/bitcoin.json'), 'utf8'));
+  const ins = Object.values(b.inscriptions || {}).find((x) => x.weights?.length);
+  if (!ins) return [];
+  const txOf = (id) => String(id).replace(/i\d+$/, '');
+  return [
+    { name: 'Manifest', inscription: ins.inscription },
+    ...ins.weights.map((id, i) => ({ name: `Weights ${i + 1}/${ins.weights.length}`, inscription: id })),
+    { name: 'Tokenizer', inscription: ins.tokenizer },
+  ].filter((p) => /^[0-9a-f]{64}i\d+$/.test(p.inscription || '')).map((p) => ({ ...p, txid: txOf(p.inscription) }));
+}
+async function btcStatus() {
+  if (Date.now() - btcCache.at < 60_000 && btcCache.body) return btcCache.body;
+  btcCache.pending ||= (async () => {
+    try {
+      const pieces = btcPieces();
+      await Promise.all(pieces.map(async ({ txid }) => {
+        if (btcTx.get(txid)?.confirmed) return;
+        const t = await btcGet(`tx/${txid}`);
+        if (t?.status) btcTx.set(txid, { confirmed: Boolean(t.status.confirmed), height: t.status.block_height ?? null, time: t.status.block_time ?? null, size: t.size ?? null, fee: t.fee ?? null });
+      }));
+      const tip = Number(await btcGet('blocks/tip/height', 'text')) || null;
+      btcCache = { ...btcCache, at: Date.now(), body: { tip, pieces: pieces.map((p) => ({ ...p, ...(btcTx.get(p.txid) || { confirmed: null }) })) } };
+    } catch { /* keep the last good answer */ }
+    btcCache.pending = null;
+    return btcCache.body;
+  })();
+  return btcCache.pending;
+}
+
 // ---- server ----
 const server = createServer((req, res) => {
   route(req, res).catch((e) => {
@@ -542,6 +587,10 @@ async function route(req, res) {
   if (path === '/api/health') return json(res, 200, { ok: true, grok: Boolean(XAI_KEY), grow: Boolean(grow), x402: Boolean(x402), arena: Boolean(arena), holders: Boolean(holders) });
   if (path === '/api/token' && req.method === 'GET') return json(res, 200, await tokenInfo());
   if (path === '/api/grow/history' && req.method === 'GET') return json(res, 200, await growHistory());
+  if (path === '/api/btc-status' && req.method === 'GET') {
+    const body = await btcStatus();
+    return body ? json(res, 200, body) : json(res, 502, { error: 'Bitcoin status unavailable.' });
+  }
   if (path === '/api/hey-badge' && req.method === 'GET') {
     const svg = await heyBadge();
     if (!svg) { res.writeHead(502, HEADERS).end(); return; }
