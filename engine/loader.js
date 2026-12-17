@@ -54,6 +54,9 @@ const SAFE_PATH = /^(?!.*\.\.)[A-Za-z0-9._/-]+$/;
 
 export function httpSource(root) {
   return {
+    // Pieces are 64 KiB, so on a distant server each request is mostly
+    // round trip: keep many in flight (HTTP/2 shares one connection).
+    ahead: 24,
     // A dropped connection or a 5xx is retried a few times; the bytes are
     // hash-checked afterwards anyway, so a retry can never slip in bad data.
     async get(path) {
