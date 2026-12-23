@@ -29,20 +29,20 @@
     "chain-smoke": "node --use-system-ca tools/chain-smoke.js"
   },
   "dependencies": {
-    "@noble/curves": "2.2.0",
-    "@noble/hashes": "2.2.0",
-    "micro-eth-signer": "0.19.0",
-    "snarkjs": "0.7.5"
+    "@noble/curves": "2.5.1",
+    "@noble/hashes": "2.5.1",
+    "micro-eth-signer": "0.21.0",
+    "snarkjs": "0.8.1"
   },
   "devDependencies": {
     "@semaphore-protocol/group": "4.14.5",
     "@semaphore-protocol/identity": "4.14.5",
     "@semaphore-protocol/proof": "4.14.5",
     "esbuild": "0.28.2",
-    "fast-check": "4.11.0"
+    "fast-check": "5.0.1"
   },
   "overrides": {
     "ws": "^8.20.0",
-    "snarkjs": "0.7.5"
+    "snarkjs": "0.8.1"
   }
 }
